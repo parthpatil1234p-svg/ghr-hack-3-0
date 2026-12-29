@@ -62,11 +62,11 @@ function ConvergenceModelScene({ active, theme }: { active: boolean; theme: Them
           mat.emissive.set(isLight ? '#198754' : '#2ee59d');
           mat.emissiveIntensity = isLight ? 1.5 : 3.2;
         } else if (mat.name === 'Mat_Containment_Alloy') {
-          mat.color.set(isLight ? '#4a5e55' : '#1a2d24');
+          mat.color.set(isLight ? '#4a5e55' : '#20382d');
           mat.emissive.set(isLight ? '#157347' : '#2ee59d');
-          mat.emissiveIntensity = isLight ? 0.06 : 0.14;
+          mat.emissiveIntensity = isLight ? 0.06 : 0.24;
           mat.metalness = 0.88;
-          mat.roughness = 0.26;
+          mat.roughness = 0.24;
         }
         mat.needsUpdate = true;
       });
@@ -135,9 +135,9 @@ function ConvergenceModelScene({ active, theme }: { active: boolean; theme: Them
         args={[isLight ? '#eef6f1' : '#325a48', isLight ? '#5c7067' : '#050706', isLight ? 1.25 : 0.72]}
       />
       <directionalLight
-        position={[0, 4.5, -7.5]}
-        intensity={isLight ? 2.1 : 4.2}
-        color={isLight ? '#198754' : '#2ee59d'}
+        position={[0, 7.5, -5.5]}
+        intensity={isLight ? 2.1 : 4.8}
+        color={isLight ? '#198754' : '#34d399'}
       />
       <directionalLight
         position={[7.5, 3.8, 4.2]}

@@ -107,7 +107,7 @@ export function App() {
               <span className="whitespace-nowrap">GHR Hack </span>
               <span className="whitespace-nowrap sunset-accent-text">3.0</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            <p className="mt-4 max-w-2xl rounded-sm bg-[var(--bg-overlay)]/55 px-4 py-1.5 text-sm leading-relaxed text-[var(--text-secondary)] backdrop-blur-[2px] sm:text-base">
               {EVENT_META.tagline} · {EVENT_META.venueDisplay} · {EVENT_META.prizePoolHeadline} Prize Pool
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
