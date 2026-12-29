@@ -61,8 +61,12 @@ function StaticSunPoster() {
           <rect x="0" y="332" width="400" height="20" fill="black" />
         </mask>
       </defs>
-      <circle cx="200" cy="200" r="156" fill="url(#coastalSunPoster)" mask="url(#coastalSlicesPoster)" />
-      <ellipse cx="200" cy="206" rx="184" ry="42" fill="none" stroke="#2ee59d" strokeWidth="3" opacity="0.6" transform="rotate(-12 200 206)" />
+      <circle cx="200" cy="186" r="134" fill="url(#coastalSunPoster)" mask="url(#coastalSlicesPoster)" />
+      <ellipse cx="200" cy="192" rx="168" ry="38" fill="none" stroke="#2ee59d" strokeWidth="2.5" opacity="0.68" transform="rotate(-10 200 192)" />
+      <ellipse cx="200" cy="192" rx="188" ry="52" fill="none" stroke="#27b97a" strokeWidth="1.25" opacity="0.38" transform="rotate(8 200 192)" />
+      {/* Low-poly fractured horizon fallback ridges */}
+      <path d="M0,330 L68,268 L138,308 L194,352 L252,296 L326,258 L400,322 L400,400 L0,400 Z" fill="#0d1713" opacity="0.92" />
+      <path d="M0,330 L68,268 L138,308 L194,352 L252,296 L326,258 L400,322" fill="none" stroke="#2ee59d" strokeWidth="1.5" opacity="0.55" />
     </svg>
   );
 }

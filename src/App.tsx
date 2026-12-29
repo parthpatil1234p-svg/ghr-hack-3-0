@@ -99,9 +99,9 @@ export function App() {
             transition={{ duration: 0.45, ease: EASE_OUT }}
             className="relative z-10 mx-auto my-auto flex w-full max-w-[1360px] flex-col items-center py-8 text-center"
           >
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border rule-hairline bg-[var(--bg-overlay)] px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-coral)]" aria-hidden="true" />
-              {EVENT_META.subtitle}
+            <div className="mb-3 inline-flex max-w-full items-center gap-2 rounded-sm border rule-hairline bg-[var(--bg-overlay)] px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-[var(--text-secondary)] sm:px-3.5 sm:text-[10px] sm:tracking-[0.18em]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-coral)]" aria-hidden="true" />
+              <span className="truncate">{EVENT_META.subtitle}</span>
             </div>
             <h1 className="mt-2 font-display text-[clamp(4.4rem,15.5vw,12rem)] leading-[0.86] tracking-[0.02em] text-[var(--text)] drop-shadow-[0_12px_40px_rgba(0,0,0,0.32)]">
               <span className="whitespace-nowrap">GHR Hack </span>
@@ -203,31 +203,66 @@ export function App() {
               </p>
             </div>
 
-            <div className="mt-12 divide-y divide-[var(--rule)] border-y rule-hairline">
-              {TRACKS.map((track) => (
-                <button
-                  key={track.id}
-                  type="button"
-                  onClick={() => openTrackModal(track)}
-                  className="group relative grid min-h-[72px] w-full cursor-pointer gap-2 py-6 text-left transition-colors duration-150 hover:bg-[var(--bg-card)] active:bg-[var(--bg-card-hover)] sm:grid-cols-12 sm:items-center sm:px-5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-0 left-0 w-[2px] origin-center scale-y-0 bg-[var(--accent-coral)] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-y-100"
-                  />
-                  <span className="font-mono text-xs tabular-nums tracking-[0.08em] text-[var(--accent-coral)] sm:col-span-2">
-                    [ SEC-{track.code} ]
-                  </span>
-                  <span className="font-display text-3xl tracking-wide text-[var(--text)] transition-colors duration-150 group-hover:text-[var(--accent-text)] sm:col-span-4">
-                    {track.title}
-                  </span>
-                  <span className="text-sm text-[var(--text-secondary)] sm:col-span-4">{track.focus}</span>
-                  <span className="flex items-center gap-1 text-sm text-[var(--text-muted)] transition-colors duration-150 group-hover:text-[var(--text)] sm:col-span-2 sm:justify-end">
-                    Details
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.5} />
-                  </span>
-                </button>
-              ))}
+            <div className="mt-12 grid gap-px border rule-hairline bg-[var(--rule)] md:grid-cols-2 lg:grid-cols-12">
+              {TRACKS.map((track, idx) => {
+                // Interlocking asymmetric patchwork-territory spans across 12 columns
+                const spanClasses = [
+                  'lg:col-span-7',
+                  'lg:col-span-5',
+                  'lg:col-span-4',
+                  'lg:col-span-8',
+                  'lg:col-span-6',
+                  'lg:col-span-6',
+                ];
+                const sectorCoords = [
+                  '21.01N · 75.56E',
+                  '21.02N · 75.58E',
+                  '20.99N · 75.55E',
+                  '21.00N · 75.59E',
+                  '20.98N · 75.57E',
+                  '21.03N · 75.54E',
+                ];
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    onClick={() => openTrackModal(track)}
+                    className={`hud-frame group relative flex min-h-[190px] w-full cursor-pointer flex-col justify-between bg-[var(--bg)] p-6 text-left transition-colors duration-150 hover:bg-[var(--bg-card)] active:bg-[var(--bg-card-hover)] sm:p-8 ${spanClasses[idx] ?? 'lg:col-span-6'}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 border border-transparent transition-colors duration-150 group-hover:border-[var(--accent-coral)]/50"
+                    />
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="font-mono text-xs tabular-nums tracking-[0.08em] text-[var(--accent-coral)]">
+                        [ SEC-{track.code} ]
+                      </span>
+                      <span className="font-mono text-[10px] tabular-nums tracking-[0.08em] text-[var(--text-muted)]">
+                        {sectorCoords[idx] ?? '21.00N · 75.56E'}
+                      </span>
+                    </div>
+
+                    <div className="mt-6">
+                      <h3 className="font-display text-3xl leading-[0.95] tracking-wide text-[var(--text)] transition-colors duration-150 group-hover:text-[var(--accent-text)] sm:text-4xl">
+                        {track.title}
+                      </h3>
+                      <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {track.focus}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 flex items-center justify-between border-t rule-hairline pt-4">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                        Open brief
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-[var(--text-muted)] transition-all duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent-coral)]"
+                        strokeWidth={1.5}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>
