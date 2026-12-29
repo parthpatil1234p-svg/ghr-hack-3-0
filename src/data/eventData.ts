@@ -54,17 +54,22 @@ export interface TeamRole {
  */
 export const EVENT_META = {
   name: 'GHR Hack 3.0',
-  subtitle: 'Neon Coast · 36-Hour Campus Hackathon',
+  subtitle: 'A National-Level Hackathon',
   tagline: 'Build at dusk. Ship by dawn.',
-  lead: 'An in-person engineering sprint hosted on campus. Shortlisted student teams arrive with an idea, work alongside faculty and industry mentors for 36 hours, and demo live software or hardware on stage.',
-  hostOrg: 'GDG on Campus · GHR Institute',
-  departmentLine: 'Department of Computer Science & Engineering',
-  targetDateIso: '2027-02-20T09:00:00+05:30',
-  dateDisplay: '20–21 Feb 2027 (Draft)',
-  venueDisplay: 'Innovation Auditorium & Labs, GHR Campus',
+  lead: 'A 36-hour national-level in-person hackathon at GH Raisoni College of Engineering & Management, Jalgaon. Student teams tackle 30 curated problem statements across 6 domains with live jury demos.',
+  hostOrg: 'GDG On Campus · GHRCEM, Jalgaon',
+  coOrganizers: [
+    'GH Raisoni College of Engineering & Management, Jalgaon',
+    'GDG On Campus · GHRCEM, Jalgaon',
+    "IIC · Institution's Innovation Council",
+  ],
+  departmentLine: 'GH Raisoni College of Engineering & Management, Jalgaon',
+  targetDateIso: '2027-02-27T09:00:00+05:30',
+  dateDisplay: '27 Feb – 1 Mar 2027',
+  venueDisplay: 'GH Raisoni, Jalgaon · National Level',
   teamSizeDisplay: '2–4 members',
   entryFeeDisplay: 'Free for shortlisted teams',
-  prizePoolHeadline: '₹2.5L+*',
+  prizePoolHeadline: '₹2,00,000+',
   contactEmail: 'ghrhack@campus.example.edu',
   // Replace with your live published Unstop listing URL once approved by PR.
   unstopUrl: 'https://unstop.com/',
@@ -76,10 +81,10 @@ export const EVENT_META = {
 };
 
 export const KEY_FACTS = [
-  { value: '36h', label: 'Offline Sprint' },
-  { value: '500+', label: 'Participants' },
-  { value: '₹2.5L+*', label: 'Draft Prize Pool' },
-  { value: '05', label: 'Tracks' },
+  { value: '36h', label: 'Hours Hackathon' },
+  { value: '₹2L+', label: 'Prize Pool' },
+  { value: '06', label: 'Domains' },
+  { value: '30', label: 'Problem Statements' },
 ];
 
 export const FORMAT_POINTS = [
@@ -170,6 +175,20 @@ export const TRACKS: TrackItem[] = [
       'Waste-segregation tracking for hostel blocks',
     ],
     deliverables: ['Live telemetry or digital twin', 'Wiring schematic (if hardware)', 'Estimated savings'],
+  },
+  {
+    id: 'open-innovation',
+    code: '06',
+    title: 'Open Innovation',
+    focus: 'Student-defined tools and cross-domain builds',
+    description:
+      'Bring an original, verifiable problem outside the five core domains and ship a working prototype evaluated against the same 100-point rubric.',
+    sampleChallenges: [
+      'Cross-domain automation solving a measurable campus bottleneck',
+      'Local-language productivity tool for students or small businesses',
+      'Accessibility-first utility bridging mobile and web workflows',
+    ],
+    deliverables: ['Working prototype & live demo', 'Problem validation note', 'Public Git repository'],
   },
 ];
 

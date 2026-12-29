@@ -20,12 +20,11 @@ export function Navbar() {
     <header className="material-chrome sticky inset-x-0 top-0 z-50">
       <div className="mx-auto flex max-w-[1360px] items-center justify-between px-6 py-4 lg:px-12">
         <a href="#top" className="flex items-center gap-3 focus:outline-none">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md border rule-hairline bg-[var(--bg-deep)]">
-            <svg className="h-4 w-4 text-[var(--accent-coral)]" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" aria-hidden="true">
-              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
-              <line x1="12" x2="12" y1="22" y2="12" />
-              <line x1="22" x2="12" y1="8.5" y2="12" />
-              <line x1="2" x2="12" y1="8.5" y2="12" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-md border rule-hairline bg-[var(--bg-deep)]">
+            {/* Inspired subtle hexagonal code-bracket emblem */}
+            <svg className="h-5 w-5 text-[var(--accent-coral)]" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="7.5 3 16.5 3 21.5 12 16.5 21 7.5 21 2.5 12" />
+              <path d="M9.5 9.5L7 12l2.5 2.5M14.5 9.5L17 12l-2.5 2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
           <span className="font-display text-2xl tracking-wide text-[var(--text)]">

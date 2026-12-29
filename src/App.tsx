@@ -99,7 +99,7 @@ export function App() {
           >
             <div className="flex flex-col gap-6 lg:col-span-8">
               <p className="font-mono text-xs text-[var(--text-secondary)]">
-                {EVENT_META.hostOrg} · {EVENT_META.subtitle}
+                {EVENT_META.subtitle} · {EVENT_META.hostOrg}
               </p>
 
               <h1 className="font-display text-[clamp(3.75rem,10.5vw,7.25rem)] leading-[0.9] tracking-[0.02em] text-[var(--text)]">
@@ -130,12 +130,17 @@ export function App() {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t rule-hairline pt-6 text-xs text-[var(--text-muted)]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t rule-hairline pt-6 text-xs text-[var(--text-secondary)]">
                 <span>{EVENT_META.dateDisplay}</span>
                 <span aria-hidden="true">·</span>
                 <span>{EVENT_META.venueDisplay}</span>
                 <span aria-hidden="true">·</span>
                 <span>{EVENT_META.teamSizeDisplay}</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] font-mono text-[var(--text-muted)]">
+                {EVENT_META.coOrganizers.map((org) => (
+                  <span key={org}>{org}</span>
+                ))}
               </div>
             </div>
 
@@ -197,7 +202,7 @@ export function App() {
               <div>
                 <p className="font-mono text-xs text-[var(--text-muted)]">02</p>
                 <h2 className="mt-2 font-display text-5xl text-[var(--text)]">
-                  Five engineering tracks
+                  Six domains
                 </h2>
               </div>
               <p className="max-w-sm text-sm text-[var(--text-muted)]">
