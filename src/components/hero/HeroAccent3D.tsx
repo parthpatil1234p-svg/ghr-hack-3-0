@@ -16,10 +16,10 @@ function shouldPlayHeroVideo(): boolean {
 }
 
 /**
- * Hero backdrop powered by the pre-rendered Blender 5.3 "Coders vs. Coders"
- * showdown loop (`public/video/hero-clash-loop.webm`, 630 kB muted, 6s seamless loop).
- * Falls back to `public/video/hero-clash-poster.jpg` (62 kB) under prefers-reduced-motion
- * or Data Saver. Zero Three.js / WebGL chunk overhead on desktop or mobile.
+ * Hero backdrop powered by the compressed Veo "Coders Duel" clip
+ * (`public/video/hero-clash-loop.webm`, ~979 kB muted, 8s loop, audio stripped).
+ * Falls back to `public/video/hero-clash-poster.jpg` (< 80 kB) under
+ * prefers-reduced-motion or Data Saver. Zero Three.js / WebGL chunk overhead.
  */
 export function HeroAccent3D() {
   const { theme } = useTheme();
@@ -44,7 +44,7 @@ export function HeroAccent3D() {
           preload="metadata"
           aria-hidden="true"
           className={`h-full w-full object-cover transition-[filter,opacity] duration-300 ${
-            isLight ? 'opacity-28 invert hue-rotate-180' : 'opacity-86'
+            isLight ? 'opacity-36 invert hue-rotate-180' : 'opacity-92'
           }`}
         />
       ) : (
@@ -53,19 +53,19 @@ export function HeroAccent3D() {
           alt=""
           aria-hidden="true"
           className={`h-full w-full object-cover ${
-            isLight ? 'opacity-28 invert hue-rotate-180' : 'opacity-86'
+            isLight ? 'opacity-36 invert hue-rotate-180' : 'opacity-92'
           }`}
         />
       )}
 
-      {/* Soft radial readability scrim so bright beam collisions stay WCAG AA readable */}
+      {/* Soft radial readability scrim so bright energy arcs never wash out hero copy */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background: isLight
-            ? 'radial-gradient(ellipse 68% 52% at 50% 42%, rgba(243,246,244,0.66) 0%, rgba(243,246,244,0.16) 100%)'
-            : 'radial-gradient(ellipse 64% 48% at 50% 42%, rgba(9,11,10,0.58) 0%, rgba(9,11,10,0.12) 100%)',
+            ? 'radial-gradient(ellipse 66% 50% at 50% 42%, rgba(243,246,244,0.72) 0%, rgba(243,246,244,0.14) 100%)'
+            : 'radial-gradient(ellipse 62% 46% at 50% 42%, rgba(9,11,10,0.62) 0%, rgba(9,11,10,0.08) 100%)',
         }}
       />
     </div>
