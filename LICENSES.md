@@ -4,7 +4,8 @@
 
 | Field | Value |
 | --- | --- |
-| **Track / Source** | Original procedural Web Audio API sunset pad (`src/components/ui/ambient-audio-toggle.tsx`) |
-| **Audio file size** | `0 kB` (synthesized in real time in the browser — no MP3 downloaded) |
-| **License** | Original project code — zero third-party samples or copyrighted music |
-| **Optional swap** | To replace with a recorded track later, add a royalty-free / CC0 file at `public/audio/ambient-loop.mp3` and record its track name, artist, source URL, and license here. |
+| **File** | `public/audio/ambient-loop.mp3` |
+| **Source** | Organizer-supplied AI-generated track created in **Flow** |
+| **Duration / Size** | `2:16` · `3.67 MiB` (`3,851,294 bytes`) |
+| **Loading strategy** | Lazy (`preload="none"`); fetched only on user interaction |
+| **License note** | Confirm that your Flow plan/terms permit public website embedding and event use before launch. |
