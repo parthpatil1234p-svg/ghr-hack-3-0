@@ -107,7 +107,7 @@ export function App() {
               <span className="whitespace-nowrap">GHR Hack </span>
               <span className="whitespace-nowrap sunset-accent-text">3.0</span>
             </h1>
-            <p className="mt-4 max-w-3xl rounded-sm bg-[var(--bg-overlay)]/55 px-4 py-1.5 text-sm leading-relaxed text-[var(--text-secondary)] backdrop-blur-[2px] sm:text-base">
+            <p className="mt-4 max-w-3xl rounded-sm bg-[var(--bg-overlay)]/75 px-4 py-1.5 text-sm leading-relaxed text-[var(--text-secondary)] backdrop-blur-sm sm:text-base">
               {EVENT_META.tagline} · {EVENT_META.venueDisplay} · {EVENT_META.prizePoolHeadline} Prize Pool
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -127,7 +127,7 @@ export function App() {
                 View domains
               </a>
             </div>
-            <div className="mt-5 inline-flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-1 rounded-sm border rule-hairline bg-[var(--bg-overlay)]/80 px-4 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] backdrop-blur-sm">
+            <div className="mt-5 inline-flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-1 rounded-sm border rule-hairline bg-[var(--bg-overlay)]/88 px-4 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] backdrop-blur-sm">
               {EVENT_META.coOrganizers.map((org) => (
                 <span key={org}>{org}</span>
               ))}

@@ -46,9 +46,15 @@ export function HeroAccent3D() {
   }, [playVideo]);
 
   const isLight = theme === 'light';
+  const mediaClass = isLight
+    ? 'h-full w-full object-cover opacity-[0.34] brightness-[1.22] contrast-[0.94] saturate-[0.78] transition-[filter,opacity] duration-300'
+    : 'h-full w-full object-cover opacity-92 transition-[filter,opacity] duration-300';
 
   return (
-    <div className="relative h-full w-full overflow-hidden">
+    <div
+      className="relative h-full w-full overflow-hidden"
+      style={isLight ? { backgroundColor: '#e8efeb' } : undefined}
+    >
       {playVideo ? (
         <video
           ref={videoRef}
@@ -60,19 +66,37 @@ export function HeroAccent3D() {
           playsInline
           preload="metadata"
           aria-hidden="true"
-          className={`h-full w-full object-cover transition-[filter,opacity] duration-300 ${
-            isLight ? 'opacity-36 invert hue-rotate-180' : 'opacity-92'
-          }`}
+          className={mediaClass}
         />
       ) : (
         <img
           src="./video/hero-clash-poster.jpg"
           alt=""
           aria-hidden="true"
-          className={`h-full w-full object-cover ${
-            isLight ? 'opacity-36 invert hue-rotate-180' : 'opacity-92'
-          }`}
+          className={mediaClass}
         />
+      )}
+
+      {/* Light-mode atmospheric edge fade so the video melts cleanly into the #e8efeb sky */}
+      {isLight && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, #e8efeb 0%, rgba(232,239,235,0.28) 20%, rgba(232,239,235,0.16) 76%, #e8efeb 100%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 88% 78% at 50% 46%, transparent 28%, rgba(232,239,235,0.68) 76%, #e8efeb 100%)',
+            }}
+          />
+        </>
       )}
 
       {/* Soft radial readability scrim so bright energy arcs never wash out hero copy */}
@@ -81,7 +105,7 @@ export function HeroAccent3D() {
         className="pointer-events-none absolute inset-0"
         style={{
           background: isLight
-            ? 'radial-gradient(ellipse 66% 50% at 50% 42%, rgba(243,246,244,0.72) 0%, rgba(243,246,244,0.14) 100%)'
+            ? 'radial-gradient(ellipse 68% 52% at 50% 42%, rgba(232,239,235,0.84) 0%, rgba(232,239,235,0.42) 60%, rgba(232,239,235,0.08) 100%)'
             : 'radial-gradient(ellipse 62% 46% at 50% 42%, rgba(9,11,10,0.62) 0%, rgba(9,11,10,0.08) 100%)',
         }}
       />
