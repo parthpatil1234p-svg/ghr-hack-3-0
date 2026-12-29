@@ -26,7 +26,7 @@ function ConvergenceModelScene({ active, theme }: { active: boolean; theme: Them
       (gltf) => {
         if (cancelled) return;
         const root = gltf.scene;
-        root.position.set(0, -0.35, -0.6);
+        root.position.set(0, -0.55, -1.0);
         setModelRoot(root);
         invalidate();
       },
@@ -54,19 +54,19 @@ function ConvergenceModelScene({ active, theme }: { active: boolean; theme: Them
         if (!mesh.isMesh || !mesh.material) return;
         const mat = mesh.material as MeshStandardMaterial;
         if (mat.name === 'Mat_Obsidian_Terrain') {
-          mat.color.set(isLight ? '#8ea097' : '#0b1410');
-          mat.roughness = isLight ? 0.68 : 0.56;
-          mat.metalness = isLight ? 0.25 : 0.42;
+          mat.color.set(isLight ? '#8ea097' : '#0d1712');
+          mat.roughness = isLight ? 0.65 : 0.50;
+          mat.metalness = isLight ? 0.28 : 0.48;
         } else if (mat.name === 'Mat_Emerald_Rift') {
           mat.color.set(isLight ? '#157347' : '#2ee59d');
           mat.emissive.set(isLight ? '#198754' : '#2ee59d');
-          mat.emissiveIntensity = isLight ? 1.8 : 3.6;
+          mat.emissiveIntensity = isLight ? 1.5 : 3.2;
         } else if (mat.name === 'Mat_Containment_Alloy') {
-          mat.color.set(isLight ? '#4f6359' : '#13241c');
+          mat.color.set(isLight ? '#4a5e55' : '#1a2d24');
           mat.emissive.set(isLight ? '#157347' : '#2ee59d');
-          mat.emissiveIntensity = isLight ? 0.35 : 0.72;
-          mat.metalness = 0.82;
-          mat.roughness = 0.28;
+          mat.emissiveIntensity = isLight ? 0.06 : 0.14;
+          mat.metalness = 0.88;
+          mat.roughness = 0.26;
         }
         mat.needsUpdate = true;
       });
@@ -130,19 +130,24 @@ function ConvergenceModelScene({ active, theme }: { active: boolean; theme: Them
 
   return (
     <group ref={rigRef}>
-      {/* Strong forged-emerald rim lighting + balanced key fill (zero shadows) */}
+      {/* Dramatic 3-point faceted rim lighting (zero shadows) */}
       <hemisphereLight
-        args={[isLight ? '#eef6f1' : '#3b6b56', isLight ? '#5c7067' : '#090b0a', isLight ? 1.4 : 0.95]}
+        args={[isLight ? '#eef6f1' : '#325a48', isLight ? '#5c7067' : '#050706', isLight ? 1.25 : 0.72]}
       />
       <directionalLight
-        position={[0, 5.5, -6.5]}
-        intensity={isLight ? 1.8 : 3.2}
+        position={[0, 4.5, -7.5]}
+        intensity={isLight ? 2.1 : 4.2}
         color={isLight ? '#198754' : '#2ee59d'}
       />
       <directionalLight
-        position={[5.0, 4.0, 5.5]}
-        intensity={isLight ? 1.6 : 1.15}
-        color={isLight ? '#ffffff' : '#b8ffde'}
+        position={[7.5, 3.8, 4.2]}
+        intensity={isLight ? 1.9 : 2.1}
+        color={isLight ? '#ffffff' : '#d2ffeb'}
+      />
+      <directionalLight
+        position={[-6.5, 1.8, 3.0]}
+        intensity={isLight ? 0.7 : 0.85}
+        color={isLight ? '#b4c4bc' : '#1f8a5b'}
       />
 
       {modelRoot && <primitive object={modelRoot} />}
@@ -156,12 +161,12 @@ export default function NeonSunScene({ active, theme }: { active: boolean; theme
       dpr={[1, 1.5]}
       frameloop="demand"
       shadows={false}
-      camera={{ position: [0, 1.65, 5.8], fov: 44 }}
+      camera={{ position: [0, 1.95, 8.6], fov: 42 }}
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       style={{ width: '100%', height: '100%' }}
       aria-label={theme === 'light' ? 'Interactive 3D fractured landscape' : 'Interactive 3D convergence monolith scene'}
     >
-      <fogExp2 attach="fog" args={[theme === 'light' ? '#dfe6e2' : '#090b0a', 0.08]} />
+      <fogExp2 attach="fog" args={[theme === 'light' ? '#dfe6e2' : '#090b0a', 0.055]} />
       <ConvergenceModelScene active={active} theme={theme} />
     </Canvas>
   );
