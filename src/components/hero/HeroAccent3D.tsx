@@ -1,4 +1,5 @@
 import { Component, type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { useTheme } from '../../lib/useTheme';
 
 const NeonSunScene = lazy(() => import('./NeonSunScene'));
 
@@ -67,6 +68,7 @@ function StaticSunPoster() {
 }
 
 export function HeroAccent3D() {
+  const { theme } = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const [mount3D, setMount3D] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -107,7 +109,7 @@ export function HeroAccent3D() {
       {mount3D ? (
         <WebGLErrorBoundary fallback={<StaticSunPoster />}>
           <Suspense fallback={<StaticSunPoster />}>
-            <NeonSunScene active={isVisible} />
+            <NeonSunScene active={isVisible} theme={theme} />
           </Suspense>
         </WebGLErrorBoundary>
       ) : (

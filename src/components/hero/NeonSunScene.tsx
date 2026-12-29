@@ -1,6 +1,7 @@
 import { Canvas, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import { AdditiveBlending, Color, type Group, ShaderMaterial } from 'three';
+import { type Theme } from '../../lib/useTheme';
 
 const SUN_VERTEX = /* glsl */ `
   varying vec2 vUv;
@@ -83,7 +84,7 @@ const HALO_FRAGMENT = /* glsl */ `
  * Only 2 draw calls total, zero shadows, frameloop="demand".
  * Subtle interactive sheen shifts smoothly when dragged or hovered.
  */
-function CoastalSunShader({ active }: { active: boolean }) {
+function CoastalSunShader({ active, theme }: { active: boolean; theme: Theme }) {
   const groupRef = useRef<Group>(null);
   const dragging = useRef(false);
   const lastX = useRef(0);
@@ -122,6 +123,28 @@ function CoastalSunShader({ active }: { active: boolean }) {
       }),
     []
   );
+
+  // Shift GLSL palette smoothly between Sunset (dark) and Sunrise (light)
+  useEffect(() => {
+    if (theme === 'light') {
+      sunMaterial.uniforms.uTopColor.value.set('#fff9db');
+      sunMaterial.uniforms.uMidColor.value.set('#ffd43b');
+      sunMaterial.uniforms.uLowColor.value.set('#ffa94d');
+      sunMaterial.uniforms.uDeepColor.value.set('#ff6b8b');
+      sunMaterial.uniforms.uRimColor.value.set('#fff3bf');
+      haloMaterial.uniforms.uInner.value.set('#ffd43b');
+      haloMaterial.uniforms.uOuter.value.set('#ff9278');
+    } else {
+      sunMaterial.uniforms.uTopColor.value.set('#fff3b0');
+      sunMaterial.uniforms.uMidColor.value.set('#ff9e3d');
+      sunMaterial.uniforms.uLowColor.value.set('#ff477e');
+      sunMaterial.uniforms.uDeepColor.value.set('#b51773');
+      sunMaterial.uniforms.uRimColor.value.set('#ffd97d');
+      haloMaterial.uniforms.uInner.value.set('#ff8552');
+      haloMaterial.uniforms.uOuter.value.set('#d62872');
+    }
+    invalidate();
+  }, [theme, sunMaterial, haloMaterial, invalidate]);
 
   useEffect(() => {
     return () => {
@@ -196,7 +219,7 @@ function CoastalSunShader({ active }: { active: boolean }) {
   );
 }
 
-export default function NeonSunScene({ active }: { active: boolean }) {
+export default function NeonSunScene({ active, theme }: { active: boolean; theme: Theme }) {
   return (
     <Canvas
       dpr={[1, 1.5]}
@@ -205,9 +228,9 @@ export default function NeonSunScene({ active }: { active: boolean }) {
       camera={{ position: [0, 0, 4.9], fov: 42 }}
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       style={{ width: '100%', height: '100%', cursor: 'grab' }}
-      aria-label="Interactive coastal sunset shader sphere"
+      aria-label={theme === 'light' ? 'Interactive sunrise shader sphere' : 'Interactive sunset shader sphere'}
     >
-      <CoastalSunShader active={active} />
+      <CoastalSunShader active={active} theme={theme} />
     </Canvas>
   );
 }
