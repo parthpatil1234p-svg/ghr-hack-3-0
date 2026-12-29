@@ -124,24 +124,24 @@ function CoastalSunShader({ active, theme }: { active: boolean; theme: Theme }) 
     []
   );
 
-  // Sync GLSL palette between Last Light (dark) and Warm Ash (light)
+  // Sync GLSL palette between Obsidian Emerald (dark) and Brushed Ash (light)
   useEffect(() => {
     if (theme === 'light') {
-      sunMaterial.uniforms.uTopColor.value.set('#fde68a');
-      sunMaterial.uniforms.uMidColor.value.set('#f59e0b');
-      sunMaterial.uniforms.uLowColor.value.set('#ea580c');
-      sunMaterial.uniforms.uDeepColor.value.set('#9a3412');
-      sunMaterial.uniforms.uRimColor.value.set('#ffedd5');
-      haloMaterial.uniforms.uInner.value.set('#f59e0b');
-      haloMaterial.uniforms.uOuter.value.set('#c2410c');
+      sunMaterial.uniforms.uTopColor.value.set('#d1fae5');
+      sunMaterial.uniforms.uMidColor.value.set('#34d399');
+      sunMaterial.uniforms.uLowColor.value.set('#157347');
+      sunMaterial.uniforms.uDeepColor.value.set('#0f3d2e');
+      sunMaterial.uniforms.uRimColor.value.set('#a7f3d0');
+      haloMaterial.uniforms.uInner.value.set('#34d399');
+      haloMaterial.uniforms.uOuter.value.set('#157347');
     } else {
-      sunMaterial.uniforms.uTopColor.value.set('#ffd166');
-      sunMaterial.uniforms.uMidColor.value.set('#ffb020');
-      sunMaterial.uniforms.uLowColor.value.set('#ff6a2b');
-      sunMaterial.uniforms.uDeepColor.value.set('#3f1512');
-      sunMaterial.uniforms.uRimColor.value.set('#3fe0d0');
-      haloMaterial.uniforms.uInner.value.set('#ff6a2b');
-      haloMaterial.uniforms.uOuter.value.set('#7a3118');
+      sunMaterial.uniforms.uTopColor.value.set('#b8ffde');
+      sunMaterial.uniforms.uMidColor.value.set('#2ee59d');
+      sunMaterial.uniforms.uLowColor.value.set('#1f8a5b');
+      sunMaterial.uniforms.uDeepColor.value.set('#0b1f17');
+      sunMaterial.uniforms.uRimColor.value.set('#6ee7b7');
+      haloMaterial.uniforms.uInner.value.set('#27b97a');
+      haloMaterial.uniforms.uOuter.value.set('#0d3b29');
     }
     invalidate();
   }, [theme, sunMaterial, haloMaterial, invalidate]);

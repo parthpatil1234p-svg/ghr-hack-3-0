@@ -12,73 +12,75 @@
 
 :root,
 [data-theme="dark"] {
-  --bg: #0b0a0c;
-  --bg-deep: #120f12;
-  --bg-card: #1a1417;
-  --bg-card-hover: #241b1f;
-  --bg-overlay: rgba(11, 10, 12, 0.92);
-  --text: #f2ece4;
-  --text-secondary: #d5cdc3;
-  --text-muted: #a39b92;
-  --rule: rgba(242, 236, 228, 0.12);
-  --accent-coral: #ff6a2b;
-  --accent-amber: #ffb020;
-  --accent-aqua: #3fe0d0;
-  --accent-text: #ffb020;
-  --chrome-bg: rgba(11, 10, 12, 0.78);
-  --chrome-border: rgba(242, 236, 228, 0.1);
-  --nav-bg: rgba(26, 20, 23, 0.84);
-  --spotlight-rgb: 255, 106, 43;
-  --spotlight-alpha: 0.15;
-  --btn-primary-bg: linear-gradient(100deg, #ff8533 0%, #ff6a2b 100%);
-  --btn-primary-fg: #120b08;
-  --btn-secondary-bg: rgba(26, 20, 23, 0.65);
-  --btn-secondary-border: rgba(242, 236, 228, 0.22);
-  --accent-gradient: linear-gradient(100deg, #ffd166 0%, #ffb020 42%, #ff6a2b 100%);
-  --sky-gradient: linear-gradient(180deg, #0b0a0c 0%, #151014 28%, #26181a 52%, #472119 74%, #7a3118 88%, #0b0a0c 100%);
-  --sky-scrim: linear-gradient(90deg, rgba(11, 10, 12, 0.92) 0%, rgba(11, 10, 12, 0.68) 48%, rgba(11, 10, 12, 0.14) 100%);
-  --sky-scrim-mobile: rgba(11, 10, 12, 0.5);
-  --sky-bottom-fade: linear-gradient(to top, #0b0a0c, rgba(11, 10, 12, 0.86), transparent);
-  --tower-back: #241a1c;
-  --tower-front: #0e0b0d;
-  --ember-color: #ff9f43;
-  --scrollbar-thumb: rgba(255, 106, 43, 0.42);
-  --scrollbar-track: #0b0a0c;
+  --bg: #090b0a;
+  --bg-deep: #0e1210;
+  --bg-card: #121614;
+  --bg-card-hover: #191f1c;
+  --bg-overlay: rgba(9, 11, 10, 0.92);
+  --text: #eef2ef;
+  --text-secondary: #cfd6d2;
+  --text-muted: #9aa39e;
+  --rule: rgba(238, 242, 239, 0.14);
+  --accent-coral: #2ee59d;
+  --accent-amber: #27b97a;
+  --accent-aqua: #2ee59d;
+  --accent-text: #2ee59d;
+  --accent-alert: #d9483b;
+  --chrome-bg: rgba(9, 11, 10, 0.78);
+  --chrome-border: rgba(238, 242, 239, 0.12);
+  --nav-bg: rgba(18, 22, 20, 0.84);
+  --spotlight-rgb: 46, 229, 157;
+  --spotlight-alpha: 0.12;
+  --btn-primary-bg: linear-gradient(100deg, #2ee59d 0%, #27b97a 100%);
+  --btn-primary-fg: #06130d;
+  --btn-secondary-bg: rgba(18, 22, 20, 0.72);
+  --btn-secondary-border: rgba(238, 242, 239, 0.22);
+  --accent-gradient: linear-gradient(100deg, #b8ffde 0%, #2ee59d 48%, #1f8a5b 100%);
+  --sky-gradient: linear-gradient(180deg, #070908 0%, #0b100d 32%, #111c17 58%, #163024 80%, #090b0a 100%);
+  --sky-scrim: linear-gradient(90deg, rgba(9, 11, 10, 0.92) 0%, rgba(9, 11, 10, 0.65) 48%, rgba(9, 11, 10, 0.18) 100%);
+  --sky-scrim-mobile: rgba(9, 11, 10, 0.48);
+  --sky-bottom-fade: linear-gradient(to top, #090b0a, rgba(9, 11, 10, 0.86), transparent);
+  --tower-back: #16201b;
+  --tower-front: #0b0f0d;
+  --ember-color: #2ee59d;
+  --scrollbar-thumb: rgba(46, 229, 157, 0.36);
+  --scrollbar-track: #090b0a;
 }
 
 [data-theme="light"] {
-  --bg: #f6f2eb;
-  --bg-deep: #ece5da;
+  --bg: #f3f6f4;
+  --bg-deep: #e6ece8;
   --bg-card: #ffffff;
-  --bg-card-hover: #f2ece3;
-  --bg-overlay: rgba(246, 242, 235, 0.94);
-  --text: #1a1412;
-  --text-secondary: #3e342f;
-  --text-muted: #665b53;
-  --rule: rgba(26, 20, 18, 0.14);
-  --accent-coral: #c2410c;
-  --accent-amber: #9a3412;
+  --bg-card-hover: #edf2ef;
+  --bg-overlay: rgba(243, 246, 244, 0.94);
+  --text: #101714;
+  --text-secondary: #2e3b35;
+  --text-muted: #4f5f57;
+  --rule: rgba(16, 23, 20, 0.14);
+  --accent-coral: #157347;
+  --accent-amber: #146c43;
   --accent-aqua: #0f766e;
-  --accent-text: #b4390b;
-  --chrome-bg: rgba(246, 242, 235, 0.84);
-  --chrome-border: rgba(26, 20, 18, 0.12);
+  --accent-text: #146c43;
+  --accent-alert: #b42318;
+  --chrome-bg: rgba(243, 246, 244, 0.84);
+  --chrome-border: rgba(16, 23, 20, 0.12);
   --nav-bg: rgba(255, 255, 255, 0.82);
-  --spotlight-rgb: 194, 65, 12;
-  --spotlight-alpha: 0.1;
-  --btn-primary-bg: linear-gradient(100deg, #b83a0b 0%, #c2410c 100%);
-  --btn-primary-fg: #fdfaf5;
-  --btn-secondary-bg: rgba(255, 255, 255, 0.82);
-  --btn-secondary-border: rgba(26, 20, 18, 0.24);
-  --accent-gradient: linear-gradient(100deg, #9a3412 0%, #c2410c 52%, #7c2d12 100%);
-  --sky-gradient: linear-gradient(180deg, #e5ddd2 0%, #ece0d0 28%, #f0d4bc 54%, #ebbfa0 78%, #f6f2eb 100%);
-  --sky-scrim: linear-gradient(90deg, rgba(246, 242, 235, 0.94) 0%, rgba(246, 242, 235, 0.72) 48%, rgba(246, 242, 235, 0.14) 100%);
-  --sky-scrim-mobile: rgba(246, 242, 235, 0.62);
-  --sky-bottom-fade: linear-gradient(to top, #f6f2eb, rgba(246, 242, 235, 0.86), transparent);
-  --tower-back: #c8bdb0;
-  --tower-front: #786a5f;
-  --ember-color: #c2410c;
-  --scrollbar-thumb: rgba(194, 65, 12, 0.35);
-  --scrollbar-track: #ece5da;
+  --spotlight-rgb: 21, 115, 71;
+  --spotlight-alpha: 0.08;
+  --btn-primary-bg: linear-gradient(100deg, #198754 0%, #146c43 100%);
+  --btn-primary-fg: #f4faf6;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.84);
+  --btn-secondary-border: rgba(16, 23, 20, 0.24);
+  --accent-gradient: linear-gradient(100deg, #157347 0%, #0f766e 55%, #0d4a3a 100%);
+  --sky-gradient: linear-gradient(180deg, #dfe6e2 0%, #d4dfd9 32%, #c7d9d0 58%, #d6e4dd 80%, #f3f6f4 100%);
+  --sky-scrim: linear-gradient(90deg, rgba(243, 246, 244, 0.94) 0%, rgba(243, 246, 244, 0.72) 48%, rgba(243, 246, 244, 0.16) 100%);
+  --sky-scrim-mobile: rgba(243, 246, 244, 0.56);
+  --sky-bottom-fade: linear-gradient(to top, #f3f6f4, rgba(243, 246, 244, 0.86), transparent);
+  --tower-back: #b6c4bd;
+  --tower-front: #687870;
+  --ember-color: #157347;
+  --scrollbar-thumb: rgba(21, 115, 71, 0.35);
+  --scrollbar-track: #e6ece8;
 }
 
 @layer base {
@@ -116,8 +118,8 @@
 
 .material-chrome {
   background-color: var(--chrome-bg);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
   border-bottom: 1px solid var(--chrome-border);
 }
 
@@ -160,20 +162,20 @@
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-/* Slow CSS-only rising dust / ember particles (no flashing or strobing) */
+/* Slow CSS-only rising dust / signal motes (no flashing or strobing) */
 @keyframes driftEmber {
   0% {
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
   20% {
-    opacity: 0.45;
+    opacity: 0.42;
   }
   75% {
-    opacity: 0.25;
+    opacity: 0.22;
   }
   100% {
-    transform: translate3d(18px, -110px, 0);
+    transform: translate3d(16px, -110px, 0);
     opacity: 0;
   }
 }
@@ -185,13 +187,13 @@
   animation: driftEmber var(--dur, 18s) linear var(--delay, 0s) infinite;
 }
 
-/* Subtle slow sun glow (opacity only) */
+/* Subtle slow orbital glow (opacity only) */
 @keyframes sunGlow {
   0%, 100% {
-    opacity: 0.8;
+    opacity: 0.82;
   }
   50% {
-    opacity: 0.96;
+    opacity: 0.98;
   }
 }
 
@@ -202,7 +204,7 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-sun-glow {
     animation: none;
-    opacity: 0.9;
+    opacity: 0.92;
   }
   .ember-mote {
     animation: none;

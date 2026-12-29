@@ -48,10 +48,10 @@ function StaticSunPoster() {
     <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden="true">
       <defs>
         <linearGradient id="coastalSunPoster" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ffd166" />
-          <stop offset="38%" stopColor="#ffb020" />
-          <stop offset="72%" stopColor="#ff6a2b" />
-          <stop offset="100%" stopColor="#3f1512" />
+          <stop offset="0%" stopColor="#b8ffde" />
+          <stop offset="38%" stopColor="#2ee59d" />
+          <stop offset="72%" stopColor="#1f8a5b" />
+          <stop offset="100%" stopColor="#0b1f17" />
         </linearGradient>
         <mask id="coastalSlicesPoster">
           <rect width="400" height="400" fill="white" />
@@ -62,7 +62,7 @@ function StaticSunPoster() {
         </mask>
       </defs>
       <circle cx="200" cy="200" r="156" fill="url(#coastalSunPoster)" mask="url(#coastalSlicesPoster)" />
-      <ellipse cx="200" cy="206" rx="184" ry="42" fill="none" stroke="#ff5e7e" strokeWidth="3" opacity="0.7" transform="rotate(-12 200 206)" />
+      <ellipse cx="200" cy="206" rx="184" ry="42" fill="none" stroke="#2ee59d" strokeWidth="3" opacity="0.6" transform="rotate(-12 200 206)" />
     </svg>
   );
 }

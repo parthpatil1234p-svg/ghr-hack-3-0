@@ -89,7 +89,7 @@ export function CountdownLedger({ targetIso, dateLabel, note }: CountdownLedgerP
 
       <div className="h-[2px] w-full bg-[var(--rule)]" aria-hidden="true">
         <div
-          className="h-full bg-gradient-to-r from-[#ffb020] via-[#ff6a2b] to-[#3fe0d0] transition-[width] duration-700 ease-out"
+          className="h-full bg-gradient-to-r from-[#2ee59d] via-[#1f8a5b] to-[#d9483b] transition-[width] duration-700 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>

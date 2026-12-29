@@ -117,7 +117,7 @@ export function App() {
                   className="h-16 w-24 shrink-0 rounded-lg border rule-hairline"
                   style={{
                     background:
-                      'linear-gradient(135deg, #1a1417 0%, #472119 42%, #ff6a2b 78%, #ffb020 100%)',
+                      'linear-gradient(135deg, #090b0a 0%, #121614 42%, #1f8a5b 82%, #2ee59d 100%)',
                   }}
                 />
                 <div className="min-w-0 flex-1">
@@ -442,7 +442,7 @@ export function App() {
                   </div>
                   <div className="mt-3 h-1 w-full bg-[var(--rule)]">
                     <div
-                      className="h-full bg-gradient-to-r from-[#ffb020] via-[#ff6a2b] to-[#3fe0d0]"
+                      className="h-full bg-gradient-to-r from-[#2ee59d] via-[#1f8a5b] to-[#27b97a]"
                       style={{ width: `${pillar.weight * 2.5}%`, maxWidth: '100%' }}
                     />
                   </div>
