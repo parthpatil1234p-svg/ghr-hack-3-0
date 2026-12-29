@@ -214,12 +214,14 @@ function UpgradedConvergenceScene({ active, theme }: { active: boolean; theme: T
       (gltf) => {
         if (cancelled) return;
         const root = gltf.scene;
-        root.position.set(0, -0.45, -0.8);
+        // Rotate Blender Z-up arena front cleanly toward the camera
+        root.position.set(0, -0.55, -0.6);
+        root.scale.set(0.88, 0.88, 0.88);
         root.traverse((obj) => {
           const mesh = obj as Mesh;
           if (!mesh.isMesh) return;
           const mat = mesh.material as MeshStandardMaterial;
-          if (mat.name === 'Mat_Obsidian_Terrain') {
+          if (mat.name === 'Mat_Obsidian_Terrain' || mat.name === 'PBR_Obsidian_Ground') {
             mesh.receiveShadow = true;
             mesh.castShadow = false;
           } else {
@@ -269,15 +271,15 @@ function UpgradedConvergenceScene({ active, theme }: { active: boolean; theme: T
         const mesh = obj as Mesh;
         if (!mesh.isMesh || !mesh.material) return;
         const mat = mesh.material as MeshStandardMaterial;
-        if (mat.name === 'Mat_Obsidian_Terrain') {
+        if (mat.name === 'Mat_Obsidian_Terrain' || mat.name === 'PBR_Obsidian_Ground') {
           mat.color.set(isLight ? '#8ea097' : '#0d1512');
           mat.metalness = isLight ? 0.12 : 0.16;
-          mat.roughness = 0.78;
+          mat.roughness = 0.80;
           mat.bumpMap = surfaceMaps.bumpMap;
           mat.bumpScale = 0.045;
           mat.roughnessMap = surfaceMaps.roughnessMap;
           mat.toneMapped = true;
-        } else if (mat.name === 'Mat_Containment_Alloy') {
+        } else if (mat.name === 'Mat_Containment_Alloy' || mat.name === 'PBR_Brushed_Iron') {
           mat.color.set(isLight ? '#4f6359' : '#1b2e26');
           mat.metalness = 0.86;
           mat.roughness = 0.28;
@@ -286,10 +288,15 @@ function UpgradedConvergenceScene({ active, theme }: { active: boolean; theme: T
           mat.emissive.set(isLight ? '#157347' : '#2ee59d');
           mat.emissiveIntensity = isLight ? 0.06 : 0.18;
           mat.toneMapped = true;
-        } else if (mat.name === 'Mat_Emerald_Rift') {
+        } else if (mat.name === 'Mat_Emerald_Rift' || mat.name === 'HDR_Emerald_Beam') {
           mat.color.set(isLight ? '#157347' : '#10b981');
           mat.emissive.set(isLight ? '#198754' : '#10b981');
           mat.emissiveIntensity = isLight ? 0.95 : 1.75;
+          mat.toneMapped = false;
+        } else if (mat.name === 'HDR_Silver_Beam') {
+          mat.color.set(isLight ? '#d8e3de' : '#e8f5ef');
+          mat.emissive.set(isLight ? '#cfdcd6' : '#e8f5ef');
+          mat.emissiveIntensity = isLight ? 0.75 : 1.65;
           mat.toneMapped = false;
         }
         mat.needsUpdate = true;
