@@ -18,8 +18,8 @@ export function SunsetSkyline() {
         style={{ background: 'var(--sky-gradient)' }}
       />
 
-      {/* Reserved-size slot for lazy-loaded low-poly 3D coastal sun (static SVG fallback first) */}
-      <div className="pointer-events-auto absolute right-[4%] top-[16%] h-[240px] w-[240px] sm:right-[8%] sm:top-[14%] sm:h-[340px] sm:w-[340px] lg:right-[11%] lg:h-[390px] lg:w-[390px]">
+      {/* Reserved-size slot positioned cleanly in upper-right sky clear of countdown card */}
+      <div className="pointer-events-auto absolute right-[4%] top-[4%] h-[220px] w-[220px] sm:right-[7%] sm:top-[4%] sm:h-[300px] sm:w-[300px] lg:right-[9%] lg:top-[5%] lg:h-[340px] lg:w-[340px]">
         <HeroAccent3D />
       </div>
 
