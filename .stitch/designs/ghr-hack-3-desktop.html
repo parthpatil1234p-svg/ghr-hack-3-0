@@ -1,0 +1,892 @@
+﻿<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GHR Hack 3.0 â€” Edition 3.0 | 36-Hour Campus Engineering Sprint</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#dfe2ef",
+            "inverse-primary": "#855300",
+            "primary-fixed-dim": "#ffb95f",
+            "primary-fixed": "#ffddb8",
+            "inverse-on-surface": "#2c303a",
+            "surface-tint": "#ffb95f",
+            "on-background": "#dfe2ef",
+            "on-tertiary": "#233143",
+            "on-primary-fixed-variant": "#653e00",
+            "error-container": "#93000a",
+            "on-secondary": "#5a1c00",
+            "outline-variant": "#534434",
+            "surface-container-highest": "#31353f",
+            "tertiary-fixed": "#d4e4fa",
+            "on-surface-variant": "#d8c3ad",
+            "error": "#ffb4ab",
+            "surface-container": "#1c1f29",
+            "secondary-fixed-dim": "#ffb599",
+            "tertiary": "#becee4",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "on-error": "#690005",
+            "surface-variant": "#31353f",
+            "secondary-fixed": "#ffdbce",
+            "primary": "#ffc174",
+            "surface-container-lowest": "#0a0e17",
+            "background": "#0f131c",
+            "on-secondary-fixed": "#370e00",
+            "on-primary-fixed": "#2a1700",
+            "inverse-surface": "#dfe2ef",
+            "outline": "#a08e7a",
+            "primary-container": "#f59e0b",
+            "on-error-container": "#ffdad6",
+            "on-secondary-container": "#ffcebc",
+            "tertiary-fixed-dim": "#b9c8de",
+            "on-tertiary-fixed": "#0d1c2d",
+            "surface-dim": "#0f131c",
+            "secondary-container": "#a63b01",
+            "on-tertiary-fixed-variant": "#39485a",
+            "on-primary-container": "#613b00",
+            "surface-container-high": "#262a34",
+            "surface-bright": "#353943",
+            "on-tertiary-container": "#364557",
+            "tertiary-container": "#a3b2c7",
+            "secondary": "#ffb599",
+            "on-primary": "#472a00",
+            "surface-container-low": "#181b25",
+            "surface": "#0f131c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "4rem"
+          },
+          "fontFamily": {
+            "body-md": ["Hanken Grotesk"],
+            "label-sm": ["JetBrains Mono"],
+            "label-lg": ["JetBrains Mono"],
+            "body-lg": ["Hanken Grotesk"],
+            "headline-sm": ["Hanken Grotesk"],
+            "body-sm": ["Hanken Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Bebas Neue"],
+            "display-xl-mobile": ["Bebas Neue"],
+            "headline-lg": ["Bebas Neue"],
+            "display-xl": ["Bebas Neue"],
+            "headline-md": ["Bebas Neue"]
+          },
+          "fontSize": {
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["36px", { "lineHeight": "38px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "display-xl-mobile": ["56px", { "lineHeight": "54px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "headline-lg": ["56px", { "lineHeight": "56px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "display-xl": ["96px", { "lineHeight": "88px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "headline-md": ["32px", { "lineHeight": "36px", "letterSpacing": "0.03em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker 32s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- 1. Top Navigation Bar -->
+<header class="bg-surface dark:bg-surface docked full-width sticky top-0 z-50 border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center w-full px-6 md:px-12 max-w-[1360px] mx-auto py-4">
+<a class="flex items-center gap-3 group" href="#">
+<div class="w-8 h-8 border border-primary flex items-center justify-center bg-surface-container-lowest">
+<svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+<line x1="12" x2="12" y1="22" y2="12"></line>
+<line x1="22" x2="12" y1="8.5" y2="12"></line>
+<line x1="2" x2="12" y1="8.5" y2="12"></line>
+</svg>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-surface tracking-wider">GHR Hack 3.0</span>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#format">Format</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#tracks">Tracks</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#schedule">Schedule</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#prizes">Prizes</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#faq">FAQ</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="hidden sm:inline-flex items-center gap-2 px-4 py-2 border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors duration-150" onclick="openHodModal()" type="button">
+          HOD Brief
+        </button>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-150" href="https://unstop.com" rel="noopener noreferrer" target="_blank">
+          Register on Unstop
+        </a>
+</div>
+</div>
+</header>
+<main>
+<!-- 2. Hero Section (Theatrical Poster Lockup) -->
+<section class="relative min-h-[calc(100vh-73px)] flex items-center border-b border-outline-variant overflow-hidden bg-surface-container-lowest">
+<!-- Atmospheric Coastal Dusk Backdrop -->
+<div class="absolute inset-0 pointer-events-none">
+<img class="w-full h-full object-cover opacity-35 mix-blend-screen" data-alt="Atmospheric coastal dusk horizon at nightfall with distant waterfront city silhouettes and subtle palm tree silhouettes along the far right shoreline. Deep obsidian-navy night sky transitioning to a restrained warm amber-coral glow at the low horizon. High-contrast editorial theatrical poster mood with vast negative space on the left." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh6Ko4Mb3Vp-vr6v78BA5mEGXT-mFoWCg7JLqU_W_tLselFdZZ6r2QJry2GndtueSctrpgFkBvVA0rSdMH5U594dvyopB1Ahp9poVVm6-oN4R6R5KCsSQo3lAZgUT-N_ofEXyCQ9Rkt_PnzRHokrHf2F-QLt7Avf5QSrThnlIpNedCeMjxhr3xXEcMjeaRrJyjnpEERTmu3wX6y2VZ8Dao3uDo_9JKMp78Utqz6oAkSDH1TlQ7HJQdgKrWJFyptg"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/85 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-surface-container-lowest/50"></div>
+</div>
+<div class="relative z-10 w-full max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+<!-- Left Column: Monumental Poster Lockup -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<div class="inline-flex items-center gap-3 self-start border border-outline-variant px-3 py-1.5 bg-surface-container-lowest/90">
+<span class="w-2 h-2 bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-primary uppercase">Edition 3.0 // Flagship Campus Sprint</span>
+</div>
+<h1 class="font-display-xl-mobile text-display-xl-mobile md:font-display-xl md:text-display-xl text-on-surface uppercase tracking-wide">
+            GHR HACK<br/>
+<span class="text-primary">EDITION 3.0</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            A 36-hour in-person student engineering sprint at GHR Campus. Build production-grade software and hardware prototypes from scratchâ€”with all registrations, abstract submissions, shortlisting, QR check-in, and certificates powered exclusively by Unstop.
+          </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center gap-3 px-7 py-3.5 bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-150" href="https://unstop.com" rel="noopener noreferrer" target="_blank">
+<span>Register on Unstop</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_outward">arrow_outward</span>
+</a>
+<a class="inline-flex items-center gap-3 px-7 py-3.5 border border-outline text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors duration-150" href="#tracks">
+<span>View Tracks</span>
+</a>
+</div>
+<div class="pt-6 border-t border-outline-variant flex flex-wrap items-center gap-x-6 gap-y-2 font-label-md text-label-md text-on-surface-variant">
+<span>20â€“21 Feb 2027 Draft</span>
+<span class="text-outline">/</span>
+<span>Innovation Auditorium &amp; Labs, GHR Campus</span>
+<span class="text-outline">/</span>
+<span>2â€“4 members</span>
+</div>
+</div>
+<!-- Right Column: Hairline-Divided Countdown Ledger -->
+<div class="lg:col-span-4 border border-outline-variant bg-surface-container-lowest/90">
+<div class="px-5 py-3 border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-primary uppercase">Countdown to Kickoff</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">IST (UTC+5:30)</span>
+</div>
+<div class="grid grid-cols-4 divide-x divide-outline-variant">
+<div class="p-4 text-center">
+<div class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface" id="cd-days">00</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Days</div>
+</div>
+<div class="p-4 text-center">
+<div class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface" id="cd-hours">00</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Hours</div>
+</div>
+<div class="p-4 text-center">
+<div class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface" id="cd-mins">00</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Minutes</div>
+</div>
+<div class="p-4 text-center">
+<div class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary" id="cd-secs">00</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Seconds</div>
+</div>
+</div>
+<div class="px-5 py-3 border-t border-outline-variant bg-surface-container-low">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Zero separate portal logins. Unstop handles team formation, abstract screening, and campus QR check-in.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Facts Ruled Bar & Editorial Marquee -->
+<section class="border-b border-outline-variant bg-surface-container-low">
+<div class="max-w-[1360px] mx-auto grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-outline-variant">
+<div class="p-6 md:p-8 flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Duration</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">36h Offline Sprint</span>
+</div>
+<div class="p-6 md:p-8 flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Cohort</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">500+ Participants</span>
+</div>
+<div class="p-6 md:p-8 flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Rewards</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">â‚¹2.5L+* Draft Prize Pool</span>
+</div>
+<div class="p-6 md:p-8 flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Domains</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">05 Tracks</span>
+</div>
+</div>
+<!-- Editorial Marquee -->
+<div class="border-t border-outline-variant bg-surface-container-lowest py-3 overflow-hidden">
+<div class="animate-ticker font-label-md text-label-md text-on-surface-variant uppercase">
+<span class="mx-6">36-HOUR IN-PERSON BUILD</span>
+<span class="text-primary">â€¢</span>
+<span class="mx-6">UNSTOP EXCLUSIVE REGISTRATION &amp; QR CHECK-IN</span>
+<span class="text-primary">â€¢</span>
+<span class="mx-6">THREE GRADED MENTOR CHECKPOINTS</span>
+<span class="text-primary">â€¢</span>
+<span class="mx-6">LIVE STAGE DEMOS ONLY â€” NO PRE-RECORDED DECKS</span>
+<span class="text-primary">â€¢</span>
+<span class="mx-6">ORIGINAL CODE COMMITTED ON CAMPUS</span>
+<span class="text-primary">â€¢</span>
+<span class="mx-6">36-HOUR IN-PERSON BUILD</span>
+<span class="text-primary">â€¢</span>
+<span class="mx-6">UNSTOP EXCLUSIVE REGISTRATION &amp; QR CHECK-IN</span>
+<span class="text-primary">â€¢</span>
+<span class="mx-6">THREE GRADED MENTOR CHECKPOINTS</span>
+<span class="text-primary">â€¢</span>
+<span class="mx-6">LIVE STAGE DEMOS ONLY â€” NO PRE-RECORDED DECKS</span>
+<span class="text-primary">â€¢</span>
+<span class="mx-6">ORIGINAL CODE COMMITTED ON CAMPUS</span>
+<span class="text-primary">â€¢</span>
+</div>
+</div>
+</section>
+<!-- 4. Format Section (Lean Architecture) -->
+<section class="border-b border-outline-variant py-16 md:py-24" id="format">
+<div class="max-w-[1360px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+<div class="lg:col-span-5 flex flex-col gap-4">
+<span class="font-label-sm text-label-sm text-primary uppercase">01 // Lean Architecture</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface uppercase">
+            Zero-Friction<br/>Sprint Format
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            GHR Hack 3.0 eliminates fragmented Google Forms, Discord-only announcements, and manual attendance sheets. Everything from team formation to final verified certificates runs through a single Unstop pipeline.
+          </p>
+</div>
+<div class="lg:col-span-7 border-t border-outline-variant divide-y divide-outline-variant">
+<div class="py-6 flex flex-col sm:flex-row gap-4 sm:gap-8">
+<span class="font-label-lg text-label-lg text-primary shrink-0">01</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Registration on Unstop</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                Form teams of 2â€“4 members, select your primary track, and submit a concise 1-page problem abstract directly on Unstop. Shortlisted teams receive instant campus QR passes.
+              </p>
+</div>
+</div>
+<div class="py-6 flex flex-col sm:flex-row gap-4 sm:gap-8">
+<span class="font-label-lg text-label-lg text-primary shrink-0">02</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Three Graded Checkpoints</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                Progress is evaluated at Hour 08 (Architecture), Hour 20 (Working Core), and Hour 32 (Integration). Mentors verify live Git commits and hardware wiring on the floor.
+              </p>
+</div>
+</div>
+<div class="py-6 flex flex-col sm:flex-row gap-4 sm:gap-8">
+<span class="font-label-lg text-label-lg text-primary shrink-0">03</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Live Stage Demos Only</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                Top finalists pitch in the Innovation Auditorium with a strict 4-minute live product demo and 2-minute jury Q&amp;A. Pre-recorded demo videos are disqualified.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Five Tracks Index Table -->
+<section class="border-b border-outline-variant py-16 md:py-24 bg-surface-container-low" id="tracks">
+<div class="max-w-[1360px] mx-auto px-6 md:px-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase">02 // Problem Domains</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface uppercase mt-2">
+              Five Engineering Tracks
+            </h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+            Select any track row to inspect sample problem statements, technical constraints, and expected deliverables.
+          </p>
+</div>
+<div class="border-t border-b border-outline-variant divide-y divide-outline-variant">
+<!-- Track 01 -->
+<div class="group py-6 px-4 -mx-4 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-surface-container transition-colors duration-150" onclick="openTrackModal(0)">
+<div class="flex items-baseline gap-6">
+<span class="font-label-lg text-label-lg text-primary">01</span>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Applied AI &amp; Workflows</h3>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 pl-10 md:pl-0">
+<span class="font-body-md text-body-md text-on-surface-variant">Autonomous agents, local inference &amp; domain copilots</span>
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary shrink-0">
+                Details <span class="material-symbols-outlined text-[16px]" data-icon="north_east">north_east</span>
+</span>
+</div>
+</div>
+<!-- Track 02 -->
+<div class="group py-6 px-4 -mx-4 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-surface-container transition-colors duration-150" onclick="openTrackModal(1)">
+<div class="flex items-baseline gap-6">
+<span class="font-label-lg text-label-lg text-primary">02</span>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Cloud &amp; DevTools</h3>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 pl-10 md:pl-0">
+<span class="font-body-md text-body-md text-on-surface-variant">CI/CD observability, developer CLIs &amp; edge runtimes</span>
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary shrink-0">
+                Details <span class="material-symbols-outlined text-[16px]" data-icon="north_east">north_east</span>
+</span>
+</div>
+</div>
+<!-- Track 03 -->
+<div class="group py-6 px-4 -mx-4 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-surface-container transition-colors duration-150" onclick="openTrackModal(2)">
+<div class="flex items-baseline gap-6">
+<span class="font-label-lg text-label-lg text-primary">03</span>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Security &amp; Digital Trust</h3>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 pl-10 md:pl-0">
+<span class="font-body-md text-body-md text-on-surface-variant">Zero-trust auth, supply-chain auditing &amp; privacy</span>
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary shrink-0">
+                Details <span class="material-symbols-outlined text-[16px]" data-icon="north_east">north_east</span>
+</span>
+</div>
+</div>
+<!-- Track 04 -->
+<div class="group py-6 px-4 -mx-4 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-surface-container transition-colors duration-150" onclick="openTrackModal(3)">
+<div class="flex items-baseline gap-6">
+<span class="font-label-lg text-label-lg text-primary">04</span>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">FinTech &amp; Public Goods</h3>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 pl-10 md:pl-0">
+<span class="font-body-md text-body-md text-on-surface-variant">UPI-grade rails, civic transparency &amp; micro-credit</span>
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary shrink-0">
+                Details <span class="material-symbols-outlined text-[16px]" data-icon="north_east">north_east</span>
+</span>
+</div>
+</div>
+<!-- Track 05 -->
+<div class="group py-6 px-4 -mx-4 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-surface-container transition-colors duration-150" onclick="openTrackModal(4)">
+<div class="flex items-baseline gap-6">
+<span class="font-label-lg text-label-lg text-primary">05</span>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Campus IoT &amp; Sustainability</h3>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 pl-10 md:pl-0">
+<span class="font-body-md text-body-md text-on-surface-variant">Smart energy metering, telemetry &amp; waste logistics</span>
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary shrink-0">
+                Details <span class="material-symbols-outlined text-[16px]" data-icon="north_east">north_east</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Interactive 36-Hour Schedule -->
+<section class="border-b border-outline-variant py-16 md:py-24" id="schedule">
+<div class="max-w-[1360px] mx-auto px-6 md:px-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase">03 // Run of Show</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface uppercase mt-2">
+              36-Hour Schedule
+            </h2>
+</div>
+<!-- Underline Tab Selector -->
+<div class="flex items-center gap-8 border-b border-outline-variant">
+<button class="pb-3 font-label-lg text-label-lg text-primary border-b-2 border-primary transition-colors" id="tab-day01" onclick="switchSchedule('day01')" type="button">Day 01</button>
+<button class="pb-3 font-label-lg text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-on-surface transition-colors" id="tab-overnight" onclick="switchSchedule('overnight')" type="button">Overnight</button>
+<button class="pb-3 font-label-lg text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-on-surface transition-colors" id="tab-day02" onclick="switchSchedule('day02')" type="button">Day 02</button>
+</div>
+</div>
+<div class="border-t border-b border-outline-variant divide-y divide-outline-variant" id="schedule-list">
+<!-- Populated by JS -->
+</div>
+</div>
+</section>
+<!-- 7. Prizes & Special Awards -->
+<section class="border-b border-outline-variant py-16 md:py-24 bg-surface-container-low" id="prizes">
+<div class="max-w-[1360px] mx-auto px-6 md:px-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase">04 // Rewards &amp; Recognition</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface uppercase mt-2">
+              Prizes &amp; Special Awards
+            </h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">*Draft figures subject to final HOD &amp; sponsor approval</span>
+</div>
+<!-- Ruled 3-Column Podium Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 border border-outline-variant divide-y md:divide-y-0 md:divide-x divide-outline-variant bg-surface-container-lowest">
+<div class="p-8 flex flex-col justify-between gap-6">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase">Rank 01 // Grand Champion</span>
+<div class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-2">â‚¹1,00,000*</div>
+</div>
+<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant border-t border-outline-variant pt-4">
+<li>â€¢ Direct Fast-Track to Campus Incubator</li>
+<li>â€¢ Unstop Verified Winner Certificate</li>
+<li>â€¢ Industry Mentorship Credits</li>
+</ul>
+</div>
+<div class="p-8 flex flex-col justify-between gap-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Rank 02 // First Runner-Up</span>
+<div class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-2">â‚¹60,000*</div>
+</div>
+<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant border-t border-outline-variant pt-4">
+<li>â€¢ Cloud &amp; API Developer Credits</li>
+<li>â€¢ Unstop Verified Runner-Up Certificate</li>
+<li>â€¢ Hardware Lab Access Pass</li>
+</ul>
+</div>
+<div class="p-8 flex flex-col justify-between gap-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Rank 03 // Second Runner-Up</span>
+<div class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-2">â‚¹40,000*</div>
+</div>
+<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant border-t border-outline-variant pt-4">
+<li>â€¢ Developer Tooling Licenses</li>
+<li>â€¢ Unstop Verified Finalist Certificate</li>
+<li>â€¢ Official GHR Hack 3.0 Merch Kit</li>
+</ul>
+</div>
+</div>
+<!-- 4-Column Bottom Row for Special Awards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-x border-b border-outline-variant divide-y sm:divide-y-0 sm:divide-x divide-outline-variant">
+<div class="p-6">
+<span class="font-label-sm text-label-sm text-primary uppercase">Special Award</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Best First-Year Team</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">â‚¹12,500* for the highest-scoring freshman squad.</p>
+</div>
+<div class="p-6">
+<span class="font-label-sm text-label-sm text-primary uppercase">Special Award</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Best Product Craft</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">â‚¹12,500* for exceptional UI/UX &amp; polish.</p>
+</div>
+<div class="p-6">
+<span class="font-label-sm text-label-sm text-primary uppercase">Special Award</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Best All-Women Team</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">â‚¹12,500* recognizing women-led engineering.</p>
+</div>
+<div class="p-6">
+<span class="font-label-sm text-label-sm text-primary uppercase">Special Award</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Best Social Impact</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">â‚¹12,500* for civic or campus sustainability.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. 100-Point Evaluation Rubric -->
+<section class="border-b border-outline-variant py-16 md:py-24">
+<div class="max-w-[1360px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-5">
+<span class="font-label-sm text-label-sm text-primary uppercase">05 // Judging Criteria</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface uppercase mt-2">
+            100-Point<br/>Evaluation Rubric
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">
+            Every team is scored transparently on Unstop by a panel of industry engineers and faculty leads. Slide decks carry zero weight without a working, live-executed prototype.
+          </p>
+</div>
+<div class="lg:col-span-7 space-y-6">
+<div class="border border-outline-variant p-6 bg-surface-container-low">
+<div class="flex justify-between items-baseline mb-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Technical Execution</span>
+<span class="font-label-lg text-label-lg text-primary">30%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest">
+<div class="h-full bg-primary-container w-[30%]"></div>
+</div>
+</div>
+<div class="border border-outline-variant p-6 bg-surface-container-low">
+<div class="flex justify-between items-baseline mb-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Problem Fit &amp; Originality</span>
+<span class="font-label-lg text-label-lg text-primary">25%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest">
+<div class="h-full bg-primary-container w-[25%]"></div>
+</div>
+</div>
+<div class="border border-outline-variant p-6 bg-surface-container-low">
+<div class="flex justify-between items-baseline mb-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Interface &amp; Demo Clarity</span>
+<span class="font-label-lg text-label-lg text-primary">25%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest">
+<div class="h-full bg-primary-container w-[25%]"></div>
+</div>
+</div>
+<div class="border border-outline-variant p-6 bg-surface-container-low">
+<div class="flex justify-between items-baseline mb-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Feasibility &amp; Impact</span>
+<span class="font-label-lg text-label-lg text-primary">20%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest">
+<div class="h-full bg-primary-container w-[20%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. Organizing Leads & Sponsorship Slots -->
+<section class="border-b border-outline-variant py-16 md:py-24 bg-surface-container-low">
+<div class="max-w-[1360px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<!-- Organizing Leads -->
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase">06 // Governance</span>
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase mt-2 mb-6">Organizing Leads</h2>
+<div class="border-t border-b border-outline-variant divide-y divide-outline-variant">
+<div class="py-4 flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface">Faculty Convener</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Dr. [HOD / Dept. Lead]</span>
+</div>
+<div class="py-4 flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface">Student Lead â€” Operations</span>
+<span class="font-label-md text-label-md text-on-surface-variant">[Lead Name Placeholder]</span>
+</div>
+<div class="py-4 flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface">Student Lead â€” Technical</span>
+<span class="font-label-md text-label-md text-on-surface-variant">[Tech Lead Placeholder]</span>
+</div>
+<div class="py-4 flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface">Unstop &amp; PR Coordinator</span>
+<span class="font-label-md text-label-md text-on-surface-variant">[PR Lead Placeholder]</span>
+</div>
+</div>
+</div>
+<!-- Sponsorship Slots -->
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase">07 // Partnerships</span>
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase mt-2 mb-6">Open Sponsorship Slots</h2>
+<div class="border-t border-b border-outline-variant divide-y divide-outline-variant">
+<div class="py-4 flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface">Title Partner</span>
+<span class="font-label-sm text-label-sm text-primary border border-outline-variant px-2.5 py-1">1 Slot Open</span>
+</div>
+<div class="py-4 flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface">Gold Partner</span>
+<span class="font-label-sm text-label-sm text-primary border border-outline-variant px-2.5 py-1">2 Slots Open</span>
+</div>
+<div class="py-4 flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface">Track Sponsors</span>
+<span class="font-label-sm text-label-sm text-primary border border-outline-variant px-2.5 py-1">5 Slots Open</span>
+</div>
+<div class="py-4 flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface">Community Partners</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant border border-outline-variant px-2.5 py-1">Open</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. FAQ Accordion -->
+<section class="border-b border-outline-variant py-16 md:py-24" id="faq">
+<div class="max-w-[900px] mx-auto px-6 md:px-12">
+<div class="mb-10">
+<span class="font-label-sm text-label-sm text-primary uppercase">08 // Clarifications</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface uppercase mt-2">
+            Frequently Asked Questions
+          </h2>
+</div>
+<div class="border-t border-b border-outline-variant divide-y divide-outline-variant">
+<div class="faq-item">
+<button class="w-full py-5 flex justify-between items-center text-left gap-4" onclick="toggleFaq(this)" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface">How do we register and check in?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-200" data-icon="add">add</span>
+</button>
+<div class="faq-content hidden pb-5 font-body-md text-body-md text-on-surface-variant">
+              All registrations, team formation (2â€“4 members), and abstract submissions happen exclusively on Unstop. Once shortlisted, your team receives a unique Unstop QR code for physical check-in at Innovation Auditorium.
+            </div>
+</div>
+<div class="faq-item">
+<button class="w-full py-5 flex justify-between items-center text-left gap-4" onclick="toggleFaq(this)" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface">Who is eligible and is there an entry fee?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-200" data-icon="add">add</span>
+</button>
+<div class="faq-content hidden pb-5 font-body-md text-body-md text-on-surface-variant">
+              GHR Hack 3.0 is open to all undergraduate and postgraduate engineering, design, and science students with a valid college ID. Registration and participation are completely free.
+            </div>
+</div>
+<div class="faq-item">
+<button class="w-full py-5 flex justify-between items-center text-left gap-4" onclick="toggleFaq(this)" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface">What are the originality and IP rules?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-200" data-icon="add">add</span>
+</button>
+<div class="faq-content hidden pb-5 font-body-md text-body-md text-on-surface-variant">
+              All code, designs, and hardware assemblies must be built fresh during the 36-hour sprint. Open-source libraries and public APIs are permitted, and teams retain 100% intellectual property rights to their projects.
+            </div>
+</div>
+<div class="faq-item">
+<button class="w-full py-5 flex justify-between items-center text-left gap-4" onclick="toggleFaq(this)" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface">Where are PR &amp; schedule updates published?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-200" data-icon="add">add</span>
+</button>
+<div class="faq-content hidden pb-5 font-body-md text-body-md text-on-surface-variant">
+              Official announcements, problem statement refinements, and final HOD-approved prize breakdowns are pushed directly via Unstop email/announcements and mirrored on this page.
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- 11. Final Call-to-Action Band -->
+<section class="border-b border-outline-variant py-20 md:py-28 bg-surface-container-lowest">
+<div class="max-w-[1360px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase">Edition 3.0 // 20â€“21 Feb 2027 Draft</span>
+<h2 class="font-display-xl-mobile text-display-xl-mobile md:font-display-xl md:text-display-xl text-on-surface uppercase mt-2">
+            Ready to ship?
+          </h2>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-3 px-8 py-4 bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-150" href="https://unstop.com" rel="noopener noreferrer" target="_blank">
+            Register on Unstop
+          </a>
+<button class="inline-flex items-center gap-3 px-8 py-4 border border-outline text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors duration-150" onclick="openHodModal()" type="button">
+            HOD &amp; PR Brief
+          </button>
+</div>
+</div>
+</section>
+</main>
+<!-- 12. Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest docked full-width border-t border-outline-variant dark:border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-6 md:px-12 max-w-[1360px] mx-auto py-8 gap-4">
+<div class="flex flex-col md:flex-row items-center gap-3 text-center md:text-left">
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-surface">GHR Hack 3.0</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Â© 2025 GHR Hack 3.0 â€” Edition 3.0. Powered by Unstop.</span>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#format">Format</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#tracks">Tracks</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#schedule">Schedule</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#prizes">Prizes</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#faq">FAQ</a>
+<a class="font-label-sm text-label-sm text-primary hover:underline" href="mailto:hack@ghrcampus.edu.in">hack@ghrcampus.edu.in</a>
+</div>
+</div>
+</footer>
+<!-- Interactive Track Brief Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/90 p-4" id="track-modal">
+<div class="w-full max-w-2xl border border-outline-variant bg-surface-container-low p-6 md:p-8">
+<div class="flex justify-between items-start gap-4 border-b border-outline-variant pb-4">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase" id="tm-index">Track 01</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1" id="tm-title">Track Title</h3>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-primary" onclick="closeTrackModal()" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="py-6 space-y-5">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Sample Challenges</span>
+<ul class="mt-2 space-y-2 font-body-md text-body-md text-on-surface" id="tm-challenges"></ul>
+</div>
+<div class="border-t border-outline-variant pt-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Expected Deliverables</span>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant" id="tm-deliverables"></p>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-4 flex justify-end gap-3">
+<button class="px-5 py-2 border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-high" onclick="closeTrackModal()" type="button">Close</button>
+<a class="px-5 py-2 bg-primary-container text-on-primary-fixed font-label-md text-label-md hover:bg-secondary-container hover:text-on-secondary-container" href="https://unstop.com" rel="noopener noreferrer" target="_blank">Register Track on Unstop</a>
+</div>
+</div>
+</div>
+<!-- Interactive HOD & PR Brief Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/90 p-4" id="hod-modal">
+<div class="w-full max-w-xl border border-outline-variant bg-surface-container-low p-6 md:p-8">
+<div class="flex justify-between items-start gap-4 border-b border-outline-variant pb-4">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase">Internal Governance</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">HOD &amp; PR Review Brief</h3>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-primary" onclick="closeHodModal()" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="py-6 space-y-3 font-body-sm text-body-sm text-on-surface-variant">
+<p>â€¢ <strong class="text-on-surface">Event Dates:</strong> 20â€“21 Feb 2027 (Draft â€” awaiting final academic calendar sign-off).</p>
+<p>â€¢ <strong class="text-on-surface">Venue:</strong> Innovation Auditorium &amp; Departmental Labs, GHR Campus.</p>
+<p>â€¢ <strong class="text-on-surface">Platform:</strong> 100% Unstop-managed registration, QR attendance, and certificates.</p>
+<p>â€¢ <strong class="text-on-surface">Prize Pool:</strong> â‚¹2.5L+* total draft allocation across 3 podium ranks and 4 special awards.</p>
+</div>
+<div class="border-t border-outline-variant pt-4 flex justify-end">
+<button class="px-5 py-2 bg-primary-container text-on-primary-fixed font-label-md text-label-md" onclick="closeHodModal()" type="button">Acknowledge</button>
+</div>
+</div>
+</div>
+<script>
+    // Countdown Timer to 20 Feb 2027
+    const targetDate = new Date("2027-02-20T09:00:00+05:30").getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Track Modal Data
+    const tracksData = [
+      {
+        index: "Track 01",
+        title: "Applied AI & Workflows",
+        challenges: [
+          "Build a local-first document triage agent for campus administration.",
+          "Create an automated code-review & test-generation workflow for student repos."
+        ],
+        deliverables: "Working end-to-end repository, live inference demo, and latency/accuracy benchmark."
+      },
+      {
+        index: "Track 02",
+        title: "Cloud & DevTools",
+        challenges: [
+          "Design a lightweight CLI for instant preview deployments on campus servers.",
+          "Build a real-time observability dashboard for distributed student microservices."
+        ],
+        deliverables: "Installable CLI or web dashboard, reproducible Docker setup, and live stress test."
+      },
+      {
+        index: "Track 03",
+        title: "Security & Digital Trust",
+        challenges: [
+          "Implement a zero-trust credential verifier for campus lab access.",
+          "Build an automated dependency & secret-leak scanner for CI pipelines."
+        ],
+        deliverables: "Threat model documentation, working security tool, and live exploit-mitigation demo."
+      },
+      {
+        index: "Track 04",
+        title: "FinTech & Public Goods",
+        challenges: [
+          "Create a transparent micro-grant tracking ledger for student clubs.",
+          "Build an accessible UPI-compatible split-billing & expense audit tool."
+        ],
+        deliverables: "Interactive web/mobile prototype, transaction state machine, and audit trail demo."
+      },
+      {
+        index: "Track 05",
+        title: "Campus IoT & Sustainability",
+        challenges: [
+          "Deploy a smart classroom energy & occupancy telemetry node.",
+          "Build a campus waste-sorting & collection route optimizer."
+        ],
+        deliverables: "Live sensor/hardware feed or realistic telemetry simulator with actionable dashboard."
+      }
+    ];
+
+    function openTrackModal(idx) {
+      const t = tracksData[idx];
+      document.getElementById("tm-index").textContent = t.index;
+      document.getElementById("tm-title").textContent = t.title;
+      document.getElementById("tm-challenges").innerHTML = t.challenges.map(c => `<li>â€¢ ${c}</li>`).join("");
+      document.getElementById("tm-deliverables").textContent = t.deliverables;
+      const modal = document.getElementById("track-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeTrackModal() {
+      const modal = document.getElementById("track-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openHodModal() {
+      const modal = document.getElementById("hod-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeHodModal() {
+      const modal = document.getElementById("hod-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Schedule Data & Tabs
+    const scheduleData = {
+      day01: [
+        { time: "08:30", title: "Unstop QR Check-in & Lab Allocation", desc: "Physical verification at Innovation Auditorium.", cat: "Logistics" },
+        { time: "10:00", title: "Opening Keynote & Track Briefing", desc: "Rules, rubric walkthrough, and kickoff.", cat: "Ceremony" },
+        { time: "11:00", title: "Hacking Begins â€” Hour 00", desc: "Teams initialize repositories and start building.", cat: "Sprint" },
+        { time: "19:00", title: "Checkpoint 01: Architecture Review", desc: "Mentors evaluate system design and scope.", cat: "Checkpoint" }
+      ],
+      overnight: [
+        { time: "23:30", title: "Midnight Fuel & Debug Clinic", desc: "Coffee service and 1-on-1 mentor debugging.", cat: "Support" },
+        { time: "03:00", title: "Overnight Build Window", desc: "Quiet lab hours for core engineering.", cat: "Sprint" },
+        { time: "07:00", title: "Checkpoint 02: Working Core", desc: "Verification of primary functional prototype.", cat: "Checkpoint" }
+      ],
+      day02: [
+        { time: "13:00", title: "Checkpoint 03: Integration & Polish", desc: "Final mentor feedback before code freeze.", cat: "Checkpoint" },
+        { time: "17:00", title: "Code Freeze & Unstop Submission", desc: "Hard deadline for repo and demo links.", cat: "Deadline" },
+        { time: "18:00", title: "Live Stage Demos & Jury Q&A", desc: "Top finalists present 4-minute live demos.", cat: "Finals" },
+        { time: "20:30", title: "Awards & Closing Ceremony", desc: "Winner announcements and Unstop certificates.", cat: "Ceremony" }
+      ]
+    };
+
+    function switchSchedule(key) {
+      ["day01", "overnight", "day02"].forEach(k => {
+        const btn = document.getElementById("tab-" + k);
+        if (k === key) {
+          btn.classList.add("text-primary", "border-primary");
+          btn.classList.remove("text-on-surface-variant", "border-transparent");
+        } else {
+          btn.classList.remove("text-primary", "border-primary");
+          btn.classList.add("text-on-surface-variant", "border-transparent");
+        }
+      });
+
+      const list = document.getElementById("schedule-list");
+      list.innerHTML = scheduleData[key].map(item => `
+        <div class="py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-4 sm:gap-8">
+            <span class="font-label-lg text-label-lg text-primary w-16 shrink-0">${item.time}</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">${item.title}</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">${item.desc}</p>
+            </div>
+          </div>
+          <span class="self-start md:self-center font-label-sm text-label-sm text-on-surface-variant border border-outline-variant px-2.5 py-1 uppercase">${item.cat}</span>
+        </div>
+      `).join("");
+    }
+    switchSchedule("day01");
+
+    // FAQ Accordion
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector(".material-symbols-outlined");
+      const isHidden = content.classList.contains("hidden");
+      content.classList.toggle("hidden");
+      icon.textContent = isHidden ? "remove" : "add";
+    }
+  </script>
+</body></html>

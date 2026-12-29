@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ghrhack.example.edu/sitemap.xml
