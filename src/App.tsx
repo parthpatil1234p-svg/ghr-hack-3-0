@@ -170,7 +170,7 @@ export function App() {
 
         {/* About */}
         <section id="format" className="mx-auto max-w-[1360px] px-6 py-24 lg:px-12">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <p className="font-mono text-xs text-[var(--text-muted)]">01 · About</p>
               <h2 className="mt-2 font-display text-5xl leading-[0.95] text-[var(--text)]">
@@ -179,21 +179,6 @@ export function App() {
               <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
                 No custom logins or duplicate portals. Every team registers once on Unstop and builds on campus.
               </p>
-              <TiltCard className="mt-6" maxTilt={3.5}>
-                <figure className="overflow-hidden rounded-xl border rule-hairline bg-[var(--bg-card)]">
-                  <img
-                    src="./images/ghr-hack-builders.jpg"
-                    alt="Two student developers wearing a GDG lanyard and GHR Hack 3.0 hoodie outside the GHRCEM Jalgaon campus building at sunset"
-                    loading="lazy"
-                    width={608}
-                    height={628}
-                    className="h-auto w-full object-cover"
-                  />
-                  <figcaption className="border-t rule-hairline px-4 py-2.5 font-mono text-[11px] text-[var(--text-muted)]">
-                    GHR Hack 3.0 · GHRCEM, Jalgaon
-                  </figcaption>
-                </figure>
-              </TiltCard>
             </div>
 
             <div className="divide-y divide-[var(--rule)] border-y rule-hairline lg:col-span-8">
