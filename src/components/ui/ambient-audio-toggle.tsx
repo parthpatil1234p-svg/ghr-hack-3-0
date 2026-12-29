@@ -14,28 +14,26 @@ interface SynthGraph {
 
 /**
  * 100% original procedural coastal sunset ambient pad (Web Audio API).
- * - Zero audio file download (0 kB), zero copyright risk.
- * - Off by default; never autoplays even if previously opted in.
- * - Smooth 500ms fade in/out to gain 0.25.
+ * - New visitors default to audio enabled (`enabled === true`).
+ * - Because browsers block audible autoplay before a user gesture, playback fades in
+ *   automatically on the visitor's first click/tap/keydown on the page (unless muted).
+ * - Clicking the speaker button mutes/unmutes immediately and persists the choice.
  * - Pauses automatically when tab is hidden.
- *
- * To swap in a licensed royalty-free MP3 later, drop it at public/audio/ambient-loop.mp3
- * and update LICENSES.md.
  */
 function createAmbientSynth(): SynthGraph {
-  const AudioCtx = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  const AudioCtx =
+    window.AudioContext ||
+    (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   const ctx = new AudioCtx();
 
   const master = ctx.createGain();
   master.gain.value = 0;
 
-  // Warm low-pass filter for a soft sunset dusk pad texture
   const filter = ctx.createBiquadFilter();
   filter.type = 'lowpass';
   filter.frequency.value = 540;
   filter.Q.value = 0.9;
 
-  // Slow breathing modulation on filter cutoff
   const lfo = ctx.createOscillator();
   const lfoGain = ctx.createGain();
   lfo.type = 'sine';
@@ -66,9 +64,18 @@ function createAmbientSynth(): SynthGraph {
   return { ctx, master, oscillators, lfo };
 }
 
+function getInitialEnabled(): boolean {
+  if (typeof window === 'undefined') return true;
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  // New visitors default to ON; only explicit mute ('off') keeps it muted
+  return saved !== 'off';
+}
+
 export function AmbientAudioToggle() {
   const synthRef = useRef<SynthGraph | null>(null);
   const pauseTimerRef = useRef<number | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [enabled, setEnabled] = useState<boolean>(getInitialEnabled);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const clearPauseTimer = () => {
@@ -77,6 +84,26 @@ export function AmbientAudioToggle() {
       pauseTimerRef.current = null;
     }
   };
+
+  const startPlayback = useCallback(async () => {
+    try {
+      clearPauseTimer();
+      if (!synthRef.current) {
+        synthRef.current = createAmbientSynth();
+      }
+      const synth = synthRef.current;
+      if (synth.ctx.state === 'suspended') {
+        await synth.ctx.resume();
+      }
+      const now = synth.ctx.currentTime;
+      synth.master.gain.cancelScheduledValues(now);
+      synth.master.gain.setValueAtTime(synth.master.gain.value, now);
+      synth.master.gain.linearRampToValueAtTime(TARGET_GAIN, now + FADE_SEC);
+      setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
+    }
+  }, []);
 
   const pauseWithFade = useCallback((immediate = false) => {
     const synth = synthRef.current;
@@ -104,31 +131,35 @@ export function AmbientAudioToggle() {
     setIsPlaying(false);
   }, []);
 
-  const handleToggle = async () => {
-    if (isPlaying) {
+  // For new visitors (enabled === true), start smoothly on the first user gesture
+  // anywhere on the page outside the mute button itself.
+  useEffect(() => {
+    if (!enabled || isPlaying) return;
+
+    const unlock = (event: Event) => {
+      if (buttonRef.current && event.target instanceof Node && buttonRef.current.contains(event.target)) {
+        return;
+      }
+      void startPlayback();
+    };
+
+    window.addEventListener('pointerdown', unlock, { once: true, passive: true });
+    window.addEventListener('keydown', unlock, { once: true, passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, [enabled, isPlaying, startPlayback]);
+
+  const handleToggle = () => {
+    if (enabled) {
+      setEnabled(false);
       window.localStorage.setItem(STORAGE_KEY, 'off');
       pauseWithFade(false);
-      return;
-    }
-
-    try {
-      clearPauseTimer();
-      if (!synthRef.current) {
-        synthRef.current = createAmbientSynth();
-      }
-      const synth = synthRef.current;
-      if (synth.ctx.state === 'suspended') {
-        await synth.ctx.resume();
-      }
-      const now = synth.ctx.currentTime;
-      synth.master.gain.cancelScheduledValues(now);
-      synth.master.gain.setValueAtTime(synth.master.gain.value, now);
-      synth.master.gain.linearRampToValueAtTime(TARGET_GAIN, now + FADE_SEC);
-      setIsPlaying(true);
+    } else {
+      setEnabled(true);
       window.localStorage.setItem(STORAGE_KEY, 'on');
-    } catch {
-      setIsPlaying(false);
-      window.localStorage.setItem(STORAGE_KEY, 'off');
+      void startPlayback();
     }
   };
 
@@ -136,11 +167,13 @@ export function AmbientAudioToggle() {
     const onVisibility = () => {
       if (document.hidden && isPlaying) {
         pauseWithFade(true);
+      } else if (!document.hidden && enabled && synthRef.current) {
+        void startPlayback();
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [isPlaying, pauseWithFade]);
+  }, [enabled, isPlaying, pauseWithFade, startPlayback]);
 
   useEffect(() => {
     return () => {
@@ -155,18 +188,19 @@ export function AmbientAudioToggle() {
     };
   }, []);
 
-  const label = isPlaying ? 'Pause ambient music' : 'Play ambient music';
+  const label = enabled ? 'Mute ambient music' : 'Unmute ambient music';
 
   return (
     <button
+      ref={buttonRef}
       type="button"
-      onClick={() => void handleToggle()}
+      onClick={handleToggle}
       aria-label={label}
-      aria-pressed={isPlaying}
+      aria-pressed={!enabled}
       title={label}
       className="btn-secondary fixed bottom-5 right-5 z-50 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border rule-hairline bg-[var(--bg-overlay)] text-[var(--text)] shadow-lg backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-coral)]"
     >
-      {isPlaying ? (
+      {enabled ? (
         <Volume2 className="h-4 w-4 text-[var(--accent-aqua)]" strokeWidth={1.75} aria-hidden="true" />
       ) : (
         <VolumeX className="h-4 w-4 text-[var(--text-secondary)]" strokeWidth={1.75} aria-hidden="true" />
