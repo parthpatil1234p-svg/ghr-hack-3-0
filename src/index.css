@@ -163,6 +163,34 @@
   border-right: 2px solid var(--accent-coral);
 }
 
+/* Chamfered angled-corner geometry for fractured stabilization blocks & slabs */
+.chamfer-card {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+/* Subtle metallic top edge beam on monolithic podium slabs */
+.rift-top-beam {
+  background: linear-gradient(90deg, transparent 0%, var(--accent-coral) 50%, transparent 100%);
+}
+
 /* Subtle CRT horizontal scanline patina for dark command-center surfaces */
 [data-theme="dark"] .tactical-scanlines {
   background-image: repeating-linear-gradient(

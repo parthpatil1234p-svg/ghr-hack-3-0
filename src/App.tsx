@@ -165,7 +165,7 @@ export function App() {
         <section id="format" className="mx-auto max-w-[1360px] px-6 py-24 lg:px-12">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="font-mono text-xs text-[var(--text-muted)]">01 · About</p>
+              <p className="font-mono text-xs tracking-[0.08em] text-[var(--accent-coral)]">ACT I · STABILIZATION</p>
               <h2 className="mt-2 font-display text-5xl leading-[0.95] text-[var(--text)]">
                 How it runs
               </h2>
@@ -174,14 +174,21 @@ export function App() {
               </p>
             </div>
 
-            <div className="divide-y divide-[var(--rule)] border-y rule-hairline lg:col-span-8">
+            <div className="grid gap-4 lg:col-span-8">
               {FORMAT_POINTS.map((point) => (
-                <div key={point.index} className="grid gap-4 py-8 sm:grid-cols-12 sm:items-baseline">
-                  <span className="font-mono text-xs tabular-nums text-[var(--accent-coral)] sm:col-span-1">
-                    {point.index}
+                <div
+                  key={point.index}
+                  className="chamfer-card group relative border rule-hairline bg-[var(--bg-card)] p-6 transition-colors duration-150 hover:bg-[var(--bg-card-hover)] sm:grid sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 w-[2px] bg-[var(--accent-coral)] opacity-50 transition-opacity duration-150 group-hover:opacity-100"
+                  />
+                  <span className="font-mono text-xs tabular-nums tracking-[0.08em] text-[var(--accent-coral)] sm:col-span-2">
+                    [ P-{point.index} ]
                   </span>
-                  <h3 className="text-lg font-medium text-[var(--text)] sm:col-span-4">{point.title}</h3>
-                  <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:col-span-7">{point.body}</p>
+                  <h3 className="mt-2 text-lg font-medium text-[var(--text)] sm:col-span-4 sm:mt-0">{point.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:col-span-6 sm:mt-0">{point.body}</p>
                 </div>
               ))}
             </div>
@@ -193,7 +200,7 @@ export function App() {
           <div className="mx-auto max-w-[1360px] px-6 py-24 lg:px-12">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="font-mono text-xs text-[var(--text-muted)]">02 · Survival missions</p>
+                <p className="font-mono text-xs tracking-[0.08em] text-[var(--accent-coral)]">ACT II · PATCHWORK REALMS</p>
                 <h2 className="mt-2 font-display text-5xl text-[var(--text)]">
                   Six domains
                 </h2>
@@ -272,7 +279,7 @@ export function App() {
           <div className="mx-auto max-w-[1360px] px-6 py-24 lg:px-12">
             <div className="flex flex-col justify-between gap-6 border-b rule-hairline pb-6 lg:flex-row lg:items-end">
               <div>
-                <p className="font-mono text-xs text-[var(--text-muted)]">03</p>
+                <p className="font-mono text-xs tracking-[0.08em] text-[var(--accent-coral)]">ACT III · TIME RUNS OUT</p>
                 <h2 className="mt-2 font-display text-5xl text-[var(--text)]">
                   36-hour schedule
                 </h2>
@@ -316,24 +323,46 @@ export function App() {
                 className="mt-2"
               >
                 <p className="py-4 text-sm text-[var(--text-secondary)]">{currentPhase.dayTitle}</p>
-                <div className="divide-y divide-[var(--rule)] border-t rule-hairline">
-                  {currentPhase.slots.map((slot) => (
-                    <div
-                      key={`${currentPhase.id}-${slot.time}`}
-                      className="grid gap-2 py-6 sm:grid-cols-12 sm:items-baseline"
-                    >
-                      <span className="font-mono text-sm tabular-nums text-[var(--accent-coral)] sm:col-span-2">
-                        {slot.time}
-                      </span>
-                      <div className="sm:col-span-8">
-                        <h3 className="text-base font-medium text-[var(--text)]">{slot.title}</h3>
-                        <p className="mt-1 text-sm text-[var(--text-muted)]">{slot.detail}</p>
-                      </div>
-                      <span className="text-xs text-[var(--text-muted)] sm:col-span-2 sm:text-right">
-                        {slot.type}
-                      </span>
-                    </div>
-                  ))}
+                <div className="relative border-t rule-hairline pt-4">
+                  {/* Vertical temporal fracture spine */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-4 left-[11px] top-6 w-px bg-gradient-to-b from-[var(--accent-coral)] via-[var(--rule)] to-transparent sm:left-[103px]"
+                  />
+                  <div className="space-y-3">
+                    {currentPhase.slots.map((slot) => {
+                      const isAnchor = slot.type === 'Review' || slot.type === 'Finale';
+                      return (
+                        <div
+                          key={`${currentPhase.id}-${slot.time}`}
+                          className="chamfer-sm relative grid gap-2 border rule-hairline bg-[var(--bg-card)]/65 py-5 pl-9 pr-5 sm:grid-cols-12 sm:items-baseline sm:pl-5"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`absolute left-[7px] top-7 h-2.5 w-2.5 rotate-45 border sm:left-[99px] ${
+                              isAnchor
+                                ? 'border-[var(--accent-coral)] bg-[var(--accent-coral)] shadow-[0_0_10px_rgba(46,229,157,0.55)]'
+                                : 'border-[var(--text-muted)] bg-[var(--bg-deep)]'
+                            }`}
+                          />
+                          <span className="font-mono text-sm tabular-nums text-[var(--accent-coral)] sm:col-span-2">
+                            {slot.time}
+                          </span>
+                          <div className="sm:col-span-8 sm:pl-4">
+                            <h3 className="text-base font-medium text-[var(--text)]">{slot.title}</h3>
+                            <p className="mt-1 text-sm text-[var(--text-muted)]">{slot.detail}</p>
+                          </div>
+                          <span
+                            className={`font-mono text-[11px] uppercase tracking-[0.06em] sm:col-span-2 sm:text-right ${
+                              isAnchor ? 'text-[var(--accent-coral)]' : 'text-[var(--text-muted)]'
+                            }`}
+                          >
+                            {slot.type}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -345,7 +374,7 @@ export function App() {
           <div className="mx-auto max-w-[1360px] px-6 lg:px-12">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="font-mono text-xs text-[var(--text-muted)]">04</p>
+                <p className="font-mono text-xs tracking-[0.08em] text-[var(--accent-coral)]">ACT IV · THE CITADEL</p>
                 <h2 className="mt-2 font-display text-5xl text-[var(--text)]">
                   Prizes and special awards
                 </h2>
@@ -355,27 +384,41 @@ export function App() {
               </p>
             </div>
 
-            <TiltCard className="mt-12" maxTilt={2.2}>
-              <SpotlightSurface className="hud-frame rounded-none border rule-hairline bg-[var(--bg-card)]">
-                <div className="grid divide-y divide-[var(--rule)] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-                  {PRIZE_TIERS.map((tier) => (
-                    <div key={tier.rank} className="p-8">
-                      <p className="text-xs text-[var(--text-muted)]">
-                        Rank {tier.rank} · {tier.title}
-                      </p>
-                      <div className="mt-3 font-display text-6xl tabular-nums sunset-accent-text">
-                        {tier.amount}
+            {/* Monolithic stepped podium slabs */}
+            <div className="mt-12 grid items-end gap-4 lg:grid-cols-3">
+              {PRIZE_TIERS.map((tier, idx) => {
+                const heightClass =
+                  idx === 0 ? 'lg:min-h-[300px]' : idx === 1 ? 'lg:min-h-[256px]' : 'lg:min-h-[224px]';
+                const orderClass = idx === 0 ? 'lg:order-2' : idx === 1 ? 'lg:order-1' : 'lg:order-3';
+                return (
+                  <TiltCard key={tier.rank} className={orderClass} maxTilt={2.2}>
+                    <SpotlightSurface
+                      className={`chamfer-card relative flex flex-col justify-between border rule-hairline bg-[var(--bg-card)] p-8 ${heightClass}`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`rift-top-beam absolute inset-x-0 top-0 h-[2px] ${
+                          idx === 0 ? 'opacity-100' : 'opacity-45'
+                        }`}
+                      />
+                      <div>
+                        <p className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                          Rank {tier.rank} · {tier.title}
+                        </p>
+                        <div className="mt-3 font-display text-6xl tabular-nums sunset-accent-text">
+                          {tier.amount}
+                        </div>
                       </div>
-                      <ul className="mt-6 space-y-2 text-sm text-[var(--text-secondary)]">
+                      <ul className="mt-6 space-y-2 border-t rule-hairline pt-4 text-sm text-[var(--text-secondary)]">
                         {tier.perks.map((perk) => (
                           <li key={perk}>{perk}</li>
                         ))}
                       </ul>
-                    </div>
-                  ))}
-                </div>
-              </SpotlightSurface>
-            </TiltCard>
+                    </SpotlightSurface>
+                  </TiltCard>
+                );
+              })}
+            </div>
 
             <div className="mt-6 grid divide-y divide-[var(--rule)] rounded-none border rule-hairline bg-[var(--bg-deep)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
               {SPECIAL_AWARDS.map((award) => (
@@ -394,7 +437,7 @@ export function App() {
         <section className="border-t rule-hairline">
           <div className="mx-auto grid max-w-[1360px] gap-12 px-6 py-24 lg:grid-cols-12 lg:px-12">
             <div className="lg:col-span-4">
-              <p className="font-mono text-xs text-[var(--text-muted)]">05</p>
+              <p className="font-mono text-xs tracking-[0.08em] text-[var(--accent-coral)]">ACT IV · EVALUATION</p>
               <h2 className="mt-2 font-display text-5xl leading-[0.95] text-[var(--text)]">
                 100-point rubric
               </h2>
@@ -404,27 +447,45 @@ export function App() {
             </div>
 
             <div className="divide-y divide-[var(--rule)] border-y rule-hairline lg:col-span-8">
-              {JUDGING_RUBRIC.map((pillar) => (
-                <div key={pillar.label} className="py-6">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="text-base font-medium text-[var(--text)]">{pillar.label}</h3>
-                    <span className="font-mono text-sm tabular-nums text-[var(--accent-coral)]">
-                      {pillar.weight}%
-                    </span>
+              {JUDGING_RUBRIC.map((pillar) => {
+                const totalSegments = 20;
+                const litSegments = Math.round((pillar.weight / 100) * totalSegments);
+                return (
+                  <div key={pillar.label} className="py-6">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="text-base font-medium text-[var(--text)]">{pillar.label}</h3>
+                      <span className="font-mono text-sm tabular-nums text-[var(--accent-coral)]">
+                        {pillar.weight}%
+                      </span>
+                    </div>
+                    {/* Segmented 5%-per-cell energy output meter */}
+                    <div
+                      className="mt-3 grid grid-cols-20 gap-1"
+                      role="img"
+                      aria-label={`${pillar.label}: ${pillar.weight} percent`}
+                    >
+                      {Array.from({ length: totalSegments }).map((_, segIdx) => {
+                        const active = segIdx < litSegments;
+                        return (
+                          <motion.span
+                            key={segIdx}
+                            initial={active ? { opacity: 0.15, scaleY: 0.5 } : undefined}
+                            whileInView={active ? { opacity: 1, scaleY: 1 } : undefined}
+                            viewport={{ once: true, amount: 0.4 }}
+                            transition={{ duration: 0.25, delay: segIdx * 0.02, ease: EASE_OUT }}
+                            className={`h-2.5 w-full ${
+                              active
+                                ? 'bg-[var(--accent-coral)]'
+                                : 'bg-[var(--rule)]'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                    <p className="mt-2.5 text-sm text-[var(--text-muted)]">{pillar.summary}</p>
                   </div>
-                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--rule)]">
-                    <motion.div
-                      initial={{ scaleX: 0 }}
-                      whileInView={{ scaleX: 1 }}
-                      viewport={{ once: true, amount: 0.4 }}
-                      transition={{ duration: 0.65, ease: EASE_OUT }}
-                      className="h-full origin-left bg-gradient-to-r from-[#2ee59d] via-[#1f8a5b] to-[#27b97a]"
-                      style={{ width: `${pillar.weight * 2.5}%`, maxWidth: '100%' }}
-                    />
-                  </div>
-                  <p className="mt-2.5 text-sm text-[var(--text-muted)]">{pillar.summary}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

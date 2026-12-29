@@ -80,6 +80,7 @@ export function Navbar() {
           <button
             type="button"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border rule-hairline bg-[var(--bg-deep)] text-[var(--text)]"
           >
