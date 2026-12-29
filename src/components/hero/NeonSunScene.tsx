@@ -1,6 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AnimationMixer,
   CanvasTexture,
   Color,
   Euler,
@@ -86,6 +87,13 @@ function InstancedEnergyArc({ theme }: { theme: Theme }) {
   const meshRef = useRef<InstancedMesh>(null);
   const geo = useMemo(() => new OctahedronGeometry(0.085, 0), []);
   const colorObj = useMemo(() => new Color(), []);
+
+  useFrame((_, delta) => {
+    const inst = meshRef.current;
+    if (!inst) return;
+    inst.rotation.y += delta * 0.08;
+    inst.rotation.z = Math.sin(performance.now() * 0.0005) * 0.04;
+  });
 
   useEffect(() => {
     const inst = meshRef.current;
@@ -185,6 +193,7 @@ function PostEffects({ theme }: { theme: Theme }) {
 
 function UpgradedConvergenceScene({ active, theme }: { active: boolean; theme: Theme }) {
   const rigRef = useRef<Group>(null);
+  const mixerRef = useRef<AnimationMixer | null>(null);
   const [modelRoot, setModelRoot] = useState<Group | null>(null);
   const { invalidate, gl, scene, camera } = useThree();
 
@@ -219,6 +228,15 @@ function UpgradedConvergenceScene({ active, theme }: { active: boolean; theme: T
           }
         });
         setModelRoot(root);
+        // Play all baked Blender 8-second loop animation tracks
+        if (gltf.animations && gltf.animations.length > 0) {
+          const mixer = new AnimationMixer(root);
+          gltf.animations.forEach((clip) => {
+            const action = mixer.clipAction(clip);
+            action.play();
+          });
+          mixerRef.current = mixer;
+        }
         invalidate();
       },
       undefined,
@@ -228,8 +246,16 @@ function UpgradedConvergenceScene({ active, theme }: { active: boolean; theme: T
     );
     return () => {
       cancelled = true;
+      mixerRef.current?.stopAllAction();
+      mixerRef.current = null;
     };
   }, [invalidate]);
+
+  useFrame((_, delta) => {
+    if (active && mixerRef.current) {
+      mixerRef.current.update(Math.min(delta, 0.05));
+    }
+  });
 
   useEffect(() => {
     const isLight = theme === 'light';
@@ -345,7 +371,7 @@ export default function NeonSunScene({ active, theme }: { active: boolean; theme
   return (
     <Canvas
       dpr={[1, 1.5]}
-      frameloop="demand"
+      frameloop={active ? 'always' : 'demand'}
       shadows={{ type: PCFSoftShadowMap }}
       camera={{ position: [0, 2.25, 9.2], fov: 42 }}
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
