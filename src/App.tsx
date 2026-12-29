@@ -88,71 +88,126 @@ export function App() {
       <Navbar />
 
       <main>
-        {/* Hero */}
-        <section className="relative flex min-h-[calc(100svh-72px)] items-center overflow-hidden border-b rule-hairline bg-[var(--bg-deep)]">
+        {/* Hero — Full-bleed centered display type + stacked mission card + split CTA + bottom countdown dock */}
+        <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-between overflow-hidden border-b rule-hairline bg-[var(--bg-deep)] px-6 pb-8 pt-10 lg:px-12 lg:pt-12">
           <SunsetSkyline />
 
+          {/* Top editorial rail: stacked mission card (left) + quick jump links & split CTA (right) */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EASE_OUT }}
-            className="relative z-10 mx-auto grid w-full max-w-[1360px] grid-cols-1 items-end gap-12 px-6 py-16 md:py-24 lg:grid-cols-12 lg:px-12"
+            transition={{ duration: 0.4, ease: EASE_OUT }}
+            className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-col items-start justify-between gap-6 md:flex-row md:items-start"
           >
-            <div className="flex flex-col gap-6 lg:col-span-8">
-              <p className="font-mono text-xs text-[var(--text-secondary)]">
-                {EVENT_META.subtitle} · {EVENT_META.hostOrg}
-              </p>
+            {/* Stacked layered mission spotlight card (Figma layout cue) */}
+            <a
+              href="#tracks"
+              className="group relative hidden w-[320px] sm:block"
+              aria-label="Explore six survival missions"
+            >
+              {/* Back stacked offset layer */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-full translate-x-3 translate-y-3 rounded-xl border rule-hairline bg-[var(--bg-card)]/60 backdrop-blur-sm transition-transform duration-200 group-hover:translate-x-4 group-hover:translate-y-4"
+              />
+              {/* Front card */}
+              <div className="relative flex items-center gap-4 rounded-xl border rule-hairline bg-[var(--bg-overlay)] p-3.5 backdrop-blur-xl transition-colors group-hover:border-[var(--accent-coral)]">
+                <div
+                  aria-hidden="true"
+                  className="h-16 w-24 shrink-0 rounded-lg border rule-hairline"
+                  style={{
+                    background:
+                      'linear-gradient(135deg, #1a1417 0%, #472119 42%, #ff6a2b 78%, #ffb020 100%)',
+                  }}
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                    Active Brief
+                  </p>
+                  <p className="font-display text-3xl leading-none text-[var(--text)]">06</p>
+                  <p className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
+                    Missions · 30 Problems
+                  </p>
+                </div>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border rule-hairline bg-[var(--bg-card)] text-[var(--text)] transition-colors group-hover:border-[var(--accent-coral)] group-hover:text-[var(--accent-coral)]">
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+                </span>
+              </div>
+            </a>
 
-              <h1 className="font-display text-[clamp(3.75rem,10.5vw,7.25rem)] leading-[0.9] tracking-[0.02em] text-[var(--text)]">
-                <span className="whitespace-nowrap">GHR Hack</span>
-                <br />
-                <span className="whitespace-nowrap sunset-accent-text">Edition 3.0</span>
-              </h1>
+            {/* Right vertical quick-nav + split CTA (Figma layout cue) */}
+            <div className="flex w-full flex-col items-start gap-4 md:w-auto md:items-end">
+              <div className="hidden flex-col items-end gap-2 font-mono text-xs text-[var(--text-secondary)] md:flex">
+                <a href="#tracks" className="transition-colors hover:text-[var(--accent-coral)]">
+                  Missions
+                </a>
+                <a href="#schedule" className="transition-colors hover:text-[var(--accent-coral)]">
+                  Schedule
+                </a>
+                <a href="#prizes" className="transition-colors hover:text-[var(--accent-coral)]">
+                  Prizes
+                </a>
+                <a href="#faq" className="transition-colors hover:text-[var(--accent-coral)]">
+                  FAQ
+                </a>
+              </div>
 
-              <p className="max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-                {EVENT_META.lead}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              {/* Split button + detached arrow square */}
+              <div className="flex items-stretch gap-2">
                 <a
                   href={EVENT_META.unstopUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium"
+                  className="btn-primary inline-flex items-center px-6 py-3 text-sm font-medium"
                 >
                   Register on Unstop
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
                 </a>
                 <a
-                  href="#tracks"
-                  className="btn-secondary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium"
+                  href={EVENT_META.unstopUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Unstop registration"
+                  className="btn-secondary inline-flex h-[44px] w-[44px] items-center justify-center p-0"
                 >
-                  View tracks
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
                 </a>
               </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t rule-hairline pt-6 text-xs text-[var(--text-secondary)]">
-                <span>{EVENT_META.dateDisplay}</span>
-                <span aria-hidden="true">·</span>
-                <span>{EVENT_META.venueDisplay}</span>
-                <span aria-hidden="true">·</span>
-                <span>{EVENT_META.teamSizeDisplay}</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] font-mono text-[var(--text-muted)]">
-                {EVENT_META.coOrganizers.map((org) => (
-                  <span key={org}>{org}</span>
-                ))}
-              </div>
             </div>
+          </motion.div>
 
-            <TiltCard className="lg:col-span-4" maxTilt={4}>
+          {/* Centerpiece monumental display title spanning full width */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_OUT }}
+            className="relative z-10 mx-auto my-8 flex w-full max-w-[1360px] flex-col items-center text-center sm:my-10"
+          >
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--text-secondary)]">
+              {EVENT_META.subtitle}
+            </p>
+            <h1 className="mt-2 font-display text-[clamp(4.4rem,15.5vw,12rem)] leading-[0.86] tracking-[0.02em] text-[var(--text)] drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
+              <span className="whitespace-nowrap">GHR Hack </span>
+              <span className="whitespace-nowrap sunset-accent-text">3.0</span>
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              {EVENT_META.tagline} · {EVENT_META.venueDisplay} · {EVENT_META.prizePoolHeadline} Prize Pool
+            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-mono text-[11px] text-[var(--text-muted)]">
+              {EVENT_META.coOrganizers.map((org) => (
+                <span key={org}>{org}</span>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Bottom-center hairline countdown dock (Figma layout cue) */}
+          <div className="relative z-10 mx-auto w-full max-w-[600px]">
+            <TiltCard maxTilt={3.5}>
               <CountdownLedger
                 targetIso={EVENT_META.targetDateIso}
                 dateLabel={EVENT_META.dateDisplay}
-                note={EVENT_META.unstopStatusNote}
               />
             </TiltCard>
-          </motion.div>
+          </div>
         </section>
 
         {/* Facts bar */}

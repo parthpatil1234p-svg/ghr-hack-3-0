@@ -14,8 +14,8 @@ const EMBER_MOTES = [
 
 /**
  * Original procedural "Last Light" skyline backdrop.
- * Dim sun sinking behind distant silhouettes, slow CSS-only ember dust motes,
- * and a single lazy-loaded GLSL shader accent.
+ * Centered sinking GLSL sun behind monumental full-bleed hero typography,
+ * layered ridge silhouettes, and slow CSS-only drifting ember motes.
  */
 export function SunsetSkyline() {
   return (
@@ -30,16 +30,16 @@ export function SunsetSkyline() {
         style={{ background: 'var(--sky-gradient)' }}
       />
 
-      {/* Reserved-size slot for lazy-loaded GLSL sun shader */}
-      <div className="pointer-events-auto absolute right-[4%] top-[8%] h-[220px] w-[220px] sm:right-[7%] sm:top-[7%] sm:h-[300px] sm:w-[300px] lg:right-[9%] lg:top-[8%] lg:h-[340px] lg:w-[340px]">
+      {/* Centered reserved-size GLSL sun slot */}
+      <div className="pointer-events-auto absolute left-1/2 top-[16%] h-[280px] w-[280px] -translate-x-1/2 sm:top-[12%] sm:h-[380px] sm:w-[380px] lg:top-[10%] lg:h-[440px] lg:w-[440px]">
         <HeroAccent3D />
       </div>
 
       {/* Layered silhouettes with subtle CSS 3D depth offset */}
-      <div className="absolute inset-x-0 bottom-[13%]" style={{ transform: 'translateZ(-60px) scale(1.06)' }}>
+      <div className="absolute inset-x-0 bottom-[12%]" style={{ transform: 'translateZ(-60px) scale(1.06)' }}>
         <svg
           viewBox="0 0 1440 260"
-          className="h-[155px] w-full sm:h-[215px] lg:h-[255px]"
+          className="h-[155px] w-full sm:h-[215px] lg:h-[260px]"
           preserveAspectRatio="xMidYMax slice"
         >
           <path
@@ -85,24 +85,30 @@ export function SunsetSkyline() {
         ))}
       </div>
 
-      {/* Base ground + ember horizon line */}
-      <div className="absolute inset-x-0 bottom-0 h-[14%] bg-[var(--bg)]" />
+      {/* Base ground + thin ember horizon line */}
+      <div className="absolute inset-x-0 bottom-0 h-[13%] bg-[var(--bg)]" />
       <div
-        className="absolute inset-x-0 bottom-[13.8%] h-px"
+        className="absolute inset-x-0 bottom-[12.8%] h-px"
         style={{
           background: 'linear-gradient(90deg, transparent, var(--accent-coral), transparent)',
           opacity: 0.65,
         }}
       />
 
-      {/* Reading contrast scrims */}
+      {/* Centered radial contrast vignette for monumental typography */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 55% at 50% 45%, transparent 0%, rgba(11,10,12,0.45) 100%)',
+        }}
+      />
       <div
         className="absolute inset-0 md:hidden"
         style={{ background: 'var(--sky-scrim-mobile)' }}
       />
-      <div className="absolute inset-0" style={{ background: 'var(--sky-scrim)' }} />
       <div
-        className="absolute inset-x-0 bottom-0 h-32"
+        className="absolute inset-x-0 bottom-0 h-36"
         style={{ background: 'var(--sky-bottom-fade)' }}
       />
     </div>
