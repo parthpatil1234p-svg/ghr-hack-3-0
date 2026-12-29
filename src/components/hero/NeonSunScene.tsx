@@ -32,37 +32,42 @@ const SUN_FRAGMENT = /* glsl */ `
   uniform vec3 uRimColor;
   uniform float uSliceShift;
 
+  // Deterministic planetary fracture fissures (no sun slices)
+  float crackLine(vec3 p, float freq, float width) {
+    float n = sin(p.x * freq + sin(p.y * freq * 0.7)) * cos(p.y * freq * 0.85 - p.z * freq * 0.55);
+    return 1.0 - smoothstep(0.0, width, abs(n));
+  }
+
   void main() {
     float h = clamp(vPosLocal.y * 0.5 + 0.5, 0.0, 1.0);
     vec3 N = normalize(vNormalView);
     vec3 V = normalize(vViewDir);
     float ndv = max(dot(N, V), 0.0);
 
-    vec3 col = mix(uDeepColor, uLowColor, smoothstep(0.0, 0.34, h));
-    col = mix(col, uMidColor, smoothstep(0.32, 0.68, h));
-    col = mix(col, uTopColor, smoothstep(0.65, 1.0, h));
+    // Dark obsidian/iron planetary shell lit from beneath by the tectonic rift
+    vec3 col = mix(uDeepColor, uLowColor, smoothstep(0.0, 0.55, 1.0 - h));
+    col = mix(col, uMidColor, smoothstep(0.35, 0.92, ndv) * 0.28);
 
-    // Machined micro-scanlines + forged energy contour sheen
-    float scan = 0.90 + 0.10 * sin((vPosLocal.y + uSliceShift * 0.8) * 96.0);
-    float corePulse = smoothstep(0.55, 0.96, sin((vPosLocal.x * 2.4 - vPosLocal.y * 1.6) + uSliceShift * 6.0));
-    col *= scan;
-    col += uRimColor * corePulse * 0.14;
+    // Primary vertical convergence rift + branching crustal fractures
+    float mainRift = 1.0 - smoothstep(0.015, 0.068, abs(vPosLocal.x + sin(vPosLocal.y * 3.1 + uSliceShift * 5.0) * 0.14));
+    float branchA = crackLine(vPosLocal + vec3(uSliceShift * 0.4, 0.0, 0.0), 3.6, 0.08);
+    float branchB = crackLine(vPosLocal * 1.45 - vec3(0.0, uSliceShift * 0.3, 0.0), 4.2, 0.065);
+    float fissures = clamp(mainRift * 1.15 + branchA * 0.65 + branchB * 0.42, 0.0, 1.4);
+
+    // Faint structural latitude lattice across the dark shell
+    float lat = 1.0 - smoothstep(0.0, 0.045, abs(sin((vPosLocal.y + uSliceShift * 0.3) * 16.0)));
+    col += uTopColor * lat * 0.09;
+
+    // Forged-emerald energy bleeding through planetary fault lines
+    col += uTopColor * fissures * 0.95;
 
     // Sharp metallic Fresnel rim glow (view-space consistent)
-    float fresnel = pow(1.0 - ndv, 2.2);
-    float sharpRim = pow(1.0 - ndv, 4.8);
-    col += uRimColor * (fresnel * 0.50 + sharpRim * 0.72);
+    float fresnel = pow(1.0 - ndv, 2.3);
+    float sharpRim = pow(1.0 - ndv, 5.0);
+    col += uRimColor * (fresnel * 0.52 + sharpRim * 0.78);
 
-    // Precision-cut horizon aperture slices on lower half
-    float yShift = h + uSliceShift;
-    float s1 = smoothstep(0.008, 0.017, abs(yShift - 0.42));
-    float s2 = smoothstep(0.012, 0.023, abs(yShift - 0.34));
-    float s3 = smoothstep(0.018, 0.031, abs(yShift - 0.25));
-    float s4 = smoothstep(0.025, 0.041, abs(yShift - 0.14));
-    float bandAlpha = min(min(s1, s2), min(s3, s4));
-
-    float edgeFade = smoothstep(0.0, 0.14, ndv);
-    float alpha = bandAlpha * (0.86 + 0.14 * edgeFade);
+    float edgeFade = smoothstep(0.0, 0.12, ndv);
+    float alpha = clamp(0.76 * edgeFade + fissures * 0.28 + sharpRim * 0.45, 0.0, 0.95);
 
     if (alpha < 0.04) discard;
     gl_FragColor = vec4(col, alpha);
