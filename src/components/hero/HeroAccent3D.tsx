@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { registerHeroVideo } from '../../lib/heroVideo';
 import { useTheme } from '../../lib/useTheme';
 
 interface NetworkInformation {
@@ -17,17 +18,32 @@ function shouldPlayHeroVideo(): boolean {
 
 /**
  * Hero backdrop powered by the compressed Veo "Coders Duel" clip
- * (`public/video/hero-clash-loop.webm`, ~979 kB muted, 8s loop, audio stripped).
- * Falls back to `public/video/hero-clash-poster.jpg` (< 80 kB) under
- * prefers-reduced-motion or Data Saver. Zero Three.js / WebGL chunk overhead.
+ * (`public/video/hero-clash-loop.webm`, ~1.04 MiB VP9 + Opus, 8s loop).
+ * Always starts muted for autoplay compliance; the floating audio toggle
+ * drives `video.muted` directly (zero separate MP3 download).
+ * Falls back to `public/video/hero-clash-poster.jpg` (~30 kB) under
+ * prefers-reduced-motion or Data Saver.
  */
 export function HeroAccent3D() {
   const { theme } = useTheme();
   const [playVideo, setPlayVideo] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     setPlayVideo(shouldPlayHeroVideo());
   }, []);
+
+  useEffect(() => {
+    if (!playVideo) {
+      registerHeroVideo(null);
+      return;
+    }
+    const video = videoRef.current;
+    registerHeroVideo(video);
+    return () => {
+      registerHeroVideo(null);
+    };
+  }, [playVideo]);
 
   const isLight = theme === 'light';
 
@@ -35,6 +51,7 @@ export function HeroAccent3D() {
     <div className="relative h-full w-full overflow-hidden">
       {playVideo ? (
         <video
+          ref={videoRef}
           src="./video/hero-clash-loop.webm"
           poster="./video/hero-clash-poster.jpg"
           autoPlay

@@ -1,10 +1,10 @@
 import { Volume2, VolumeX } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { getHeroVideo, subscribeHeroVideo } from '../../lib/heroVideo';
 
-const AUDIO_SRC = './audio/ambient-loop.mp3';
 const STORAGE_KEY = 'ghr-hack-ambient-audio';
-const TARGET_VOLUME = 0.25;
-const FADE_MS = 500;
+const TARGET_VOLUME = 0.65;
+const FADE_MS = 400;
 const FADE_STEP_MS = 25;
 
 function getInitialEnabled(): boolean {
@@ -15,19 +15,19 @@ function getInitialEnabled(): boolean {
 }
 
 /**
- * Lazy-loaded looping ambient <audio> toggle.
- * - Uses `preload="none"` so the MP3 is never fetched until playback starts.
- * - New visitors default to audio enabled (`enabled === true`), fading in smoothly
- *   on the first user gesture anywhere outside the mute button (autoplay-safe).
- * - Clicking the speaker button mutes/unmutes immediately and persists in localStorage.
- * - Pauses automatically when the tab is hidden.
+ * Controls the hero `<video>` audio track (`video.muted` / `video.volume`)
+ * directly instead of fetching a separate ambient MP3 file.
+ * - Video always starts `muted` on load for browser autoplay compliance.
+ * - When enabled, fades audio in on the first user gesture outside the button.
+ * - Persists the mute/unmute preference in `localStorage`.
+ * - Mutes automatically while the tab is hidden.
  */
 export function AmbientAudioToggle() {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeTimerRef = useRef<number | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [enabled, setEnabled] = useState<boolean>(getInitialEnabled);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isUnmuted, setIsUnmuted] = useState(false);
+  const [hasVideo, setHasVideo] = useState<boolean>(() => Boolean(getHeroVideo()));
 
   const clearFadeTimer = () => {
     if (fadeTimerRef.current !== null) {
@@ -36,21 +36,9 @@ export function AmbientAudioToggle() {
     }
   };
 
-  const ensureAudio = useCallback(() => {
-    if (!audioRef.current) {
-      const audio = new Audio();
-      audio.src = AUDIO_SRC;
-      audio.loop = true;
-      audio.preload = 'none';
-      audio.volume = 0;
-      audioRef.current = audio;
-    }
-    return audioRef.current;
-  }, []);
-
-  const fadeVolume = useCallback((audio: HTMLAudioElement, target: number, onDone?: () => void) => {
+  const fadeVolume = useCallback((video: HTMLVideoElement, target: number, onDone?: () => void) => {
     clearFadeTimer();
-    const start = audio.volume;
+    const start = video.volume;
     const delta = target - start;
     const steps = Math.max(1, Math.round(FADE_MS / FADE_STEP_MS));
     let currentStep = 0;
@@ -58,59 +46,80 @@ export function AmbientAudioToggle() {
     fadeTimerRef.current = window.setInterval(() => {
       currentStep += 1;
       const next = start + (delta * currentStep) / steps;
-      audio.volume = Math.min(1, Math.max(0, next));
+      video.volume = Math.min(1, Math.max(0, next));
 
       if (currentStep >= steps) {
         clearFadeTimer();
-        audio.volume = Math.min(1, Math.max(0, target));
+        video.volume = Math.min(1, Math.max(0, target));
         onDone?.();
       }
     }, FADE_STEP_MS);
   }, []);
 
-  const startPlayback = useCallback(async () => {
-    try {
-      const audio = ensureAudio();
-      audio.volume = 0;
-      await audio.play();
-      setIsPlaying(true);
-      fadeVolume(audio, TARGET_VOLUME);
-    } catch {
-      setIsPlaying(false);
+  const unmuteVideo = useCallback(async () => {
+    const video = getHeroVideo();
+    if (!video) {
+      setIsUnmuted(false);
+      return;
     }
-  }, [ensureAudio, fadeVolume]);
+    try {
+      video.volume = 0;
+      video.muted = false;
+      if (video.paused) {
+        await video.play();
+      }
+      setIsUnmuted(true);
+      fadeVolume(video, TARGET_VOLUME);
+    } catch {
+      video.muted = true;
+      setIsUnmuted(false);
+    }
+  }, [fadeVolume]);
 
-  const pauseWithFade = useCallback(
+  const muteVideo = useCallback(
     (immediate = false) => {
-      const audio = audioRef.current;
-      if (!audio) {
-        setIsPlaying(false);
+      const video = getHeroVideo();
+      if (!video) {
+        setIsUnmuted(false);
         return;
       }
       clearFadeTimer();
       if (immediate) {
-        audio.volume = 0;
-        audio.pause();
-        setIsPlaying(false);
+        video.volume = 0;
+        video.muted = true;
+        setIsUnmuted(false);
         return;
       }
-      fadeVolume(audio, 0, () => {
-        audio.pause();
+      fadeVolume(video, 0, () => {
+        video.muted = true;
       });
-      setIsPlaying(false);
+      setIsUnmuted(false);
     },
     [fadeVolume],
   );
 
-  // Start smoothly on first interaction anywhere outside the mute button.
   useEffect(() => {
-    if (!enabled || isPlaying) return;
+    return subscribeHeroVideo((video) => {
+      setHasVideo(Boolean(video));
+      if (!video) {
+        clearFadeTimer();
+        setIsUnmuted(false);
+      } else {
+        // Always start muted until user interaction unlocks audio playback.
+        video.muted = true;
+      }
+    });
+  }, []);
+
+  // Unmute smoothly on first interaction anywhere outside the mute button.
+  useEffect(() => {
+    if (!enabled || isUnmuted || !hasVideo) return;
 
     const unlock = (event: Event) => {
       if (buttonRef.current && event.target instanceof Node && buttonRef.current.contains(event.target)) {
         return;
       }
-      void startPlayback();
+      void unmuteVideo();
     };
 
     window.addEventListener('pointerdown', unlock, { once: true, passive: true });
@@ -119,45 +128,39 @@ export function AmbientAudioToggle() {
       window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('keydown', unlock);
     };
-  }, [enabled, isPlaying, startPlayback]);
+  }, [enabled, isUnmuted, hasVideo, unmuteVideo]);
 
   const handleToggle = () => {
     if (enabled) {
       setEnabled(false);
       window.localStorage.setItem(STORAGE_KEY, 'off');
-      pauseWithFade(false);
+      muteVideo(false);
     } else {
       setEnabled(true);
       window.localStorage.setItem(STORAGE_KEY, 'on');
-      void startPlayback();
+      void unmuteVideo();
     }
   };
 
   useEffect(() => {
     const onVisibility = () => {
-      if (document.hidden && isPlaying) {
-        pauseWithFade(true);
-      } else if (!document.hidden && enabled && audioRef.current) {
-        void startPlayback();
+      if (document.hidden && isUnmuted) {
+        muteVideo(true);
+      } else if (!document.hidden && enabled && getHeroVideo()) {
+        void unmuteVideo();
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [enabled, isPlaying, pauseWithFade, startPlayback]);
+  }, [enabled, isUnmuted, muteVideo, unmuteVideo]);
 
   useEffect(() => {
     return () => {
       clearFadeTimer();
-      const audio = audioRef.current;
-      if (audio) {
-        audio.pause();
-        audio.src = '';
-        audioRef.current = null;
-      }
     };
   }, []);
 
-  const label = enabled ? 'Mute ambient music' : 'Unmute ambient music';
+  const label = enabled ? 'Mute hero video audio' : 'Unmute hero video audio';
 
   return (
     <button
