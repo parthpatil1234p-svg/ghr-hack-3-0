@@ -49,9 +49,9 @@ function StaticSunPoster() {
       <defs>
         <linearGradient id="coastalSunPoster" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#ffd166" />
-          <stop offset="40%" stopColor="#ff6b2b" />
-          <stop offset="75%" stopColor="#cc2318" />
-          <stop offset="100%" stopColor="#2a0808" />
+          <stop offset="38%" stopColor="#ffb020" />
+          <stop offset="72%" stopColor="#ff6a2b" />
+          <stop offset="100%" stopColor="#3f1512" />
         </linearGradient>
         <mask id="coastalSlicesPoster">
           <rect width="400" height="400" fill="white" />

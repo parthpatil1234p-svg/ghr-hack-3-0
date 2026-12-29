@@ -96,7 +96,7 @@ export function CountdownLedger({ targetIso, dateLabel, note }: CountdownLedgerP
       {/* Subtle hairline progress bar toward kickoff */}
       <div className="h-[2px] w-full bg-[var(--rule)]" aria-hidden="true">
         <div
-          className="h-full bg-gradient-to-r from-[#f5a524] via-[#ff4d2e] to-[#991b1b] transition-[width] duration-700 ease-out"
+          className="h-full bg-gradient-to-r from-[#ffb020] via-[#ff6a2b] to-[#3fe0d0] transition-[width] duration-700 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>

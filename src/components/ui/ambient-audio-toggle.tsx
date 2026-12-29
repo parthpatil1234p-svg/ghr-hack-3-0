@@ -42,7 +42,7 @@ function createAmbientSynth(): SynthGraph {
   lfo.connect(lfoGain);
   lfoGain.connect(filter.frequency);
 
-  // Deep moody Doomsday minor drone chord (A1, E2, A2, C3)
+  // Deep atmospheric Last Light minor drone chord (A1, E2, A2, C3)
   const freqs = [55.0, 82.41, 110.0, 130.81];
   const oscillators = freqs.map((hz, i) => {
     const osc = ctx.createOscillator();

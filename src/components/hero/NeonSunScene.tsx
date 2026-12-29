@@ -124,24 +124,24 @@ function CoastalSunShader({ active, theme }: { active: boolean; theme: Theme }) 
     []
   );
 
-  // Sync GLSL palette between Doomsday Night (dark) and Overcast Fallout (light)
+  // Sync GLSL palette between Last Light (dark) and Warm Ash (light)
   useEffect(() => {
     if (theme === 'light') {
       sunMaterial.uniforms.uTopColor.value.set('#fde68a');
       sunMaterial.uniforms.uMidColor.value.set('#f59e0b');
-      sunMaterial.uniforms.uLowColor.value.set('#d9480f');
-      sunMaterial.uniforms.uDeepColor.value.set('#7f1d1d');
-      sunMaterial.uniforms.uRimColor.value.set('#fed7aa');
+      sunMaterial.uniforms.uLowColor.value.set('#ea580c');
+      sunMaterial.uniforms.uDeepColor.value.set('#9a3412');
+      sunMaterial.uniforms.uRimColor.value.set('#ffedd5');
       haloMaterial.uniforms.uInner.value.set('#f59e0b');
       haloMaterial.uniforms.uOuter.value.set('#c2410c');
     } else {
       sunMaterial.uniforms.uTopColor.value.set('#ffd166');
-      sunMaterial.uniforms.uMidColor.value.set('#ff6b2b');
-      sunMaterial.uniforms.uLowColor.value.set('#cc2318');
-      sunMaterial.uniforms.uDeepColor.value.set('#2a0808');
-      sunMaterial.uniforms.uRimColor.value.set('#ff7a2e');
-      haloMaterial.uniforms.uInner.value.set('#ff4d2e');
-      haloMaterial.uniforms.uOuter.value.set('#8f1515');
+      sunMaterial.uniforms.uMidColor.value.set('#ffb020');
+      sunMaterial.uniforms.uLowColor.value.set('#ff6a2b');
+      sunMaterial.uniforms.uDeepColor.value.set('#3f1512');
+      sunMaterial.uniforms.uRimColor.value.set('#3fe0d0');
+      haloMaterial.uniforms.uInner.value.set('#ff6a2b');
+      haloMaterial.uniforms.uOuter.value.set('#7a3118');
     }
     invalidate();
   }, [theme, sunMaterial, haloMaterial, invalidate]);
@@ -228,7 +228,7 @@ export default function NeonSunScene({ active, theme }: { active: boolean; theme
       camera={{ position: [0, 0, 4.9], fov: 42 }}
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       style={{ width: '100%', height: '100%', cursor: 'grab' }}
-      aria-label={theme === 'light' ? 'Interactive overcast sun shader' : 'Interactive doomsday eclipse shader'}
+      aria-label={theme === 'light' ? 'Interactive warm ash sun shader' : 'Interactive last light sun shader'}
     >
       <CoastalSunShader active={active} theme={theme} />
     </Canvas>

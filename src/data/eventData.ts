@@ -54,8 +54,8 @@ export interface TeamRole {
  */
 export const EVENT_META = {
   name: 'GHR Hack 3.0',
-  subtitle: 'A National-Level Hackathon',
-  tagline: 'Build before the clock runs out.',
+  subtitle: 'Last Light · A National-Level Hackathon',
+  tagline: 'Hold the signal. Build what lasts.',
   lead: 'A 36-hour national-level in-person hackathon at GH Raisoni College of Engineering & Management, Jalgaon. Student teams tackle 30 curated problem statements across 6 domains with live jury demos.',
   hostOrg: 'GDG On Campus · GHRCEM, Jalgaon',
   coOrganizers: [
@@ -109,40 +109,40 @@ export const TRACKS: TrackItem[] = [
   {
     id: 'ai-systems',
     code: '01',
-    title: 'Applied AI & Workflows',
-    focus: 'Agents, retrieval systems, and practical copilots',
+    title: 'Field AI & Recon Systems',
+    focus: 'Low-connectivity intelligence, triage, and recovery copilots',
     description:
-      'Build grounded tools that convert messy real-world inputs into verified actions—academic assistants, clinical triage workflows, or regional-language utilities.',
+      'Mission: keep critical decisions grounded when bandwidth and time are scarce. Build verified assistants for emergency triage, local-language guidance, or automated field diagnostics.',
     sampleChallenges: [
-      'Multilingual campus syllabus and exam preparation agent',
-      'Citation-checking assistant for student lab reports',
-      'Low-latency edge vision for campus accessibility',
+      'Offline-ready local-language guidance and triage assistant',
+      'Automated citation and incident-report verification tool',
+      'Low-latency edge vision for campus safety and accessibility',
     ],
     deliverables: ['Working demo or live URL', 'Basic evaluation snapshot', 'Public Git repository'],
   },
   {
     id: 'cloud-devtools',
     code: '02',
-    title: 'Cloud & DevTools',
-    focus: 'Developer tooling, observability, and APIs',
+    title: 'Grid Continuity & DevTools',
+    focus: 'Resilient infrastructure, uptime recovery, and offline sandboxes',
     description:
-      'Ship tools other engineers want to install: CI failure triage, cost telemetry, deployment previews, or offline-first sandboxes for low-bandwidth labs.',
+      'Mission: keep essential services running under pressure. Build tools for CI failure recovery, outage diagnostics, cost telemetry, or low-bandwidth local engineering workflows.',
     sampleChallenges: [
-      'Spend anomaly alerts for student cloud accounts',
-      'Architecture diff view for pull requests',
-      'Local-first API mock runner for college labs',
+      'Outage & spend anomaly monitor for student cloud deployments',
+      'Automated architecture diff reviewer for pull requests',
+      'Offline-first API mock sandbox for low-bandwidth labs',
     ],
     deliverables: ['Runnable CLI or web app', 'README setup under 3 minutes', 'System architecture sketch'],
   },
   {
     id: 'cybersecurity',
     code: '03',
-    title: 'Security & Digital Trust',
-    focus: 'AppSec, privacy, and threat detection',
+    title: 'Signal Defense & Trust',
+    focus: 'Hardening endpoints, zero-trust workflows, and threat containment',
     description:
-      'Reduce real attack surfaces across student repos, campus portals, and everyday messaging without slowing users down.',
+      'Mission: protect shared infrastructure and identity from compromise. Reduce real attack surfaces across student repos, campus portals, and everyday messaging.',
     sampleChallenges: [
-      'Secret and dependency leak scanner for Git repos',
+      'Secret and dependency leak scanner for Git repositories',
       'Phishing URL and QR payload inspector',
       'Privacy-preserving digital credential verifier',
     ],
@@ -151,27 +151,27 @@ export const TRACKS: TrackItem[] = [
   {
     id: 'fintech-dpg',
     code: '04',
-    title: 'FinTech & Public Goods',
-    focus: 'Inclusive finance and civic transparency',
+    title: 'Resource Ledger & Public Goods',
+    focus: 'Transparent aid distribution, inclusive finance, and civic resilience',
     description:
-      'Improve scholarship access, club treasury transparency, or personal budgeting for students and first-time digital earners.',
+      'Mission: make scarce funding and civic services traceable and accessible. Improve scholarship access, club treasury audits, or emergency micro-budgeting workflows.',
     sampleChallenges: [
       'Scholarship eligibility and document readiness tracker',
-      'Auditable student club budget ledger',
-      'Voice-first micro-budgeting tool',
+      'Auditable student club budget and supply ledger',
+      'Voice-first micro-budgeting tool for first-time earners',
     ],
     deliverables: ['Interactive end-to-end flow', 'Privacy note', 'Adoption estimate'],
   },
   {
     id: 'iot-sustainability',
     code: '05',
-    title: 'Campus IoT & Sustainability',
-    focus: 'Energy telemetry, hardware, and climate tools',
+    title: 'Biosphere & Energy Survival',
+    focus: 'Power rationing, environmental telemetry, and climate adaptation',
     description:
-      'Connect sensors or simulation data to practical campus savings—power usage, air quality alerts, transit timing, or waste sorting feedback.',
+      'Mission: turn sensor data into measurable conservation. Track classroom power waste, hyperlocal heat/air alerts, transit timing, or resource recovery.',
     sampleChallenges: [
-      'Occupancy-aware classroom power dashboard',
-      'Hyperlocal heat and air-quality alert node',
+      'Occupancy-aware classroom power optimization dashboard',
+      'Hyperlocal heatwave and air-quality alert node',
       'Waste-segregation tracking for hostel blocks',
     ],
     deliverables: ['Live telemetry or digital twin', 'Wiring schematic (if hardware)', 'Estimated savings'],
@@ -179,10 +179,10 @@ export const TRACKS: TrackItem[] = [
   {
     id: 'open-innovation',
     code: '06',
-    title: 'Open Innovation',
-    focus: 'Student-defined tools and cross-domain builds',
+    title: 'Open Relay',
+    focus: 'Self-defined survival-tech and cross-domain engineering missions',
     description:
-      'Bring an original, verifiable problem outside the five core domains and ship a working prototype evaluated against the same 100-point rubric.',
+      'Mission: solve a critical bottleneck outside the five core domains. Bring a verifiable problem statement and ship a working prototype evaluated against the same 100-point rubric.',
     sampleChallenges: [
       'Cross-domain automation solving a measurable campus bottleneck',
       'Local-language productivity tool for students or small businesses',

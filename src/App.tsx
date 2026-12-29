@@ -201,7 +201,7 @@ export function App() {
           <div className="mx-auto max-w-[1360px] px-6 py-24 lg:px-12">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="font-mono text-xs text-[var(--text-muted)]">02</p>
+                <p className="font-mono text-xs text-[var(--text-muted)]">02 · Survival missions</p>
                 <h2 className="mt-2 font-display text-5xl text-[var(--text)]">
                   Six domains
                 </h2>
@@ -387,7 +387,7 @@ export function App() {
                   </div>
                   <div className="mt-3 h-1 w-full bg-[var(--rule)]">
                     <div
-                      className="h-full bg-gradient-to-r from-[#f5a524] via-[#ff4d2e] to-[#991b1b]"
+                      className="h-full bg-gradient-to-r from-[#ffb020] via-[#ff6a2b] to-[#3fe0d0]"
                       style={{ width: `${pillar.weight * 2.5}%`, maxWidth: '100%' }}
                     />
                   </div>

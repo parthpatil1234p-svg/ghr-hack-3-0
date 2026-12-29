@@ -1,9 +1,21 @@
 import { HeroAccent3D } from './hero/HeroAccent3D';
 
+const EMBER_MOTES = [
+  { left: '12%', bottom: '18%', size: 2, dur: '19s', delay: '0s' },
+  { left: '24%', bottom: '15%', size: 3, dur: '22s', delay: '-6s' },
+  { left: '38%', bottom: '20%', size: 2, dur: '17s', delay: '-3s' },
+  { left: '52%', bottom: '16%', size: 2, dur: '24s', delay: '-11s' },
+  { left: '64%', bottom: '22%', size: 3, dur: '20s', delay: '-4s' },
+  { left: '76%', bottom: '17%', size: 2, dur: '18s', delay: '-9s' },
+  { left: '88%', bottom: '21%', size: 2, dur: '23s', delay: '-14s' },
+  { left: '31%', bottom: '12%', size: 2, dur: '21s', delay: '-8s' },
+  { left: '70%', bottom: '14%', size: 2, dur: '25s', delay: '-17s' },
+];
+
 /**
- * Original procedural Doomsday skyline backdrop.
- * Industrial monolith ridge silhouettes, scorched ember horizon line,
- * and a single lazy-loaded GLSL eclipsed sun shader.
+ * Original procedural "Last Light" skyline backdrop.
+ * Dim sun sinking behind distant silhouettes, slow CSS-only ember dust motes,
+ * and a single lazy-loaded GLSL shader accent.
  */
 export function SunsetSkyline() {
   return (
@@ -12,56 +24,74 @@ export function SunsetSkyline() {
       className="pointer-events-none absolute inset-0 overflow-hidden bg-[var(--bg)]"
       style={{ perspective: '1000px' }}
     >
-      {/* Overcast ash & ember sky gradient */}
+      {/* Dim sunset / ash sky gradient */}
       <div
         className="absolute inset-0"
         style={{ background: 'var(--sky-gradient)' }}
       />
 
-      {/* Reserved-size slot for eclipsed GLSL sun shader */}
-      <div className="pointer-events-auto absolute right-[4%] top-[4%] h-[220px] w-[220px] sm:right-[7%] sm:top-[4%] sm:h-[300px] sm:w-[300px] lg:right-[9%] lg:top-[5%] lg:h-[340px] lg:w-[340px]">
+      {/* Reserved-size slot for lazy-loaded GLSL sun shader */}
+      <div className="pointer-events-auto absolute right-[4%] top-[8%] h-[220px] w-[220px] sm:right-[7%] sm:top-[7%] sm:h-[300px] sm:w-[300px] lg:right-[9%] lg:top-[8%] lg:h-[340px] lg:w-[340px]">
         <HeroAccent3D />
       </div>
 
-      {/* Layered industrial monolith skyline with subtle CSS 3D depth offset */}
+      {/* Layered silhouettes with subtle CSS 3D depth offset */}
       <div className="absolute inset-x-0 bottom-[13%]" style={{ transform: 'translateZ(-60px) scale(1.06)' }}>
         <svg
           viewBox="0 0 1440 260"
           className="h-[155px] w-full sm:h-[215px] lg:h-[255px]"
           preserveAspectRatio="xMidYMax slice"
         >
-          {/* Distant ridge & antenna towers */}
           <path
             fill="var(--tower-back)"
             opacity="0.78"
             d="M0,260 L0,190 L52,190 L52,140 L94,140 L94,178 L140,178 L140,116 L186,116 L186,162 L242,162 L242,98 L286,98 L286,174 L348,174 L348,136 L402,136 L402,188 L478,188 L478,162 L560,162 L560,198 L720,198 L720,158 L792,158 L792,184 L868,184 L868,118 L924,118 L924,170 L990,170 L990,94 L1048,94 L1048,144 L1112,144 L1112,82 L1164,82 L1164,158 L1234,158 L1234,122 L1292,122 L1292,172 L1358,172 L1358,138 L1440,138 L1440,260 Z"
           />
-          {/* Foreground heavy industrial silhouettes */}
           <path
             fill="var(--tower-front)"
             d="M0,260 L0,212 L68,212 L68,166 L112,166 L112,216 L172,216 L172,132 L188,132 L188,98 L198,98 L198,132 L222,132 L222,194 L282,194 L282,126 L334,126 L334,208 L404,208 L404,172 L462,172 L462,226 L584,226 L584,202 L646,202 L646,236 L784,236 L784,218 L856,218 L856,176 L918,176 L918,218 L978,218 L978,146 L1034,146 L1034,200 L1102,200 L1102,118 L1146,118 L1146,84 L1158,84 L1158,118 L1178,118 L1178,194 L1234,194 L1234,148 L1288,148 L1288,210 L1354,210 L1354,164 L1410,164 L1410,204 L1440,204 L1440,260 Z"
           />
-          {/* Sparse hazard-ember warning lights */}
           {[
-            [188, 94, 4, 4, '#ff4d2e'],
-            [190, 148, 4, 34, '#f5a524'],
-            [1146, 80, 4, 4, '#ff4d2e'],
-            [1116, 134, 4, 44, '#ff4d2e'],
-            [1246, 166, 20, 2, '#f5a524'],
-            [1366, 180, 18, 2, '#ff4d2e'],
+            [188, 94, 4, 4, '#ff6a2b'],
+            [190, 148, 4, 34, '#ffb020'],
+            [992, 162, 18, 2, '#3fe0d0'],
+            [1146, 80, 4, 4, '#ff6a2b'],
+            [1116, 134, 4, 44, '#ff6a2b'],
+            [1246, 166, 20, 2, '#ffb020'],
+            [1366, 180, 18, 2, '#3fe0d0'],
           ].map(([x, y, w, h, fill], i) => (
-            <rect key={i} x={Number(x)} y={Number(y)} width={Number(w)} height={Number(h)} fill={String(fill)} opacity="0.78" />
+            <rect key={i} x={Number(x)} y={Number(y)} width={Number(w)} height={Number(h)} fill={String(fill)} opacity="0.72" />
           ))}
         </svg>
       </div>
 
-      {/* Scorched base + thin ember horizon rule */}
+      {/* Slow CSS-only drifting dust / ember motes */}
+      <div className="absolute inset-0 overflow-hidden">
+        {EMBER_MOTES.map((m, i) => (
+          <span
+            key={i}
+            className="ember-mote"
+            style={
+              {
+                left: m.left,
+                bottom: m.bottom,
+                width: `${m.size}px`,
+                height: `${m.size}px`,
+                '--dur': m.dur,
+                '--delay': m.delay,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
+
+      {/* Base ground + ember horizon line */}
       <div className="absolute inset-x-0 bottom-0 h-[14%] bg-[var(--bg)]" />
       <div
         className="absolute inset-x-0 bottom-[13.8%] h-px"
         style={{
           background: 'linear-gradient(90deg, transparent, var(--accent-coral), transparent)',
-          opacity: 0.72,
+          opacity: 0.65,
         }}
       />
 

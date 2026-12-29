@@ -22,7 +22,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#070708' : '#f5f3ef');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0b0a0c' : '#f6f2eb');
     }
   }, [theme]);
 
