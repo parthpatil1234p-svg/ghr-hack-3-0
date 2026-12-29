@@ -215,13 +215,13 @@ export function App() {
                     aria-hidden="true"
                     className="absolute inset-y-0 left-0 w-[2px] origin-center scale-y-0 bg-[var(--accent-coral)] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-y-100"
                   />
-                  <span className="font-mono text-xs tabular-nums text-[var(--accent-coral)] sm:col-span-1">
-                    {track.code}
+                  <span className="font-mono text-xs tabular-nums tracking-[0.08em] text-[var(--accent-coral)] sm:col-span-2">
+                    [ SEC-{track.code} ]
                   </span>
                   <span className="font-display text-3xl tracking-wide text-[var(--text)] transition-colors duration-150 group-hover:text-[var(--accent-text)] sm:col-span-4">
                     {track.title}
                   </span>
-                  <span className="text-sm text-[var(--text-secondary)] sm:col-span-5">{track.focus}</span>
+                  <span className="text-sm text-[var(--text-secondary)] sm:col-span-4">{track.focus}</span>
                   <span className="flex items-center gap-1 text-sm text-[var(--text-muted)] transition-colors duration-150 group-hover:text-[var(--text)] sm:col-span-2 sm:justify-end">
                     Details
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.5} />
@@ -321,7 +321,7 @@ export function App() {
             </div>
 
             <TiltCard className="mt-12" maxTilt={2.2}>
-              <SpotlightSurface className="hud-frame rounded-xl border rule-hairline bg-[var(--bg-card)]">
+              <SpotlightSurface className="hud-frame rounded-none border rule-hairline bg-[var(--bg-card)]">
                 <div className="grid divide-y divide-[var(--rule)] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
                   {PRIZE_TIERS.map((tier) => (
                     <div key={tier.rank} className="p-8">
@@ -342,7 +342,7 @@ export function App() {
               </SpotlightSurface>
             </TiltCard>
 
-            <div className="mt-6 grid divide-y divide-[var(--rule)] rounded-xl border rule-hairline bg-[var(--bg-deep)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            <div className="mt-6 grid divide-y divide-[var(--rule)] rounded-none border rule-hairline bg-[var(--bg-deep)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
               {SPECIAL_AWARDS.map((award) => (
                 <div key={award.title} className="p-6">
                   <p className="text-sm text-[var(--text)]">{award.title}</p>

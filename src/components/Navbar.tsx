@@ -17,6 +17,11 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme();
 
   return (
+    <>
+    <div aria-hidden="true" className="progressive-blur-top">
+      <div />
+      <div />
+    </div>
     <header className="material-chrome sticky inset-x-0 top-0 z-50">
       <div className="mx-auto flex max-w-[1360px] items-center justify-between px-6 py-4 lg:px-12">
         <a href="#top" className="flex items-center gap-3 focus:outline-none">
@@ -111,5 +116,6 @@ export function Navbar() {
         </div>
       )}
     </header>
+    </>
   );
 }

@@ -163,6 +163,67 @@
   border-right: 2px solid var(--accent-coral);
 }
 
+/* Subtle CRT horizontal scanline patina for dark command-center surfaces */
+[data-theme="dark"] .tactical-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.12) 3px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+}
+
+/* Progressive layered edge blur beneath sticky header */
+.progressive-blur-top {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto 0;
+  height: 92px;
+  pointer-events: none;
+}
+
+.progressive-blur-top > div,
+.progressive-blur-top::before,
+.progressive-blur-top::after {
+  position: absolute;
+  inset: 0;
+}
+
+.progressive-blur-top::before {
+  content: "";
+  z-index: 1;
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  mask: linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 55%);
+  -webkit-mask: linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 55%);
+}
+
+.progressive-blur-top > div:nth-of-type(1) {
+  z-index: 2;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  mask: linear-gradient(to top, rgba(0,0,0,0) 25%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 80%);
+  -webkit-mask: linear-gradient(to top, rgba(0,0,0,0) 25%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 80%);
+}
+
+.progressive-blur-top > div:nth-of-type(2) {
+  z-index: 3;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  mask: linear-gradient(to top, rgba(0,0,0,0) 50%, rgba(0,0,0,1) 75%, rgba(0,0,0,1) 100%);
+  -webkit-mask: linear-gradient(to top, rgba(0,0,0,0) 50%, rgba(0,0,0,1) 75%, rgba(0,0,0,1) 100%);
+}
+
+.progressive-blur-top::after {
+  content: "";
+  z-index: 4;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  mask: linear-gradient(to top, rgba(0,0,0,0) 75%, rgba(0,0,0,1) 100%);
+  -webkit-mask: linear-gradient(to top, rgba(0,0,0,0) 75%, rgba(0,0,0,1) 100%);
+}
+
 .btn-primary {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
@@ -257,6 +318,9 @@
     background-color: var(--bg);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+  .progressive-blur-top {
+    display: none;
   }
 }
 

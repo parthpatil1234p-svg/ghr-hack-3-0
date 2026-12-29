@@ -6,19 +6,23 @@ import { type Theme } from '../../lib/useTheme';
 const SUN_VERTEX = /* glsl */ `
   varying vec2 vUv;
   varying vec3 vNormalView;
+  varying vec3 vViewDir;
   varying vec3 vPosLocal;
 
   void main() {
     vUv = uv;
     vPosLocal = position;
-    vNormalView = normalize(normalMatrix * normal);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    vViewDir = -mvPosition.xyz;
+    vNormalView = normalMatrix * normal;
+    gl_Position = projectionMatrix * mvPosition;
   }
 `;
 
 const SUN_FRAGMENT = /* glsl */ `
   varying vec2 vUv;
   varying vec3 vNormalView;
+  varying vec3 vViewDir;
   varying vec3 vPosLocal;
 
   uniform vec3 uTopColor;
@@ -32,24 +36,25 @@ const SUN_FRAGMENT = /* glsl */ `
     // Vertical gradient normalized across sphere height (-1..1 -> 0..1)
     float h = clamp(vPosLocal.y * 0.5 + 0.5, 0.0, 1.0);
     vec3 N = normalize(vNormalView);
-    float ndv = max(dot(N, vec3(0.0, 0.0, 1.0)), 0.0);
+    vec3 V = normalize(vViewDir);
+    float ndv = max(dot(N, V), 0.0);
 
     vec3 col = mix(uDeepColor, uLowColor, smoothstep(0.0, 0.34, h));
     col = mix(col, uMidColor, smoothstep(0.32, 0.68, h));
     col = mix(col, uTopColor, smoothstep(0.65, 1.0, h));
 
     // Machined micro-scanlines + forged energy contour sheen
-    float scan = 0.92 + 0.08 * sin((vPosLocal.y + uSliceShift * 0.8) * 92.0);
-    float corePulse = smoothstep(0.55, 0.95, sin((vPosLocal.x * 2.2 - vPosLocal.y * 1.4) + uSliceShift * 6.0));
+    float scan = 0.90 + 0.10 * sin((vPosLocal.y + uSliceShift * 0.8) * 96.0);
+    float corePulse = smoothstep(0.55, 0.96, sin((vPosLocal.x * 2.4 - vPosLocal.y * 1.6) + uSliceShift * 6.0));
     col *= scan;
-    col += uRimColor * corePulse * 0.10;
+    col += uRimColor * corePulse * 0.14;
 
-    // Sharp metallic Fresnel rim glow (containment-field edge)
+    // Sharp metallic Fresnel rim glow (containment-field edge, consistent view space)
     float fresnel = pow(1.0 - ndv, 2.2);
-    float sharpRim = pow(1.0 - ndv, 4.5);
-    col += uRimColor * (fresnel * 0.52 + sharpRim * 0.65);
+    float sharpRim = pow(1.0 - ndv, 4.8);
+    col += uRimColor * (fresnel * 0.50 + sharpRim * 0.72);
 
-    // Subtle crisp feathered horizon slices on lower half
+    // Precision-cut horizon aperture slices on lower half
     float yShift = h + uSliceShift;
     float s1 = smoothstep(0.008, 0.017, abs(yShift - 0.42));
     float s2 = smoothstep(0.012, 0.023, abs(yShift - 0.34));
@@ -63,6 +68,8 @@ const SUN_FRAGMENT = /* glsl */ `
 
     if (alpha < 0.04) discard;
     gl_FragColor = vec4(col, alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
   }
 `;
 
@@ -84,10 +91,13 @@ const HALO_FRAGMENT = /* glsl */ `
     float glow = pow(clamp(1.0 - dist, 0.0, 1.0), 2.5);
     // Razor-thin orbital containment ring etched into the halo plane (0 extra draw calls)
     float ring = smoothstep(0.014, 0.002, abs(dist - 0.63));
+    float outerRing = smoothstep(0.010, 0.002, abs(dist - 0.78));
     vec3 col = mix(uOuter, uInner, pow(clamp(1.0 - dist, 0.0, 1.0), 1.35));
-    col += uInner * ring * 0.9;
-    float alpha = clamp(glow * 0.60 + ring * 0.34, 0.0, 0.85);
+    col += uInner * (ring * 0.92 + outerRing * 0.45);
+    float alpha = clamp(glow * 0.56 + ring * 0.36 + outerRing * 0.18, 0.0, 0.86);
     gl_FragColor = vec4(col, alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
   }
 `;
 

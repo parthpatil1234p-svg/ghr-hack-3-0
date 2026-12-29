@@ -75,7 +75,7 @@ export function SunsetSkyline() {
       </div>
 
       {/* Slow CSS-only drifting dust / ember motes */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden tactical-scanlines">
         {EMBER_MOTES.map((m, i) => (
           <span
             key={i}
