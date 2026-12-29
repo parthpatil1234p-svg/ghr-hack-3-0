@@ -89,7 +89,7 @@ export function App() {
 
       <main>
         {/* Hero — Full-bleed centered display type + stacked mission card + split CTA + bottom countdown dock */}
-        <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-between overflow-hidden border-b rule-hairline bg-[var(--bg-deep)] px-6 pb-8 pt-10 lg:px-12 lg:pt-12">
+        <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-between overflow-hidden border-b rule-hairline bg-[var(--bg-deep)] px-6 pb-24 pt-10 md:pb-8 lg:px-12 lg:pt-12">
           <SunsetSkyline />
 
           {/* Top editorial rail: stacked mission card (left) + quick jump links & split CTA (right) */}
