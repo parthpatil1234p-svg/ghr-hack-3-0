@@ -88,119 +88,53 @@ export function App() {
       <Navbar />
 
       <main>
-        {/* Hero — Full-bleed centered display type + stacked mission card + split CTA + bottom countdown dock */}
-        <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-between overflow-hidden border-b rule-hairline bg-[var(--bg-deep)] px-6 pb-24 pt-10 md:pb-8 lg:px-12 lg:pt-12">
+        {/* Hero — Clean centered theatrical poster lockup + GLSL orb + bottom countdown dock */}
+        <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-hidden border-b rule-hairline bg-[var(--bg-deep)] px-6 pb-24 pt-14 md:pb-10 lg:px-12 lg:pt-16">
           <SunsetSkyline />
-
-          {/* Top editorial rail: stacked mission card (left) + quick jump links & split CTA (right) */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: EASE_OUT }}
-            className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-col items-start justify-between gap-6 md:flex-row md:items-start"
-          >
-            {/* Stacked layered mission spotlight card (Figma layout cue) */}
-            <a
-              href="#tracks"
-              className="group relative hidden w-[320px] sm:block"
-              aria-label="Explore six survival missions"
-            >
-              {/* Back stacked offset layer */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-full translate-x-3 translate-y-3 rounded-xl border rule-hairline bg-[var(--bg-card)]/60 backdrop-blur-sm transition-transform duration-200 group-hover:translate-x-4 group-hover:translate-y-4"
-              />
-              {/* Front card */}
-              <div className="relative flex items-center gap-4 rounded-xl border rule-hairline bg-[var(--bg-overlay)] p-3.5 backdrop-blur-xl transition-colors group-hover:border-[var(--accent-coral)]">
-                <div
-                  aria-hidden="true"
-                  className="h-16 w-24 shrink-0 rounded-lg border rule-hairline"
-                  style={{
-                    background:
-                      'linear-gradient(135deg, #090b0a 0%, #121614 42%, #1f8a5b 82%, #2ee59d 100%)',
-                  }}
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                    Active Brief
-                  </p>
-                  <p className="font-display text-3xl leading-none text-[var(--text)]">06</p>
-                  <p className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
-                    Missions · 30 Problems
-                  </p>
-                </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border rule-hairline bg-[var(--bg-card)] text-[var(--text)] transition-colors group-hover:border-[var(--accent-coral)] group-hover:text-[var(--accent-coral)]">
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
-                </span>
-              </div>
-            </a>
-
-            {/* Right vertical quick-nav + split CTA (Figma layout cue) */}
-            <div className="flex w-full flex-col items-start gap-4 md:w-auto md:items-end">
-              <div className="hidden flex-col items-end gap-2 font-mono text-xs text-[var(--text-secondary)] md:flex">
-                <a href="#tracks" className="transition-colors hover:text-[var(--accent-coral)]">
-                  Missions
-                </a>
-                <a href="#schedule" className="transition-colors hover:text-[var(--accent-coral)]">
-                  Schedule
-                </a>
-                <a href="#prizes" className="transition-colors hover:text-[var(--accent-coral)]">
-                  Prizes
-                </a>
-                <a href="#faq" className="transition-colors hover:text-[var(--accent-coral)]">
-                  FAQ
-                </a>
-              </div>
-
-              {/* Split button + detached arrow square */}
-              <div className="flex items-stretch gap-2">
-                <a
-                  href={EVENT_META.unstopUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary inline-flex items-center px-6 py-3 text-sm font-medium"
-                >
-                  Register on Unstop
-                </a>
-                <a
-                  href={EVENT_META.unstopUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Open Unstop registration"
-                  className="btn-secondary inline-flex h-[44px] w-[44px] items-center justify-center p-0"
-                >
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-                </a>
-              </div>
-            </div>
-          </motion.div>
 
           {/* Centerpiece monumental display title spanning full width */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EASE_OUT }}
-            className="relative z-10 mx-auto my-8 flex w-full max-w-[1360px] flex-col items-center text-center sm:my-10"
+            className="relative z-10 mx-auto my-auto flex w-full max-w-[1360px] flex-col items-center py-8 text-center"
           >
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--text-secondary)]">
               {EVENT_META.subtitle}
             </p>
-            <h1 className="mt-2 font-display text-[clamp(4.4rem,15.5vw,12rem)] leading-[0.86] tracking-[0.02em] text-[var(--text)] drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
+            <h1 className="mt-2 font-display text-[clamp(4.4rem,15.5vw,12rem)] leading-[0.86] tracking-[0.02em] text-[var(--text)] drop-shadow-[0_12px_40px_rgba(0,0,0,0.32)]">
               <span className="whitespace-nowrap">GHR Hack </span>
               <span className="whitespace-nowrap sunset-accent-text">3.0</span>
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
               {EVENT_META.tagline} · {EVENT_META.venueDisplay} · {EVENT_META.prizePoolHeadline} Prize Pool
             </p>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-mono text-[11px] text-[var(--text-muted)]">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={EVENT_META.unstopUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium"
+              >
+                Register on Unstop
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+              </a>
+              <a
+                href="#tracks"
+                className="btn-secondary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium"
+              >
+                View domains
+              </a>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-mono text-[11px] text-[var(--text-muted)]">
               {EVENT_META.coOrganizers.map((org) => (
                 <span key={org}>{org}</span>
               ))}
             </div>
           </motion.div>
 
-          {/* Bottom-center hairline countdown dock (Figma layout cue) */}
-          <div className="relative z-10 mx-auto w-full max-w-[600px]">
+          {/* Bottom-center hairline countdown dock */}
+          <div className="relative z-10 mx-auto mt-6 w-full max-w-[600px]">
             <TiltCard maxTilt={3.5}>
               <CountdownLedger
                 targetIso={EVENT_META.targetDateIso}

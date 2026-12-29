@@ -95,13 +95,10 @@ export function SunsetSkyline() {
         }}
       />
 
-      {/* Centered radial contrast vignette for monumental typography */}
+      {/* Subtle edge vignette — clean on both Dark and Light themes */}
       <div
         className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 70% 55% at 50% 45%, transparent 0%, rgba(11,10,12,0.45) 100%)',
-        }}
+        style={{ background: 'var(--sky-scrim)' }}
       />
       <div
         className="absolute inset-0 md:hidden"
