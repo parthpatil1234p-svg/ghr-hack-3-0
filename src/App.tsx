@@ -127,7 +127,7 @@ export function App() {
                 View domains
               </a>
             </div>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-mono text-[11px] text-[var(--text-muted)]">
+            <div className="mt-5 inline-flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-1 rounded-sm border rule-hairline bg-[var(--bg-overlay)]/80 px-4 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] backdrop-blur-sm">
               {EVENT_META.coOrganizers.map((org) => (
                 <span key={org}>{org}</span>
               ))}
