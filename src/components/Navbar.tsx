@@ -38,8 +38,8 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to sunrise light theme' : 'Switch to sunset dark theme'}
-            title={theme === 'dark' ? 'Sunrise (Light)' : 'Sunset (Dark)'}
+            aria-label={theme === 'dark' ? 'Switch to light fallout theme' : 'Switch to dark doomsday theme'}
+            title={theme === 'dark' ? 'Daylight Ash (Light)' : 'Doomsday (Dark)'}
             className="btn-secondary inline-flex h-9 w-9 cursor-pointer items-center justify-center p-0"
           >
             {theme === 'dark' ? (
@@ -63,7 +63,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to sunrise light theme' : 'Switch to sunset dark theme'}
+            aria-label={theme === 'dark' ? 'Switch to light fallout theme' : 'Switch to dark doomsday theme'}
             className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border rule-hairline bg-[var(--bg-deep)] text-[var(--text)]"
           >
             {theme === 'dark' ? (

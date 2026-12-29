@@ -12,73 +12,73 @@
 
 :root,
 [data-theme="dark"] {
-  --bg: #0e0619;
-  --bg-deep: #140824;
-  --bg-card: #1c0b30;
-  --bg-card-hover: #261040;
-  --bg-overlay: rgba(10, 4, 19, 0.88);
-  --text: #fff5ee;
-  --text-secondary: #e5d2dc;
-  --text-muted: #b499aa;
-  --rule: rgba(255, 224, 214, 0.12);
-  --accent-coral: #ff5e7e;
-  --accent-amber: #ffae42;
-  --accent-aqua: #28e0d8;
-  --accent-text: #ffae42;
-  --chrome-bg: rgba(14, 6, 25, 0.76);
-  --chrome-border: rgba(255, 224, 214, 0.1);
-  --nav-bg: rgba(20, 8, 36, 0.82);
-  --spotlight-rgb: 255, 94, 126;
+  --bg: #070708;
+  --bg-deep: #0f0f12;
+  --bg-card: #16161b;
+  --bg-card-hover: #202028;
+  --bg-overlay: rgba(10, 10, 13, 0.92);
+  --text: #f3f1ed;
+  --text-secondary: #d4d0c8;
+  --text-muted: #9a968e;
+  --rule: rgba(243, 241, 237, 0.12);
+  --accent-coral: #ff4d2e;
+  --accent-amber: #f5a524;
+  --accent-aqua: #2dd4bf;
+  --accent-text: #ff7a45;
+  --chrome-bg: rgba(7, 7, 8, 0.78);
+  --chrome-border: rgba(243, 241, 237, 0.1);
+  --nav-bg: rgba(15, 15, 18, 0.84);
+  --spotlight-rgb: 255, 77, 46;
   --spotlight-alpha: 0.16;
-  --btn-primary-bg: linear-gradient(100deg, #ff7b54 0%, #ff4d8d 100%);
-  --btn-primary-fg: #160612;
-  --btn-secondary-bg: rgba(14, 6, 25, 0.56);
-  --btn-secondary-border: rgba(255, 224, 214, 0.24);
-  --accent-gradient: linear-gradient(100deg, #ffe08a 0%, #ff9944 40%, #ff4d8d 100%);
-  --sky-gradient: linear-gradient(180deg, #0b0518 0%, #240c3d 24%, #5e1a58 46%, #b82d6a 65%, #ef5665 80%, #ffaa4c 92%, #0e0619 100%);
-  --sky-scrim: linear-gradient(90deg, rgba(14, 6, 25, 0.88) 0%, rgba(14, 6, 25, 0.62) 48%, rgba(14, 6, 25, 0.12) 100%);
-  --sky-scrim-mobile: rgba(14, 6, 25, 0.42);
-  --sky-bottom-fade: linear-gradient(to top, #0e0619, rgba(14, 6, 25, 0.82), transparent);
-  --tower-back: #2b1040;
-  --tower-front: #0e0619;
-  --palm-fill: #0c0515;
-  --scrollbar-thumb: rgba(255, 94, 126, 0.4);
-  --scrollbar-track: #0a0413;
+  --btn-primary-bg: linear-gradient(100deg, #ff5e2b 0%, #d9261c 100%);
+  --btn-primary-fg: #0b0706;
+  --btn-secondary-bg: rgba(15, 15, 18, 0.65);
+  --btn-secondary-border: rgba(243, 241, 237, 0.22);
+  --accent-gradient: linear-gradient(100deg, #ffd166 0%, #ff7a2e 45%, #e62e1e 100%);
+  --sky-gradient: linear-gradient(180deg, #060607 0%, #101014 28%, #1e1616 52%, #3a1914 74%, #6e2414 88%, #070708 100%);
+  --sky-scrim: linear-gradient(90deg, rgba(7, 7, 8, 0.92) 0%, rgba(7, 7, 8, 0.68) 48%, rgba(7, 7, 8, 0.14) 100%);
+  --sky-scrim-mobile: rgba(7, 7, 8, 0.5);
+  --sky-bottom-fade: linear-gradient(to top, #070708, rgba(7, 7, 8, 0.86), transparent);
+  --tower-back: #1f1919;
+  --tower-front: #0a090a;
+  --palm-fill: #070708;
+  --scrollbar-thumb: rgba(255, 77, 46, 0.4);
+  --scrollbar-track: #070708;
 }
 
 [data-theme="light"] {
-  --bg: #fff8f3;
-  --bg-deep: #fdf0e8;
+  --bg: #f5f3ef;
+  --bg-deep: #eae6df;
   --bg-card: #ffffff;
-  --bg-card-hover: #fff2eb;
-  --bg-overlay: rgba(255, 248, 243, 0.92);
-  --text: #1c0c2e;
-  --text-secondary: #432847;
-  --text-muted: #6f4f6a;
-  --rule: rgba(67, 40, 71, 0.14);
-  --accent-coral: #d92662;
-  --accent-amber: #d46b08;
+  --bg-card-hover: #f2eee7;
+  --bg-overlay: rgba(245, 243, 239, 0.94);
+  --text: #141312;
+  --text-secondary: #383531;
+  --text-muted: #635d55;
+  --rule: rgba(20, 19, 18, 0.14);
+  --accent-coral: #c82d14;
+  --accent-amber: #b45309;
   --accent-aqua: #0f766e;
-  --accent-text: #c2410c;
-  --chrome-bg: rgba(255, 248, 243, 0.82);
-  --chrome-border: rgba(67, 40, 71, 0.12);
-  --nav-bg: rgba(255, 255, 255, 0.78);
-  --spotlight-rgb: 217, 38, 98;
+  --accent-text: #b82914;
+  --chrome-bg: rgba(245, 243, 239, 0.84);
+  --chrome-border: rgba(20, 19, 18, 0.12);
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --spotlight-rgb: 200, 45, 20;
   --spotlight-alpha: 0.1;
-  --btn-primary-bg: linear-gradient(100deg, #c93822 0%, #c8225f 100%);
-  --btn-primary-fg: #fff9f5;
-  --btn-secondary-bg: rgba(255, 255, 255, 0.78);
-  --btn-secondary-border: rgba(67, 40, 71, 0.24);
-  --accent-gradient: linear-gradient(100deg, #d46b08 0%, #e0415c 48%, #b41e6b 100%);
-  --sky-gradient: linear-gradient(180deg, #ffd8bd 0%, #ffbfa3 24%, #ff9ea8 48%, #f8a4b8 68%, #ffd1a6 86%, #fff8f3 100%);
-  --sky-scrim: linear-gradient(90deg, rgba(255, 248, 243, 0.92) 0%, rgba(255, 248, 243, 0.7) 48%, rgba(255, 248, 243, 0.12) 100%);
-  --sky-scrim-mobile: rgba(255, 248, 243, 0.56);
-  --sky-bottom-fade: linear-gradient(to top, #fff8f3, rgba(255, 248, 243, 0.82), transparent);
-  --tower-back: #cfa0be;
-  --tower-front: #8d4d7c;
-  --palm-fill: #3d1d42;
-  --scrollbar-thumb: rgba(217, 38, 98, 0.35);
-  --scrollbar-track: #fdf0e8;
+  --btn-primary-bg: linear-gradient(100deg, #c82d14 0%, #991b1b 100%);
+  --btn-primary-fg: #faf8f5;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.82);
+  --btn-secondary-border: rgba(20, 19, 18, 0.24);
+  --accent-gradient: linear-gradient(100deg, #b45309 0%, #d43818 52%, #8a1616 100%);
+  --sky-gradient: linear-gradient(180deg, #dbd6ce 0%, #e5dcd0 28%, #ebd2bd 54%, #e8bfa1 76%, #f5f3ef 100%);
+  --sky-scrim: linear-gradient(90deg, rgba(245, 243, 239, 0.94) 0%, rgba(245, 243, 239, 0.72) 48%, rgba(245, 243, 239, 0.14) 100%);
+  --sky-scrim-mobile: rgba(245, 243, 239, 0.62);
+  --sky-bottom-fade: linear-gradient(to top, #f5f3ef, rgba(245, 243, 239, 0.86), transparent);
+  --tower-back: #bfb7ab;
+  --tower-front: #6b635a;
+  --palm-fill: #24211e;
+  --scrollbar-thumb: rgba(200, 45, 20, 0.35);
+  --scrollbar-track: #eae6df;
 }
 
 @layer base {
@@ -116,8 +116,8 @@
 
 .material-chrome {
   background-color: var(--chrome-bg);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
   border-bottom: 1px solid var(--chrome-border);
 }
 
@@ -160,10 +160,10 @@
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-/* Single subtle hero motion: slow sun glow (opacity only, compositor-safe) */
+/* Single subtle hero motion: slow ember eclipse glow */
 @keyframes sunGlow {
   0%, 100% {
-    opacity: 0.78;
+    opacity: 0.8;
   }
   50% {
     opacity: 0.98;
@@ -177,7 +177,7 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-sun-glow {
     animation: none;
-    opacity: 0.9;
+    opacity: 0.92;
   }
 }
 

@@ -387,7 +387,7 @@ export function App() {
                   </div>
                   <div className="mt-3 h-1 w-full bg-[var(--rule)]">
                     <div
-                      className="h-full bg-gradient-to-r from-[#ffae42] via-[#ff5e7e] to-[#28e0d8]"
+                      className="h-full bg-gradient-to-r from-[#f5a524] via-[#ff4d2e] to-[#991b1b]"
                       style={{ width: `${pillar.weight * 2.5}%`, maxWidth: '100%' }}
                     />
                   </div>

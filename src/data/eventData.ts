@@ -55,7 +55,7 @@ export interface TeamRole {
 export const EVENT_META = {
   name: 'GHR Hack 3.0',
   subtitle: 'A National-Level Hackathon',
-  tagline: 'Build at dusk. Ship by dawn.',
+  tagline: 'Build before the clock runs out.',
   lead: 'A 36-hour national-level in-person hackathon at GH Raisoni College of Engineering & Management, Jalgaon. Student teams tackle 30 curated problem statements across 6 domains with live jury demos.',
   hostOrg: 'GDG On Campus · GHRCEM, Jalgaon',
   coOrganizers: [

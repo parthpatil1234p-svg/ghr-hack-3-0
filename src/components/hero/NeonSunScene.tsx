@@ -124,24 +124,24 @@ function CoastalSunShader({ active, theme }: { active: boolean; theme: Theme }) 
     []
   );
 
-  // Shift GLSL palette smoothly between Sunset (dark) and Sunrise (light)
+  // Sync GLSL palette between Doomsday Night (dark) and Overcast Fallout (light)
   useEffect(() => {
     if (theme === 'light') {
-      sunMaterial.uniforms.uTopColor.value.set('#fff9db');
-      sunMaterial.uniforms.uMidColor.value.set('#ffd43b');
-      sunMaterial.uniforms.uLowColor.value.set('#ffa94d');
-      sunMaterial.uniforms.uDeepColor.value.set('#ff6b8b');
-      sunMaterial.uniforms.uRimColor.value.set('#fff3bf');
-      haloMaterial.uniforms.uInner.value.set('#ffd43b');
-      haloMaterial.uniforms.uOuter.value.set('#ff9278');
+      sunMaterial.uniforms.uTopColor.value.set('#fde68a');
+      sunMaterial.uniforms.uMidColor.value.set('#f59e0b');
+      sunMaterial.uniforms.uLowColor.value.set('#d9480f');
+      sunMaterial.uniforms.uDeepColor.value.set('#7f1d1d');
+      sunMaterial.uniforms.uRimColor.value.set('#fed7aa');
+      haloMaterial.uniforms.uInner.value.set('#f59e0b');
+      haloMaterial.uniforms.uOuter.value.set('#c2410c');
     } else {
-      sunMaterial.uniforms.uTopColor.value.set('#fff3b0');
-      sunMaterial.uniforms.uMidColor.value.set('#ff9e3d');
-      sunMaterial.uniforms.uLowColor.value.set('#ff477e');
-      sunMaterial.uniforms.uDeepColor.value.set('#b51773');
-      sunMaterial.uniforms.uRimColor.value.set('#ffd97d');
-      haloMaterial.uniforms.uInner.value.set('#ff8552');
-      haloMaterial.uniforms.uOuter.value.set('#d62872');
+      sunMaterial.uniforms.uTopColor.value.set('#ffd166');
+      sunMaterial.uniforms.uMidColor.value.set('#ff6b2b');
+      sunMaterial.uniforms.uLowColor.value.set('#cc2318');
+      sunMaterial.uniforms.uDeepColor.value.set('#2a0808');
+      sunMaterial.uniforms.uRimColor.value.set('#ff7a2e');
+      haloMaterial.uniforms.uInner.value.set('#ff4d2e');
+      haloMaterial.uniforms.uOuter.value.set('#8f1515');
     }
     invalidate();
   }, [theme, sunMaterial, haloMaterial, invalidate]);
@@ -228,7 +228,7 @@ export default function NeonSunScene({ active, theme }: { active: boolean; theme
       camera={{ position: [0, 0, 4.9], fov: 42 }}
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       style={{ width: '100%', height: '100%', cursor: 'grab' }}
-      aria-label={theme === 'light' ? 'Interactive sunrise shader sphere' : 'Interactive sunset shader sphere'}
+      aria-label={theme === 'light' ? 'Interactive overcast sun shader' : 'Interactive doomsday eclipse shader'}
     >
       <CoastalSunShader active={active} theme={theme} />
     </Canvas>
