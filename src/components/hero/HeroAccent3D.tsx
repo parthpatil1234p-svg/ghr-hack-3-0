@@ -16,10 +16,11 @@ function shouldPlayHeroVideo(): boolean {
 }
 
 /**
- * Lightweight pre-rendered looping Blender hero video (`public/video/hero-loop.webm`,
- * 1.40 MiB, muted, 15s seamless loop) replacing the heavy 973 kB Three.js chunk.
- * Falls back to `public/video/hero-poster.jpg` (45.9 kB) under prefers-reduced-motion
- * or Data Saver.
+ * Pre-rendered looping Blender 5.3 "Coders vs. Coders" Clash hero video
+ * (`public/video/hero-clash-loop.webm`, muted, 15s seamless loop, zero baked-in text).
+ * Falls back to `public/video/hero-clash-poster.jpg` under prefers-reduced-motion
+ * or Data Saver. Includes a subtle readability scrim so the HTML hero lockup
+ * stays WCAG AA legible in both Dark and Light modes.
  */
 export function HeroAccent3D() {
   const { theme } = useTheme();
@@ -35,8 +36,8 @@ export function HeroAccent3D() {
     <div className="relative h-full w-full overflow-hidden">
       {playVideo ? (
         <video
-          src="./video/hero-loop.webm"
-          poster="./video/hero-poster.jpg"
+          src="./video/hero-clash-loop.webm"
+          poster="./video/hero-clash-poster.jpg"
           autoPlay
           muted
           loop
@@ -44,19 +45,30 @@ export function HeroAccent3D() {
           preload="metadata"
           aria-hidden="true"
           className={`h-full w-full object-cover transition-[filter,opacity] duration-300 ${
-            isLight ? 'opacity-30 invert hue-rotate-180' : 'opacity-90'
+            isLight ? 'opacity-28 invert hue-rotate-180' : 'opacity-82'
           }`}
         />
       ) : (
         <img
-          src="./video/hero-poster.jpg"
+          src="./video/hero-clash-poster.jpg"
           alt=""
           aria-hidden="true"
           className={`h-full w-full object-cover ${
-            isLight ? 'opacity-30 invert hue-rotate-180' : 'opacity-90'
+            isLight ? 'opacity-28 invert hue-rotate-180' : 'opacity-82'
           }`}
         />
       )}
+
+      {/* Soft radial readability scrim so bright beam collisions never overpower hero text */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: isLight
+            ? 'radial-gradient(ellipse 68% 52% at 50% 42%, rgba(243,246,244,0.68) 0%, rgba(243,246,244,0.18) 100%)'
+            : 'radial-gradient(ellipse 64% 48% at 50% 42%, rgba(9,11,10,0.62) 0%, rgba(9,11,10,0.14) 100%)',
+        }}
+      />
     </div>
   );
 }
