@@ -23,8 +23,7 @@ interface NetworkInformation {
 
 function canUseDesktopWebGL(): boolean {
   if (typeof window === 'undefined') return false;
-  // Gate heavy WebGL chunk to desktop fine-pointer viewports so mobile avoids the TBT/TTI hit
-  if (!window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) return false;
+  if (!window.matchMedia('(min-width: 1024px)').matches) return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return false;
 
@@ -41,144 +40,103 @@ function canUseDesktopWebGL(): boolean {
 }
 
 /**
- * Zero-JS-overhead SVG tactical horizon backdrop for mobile, reduced-motion,
- * saveData, and pre-hydration paint:
- * - Broken concentric orbital telemetry reticle with degree ticks & crosshair hairlines
- * - Layered obsidian/iron fractured tectonic ridges with forged-emerald fault-line seams
- * - Strictly no sun disc or third-party franchise imagery
+ * Full-bleed perspective-angled fractured rift & monolith SVG fallback
+ * for mobile (<1024px), reduced-motion, saveData, and pre-hydration paint.
  */
 function ConvergenceHorizonBackdrop({ theme }: { theme: 'dark' | 'light' }) {
   const isLight = theme === 'light';
-  const strokeMain = isLight ? '#157347' : '#2ee59d';
-  const strokeDim = isLight ? '#4f5f57' : '#52635b';
-  const plateFar = isLight ? '#b7c6be' : '#111a16';
-  const plateMid = isLight ? '#8ea097' : '#0b120f';
-  const plateNear = isLight ? '#65786f' : '#070b09';
+  const emerald = isLight ? '#157347' : '#2ee59d';
+  const emeraldDim = isLight ? '#198754' : '#1f8a5b';
+  const obsidianFar = isLight ? '#b4c4bc' : '#101b16';
+  const obsidianMid = isLight ? '#8ea097' : '#0b1410';
+  const obsidianNear = isLight ? '#6a7e74' : '#060a08';
+  const lineCol = isLight ? 'rgba(21,115,71,0.28)' : 'rgba(46,229,157,0.22)';
 
   return (
-    <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden="true">
+    <svg
+      viewBox="0 0 1440 820"
+      className="h-full w-full"
+      preserveAspectRatio="xMidYMax slice"
+      aria-hidden="true"
+    >
       <defs>
-        <linearGradient id="convergenceSeam" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={strokeMain} stopOpacity="0.95" />
-          <stop offset="65%" stopColor={strokeMain} stopOpacity="0.45" />
-          <stop offset="100%" stopColor={strokeMain} stopOpacity="0.05" />
-        </linearGradient>
-        <radialGradient id="convergenceCoreGlow" cx="50%" cy="46%" r="44%">
-          <stop offset="0%" stopColor={strokeMain} stopOpacity={isLight ? '0.14' : '0.18'} />
-          <stop offset="60%" stopColor={strokeMain} stopOpacity="0.04" />
-          <stop offset="100%" stopColor={strokeMain} stopOpacity="0" />
+        <radialGradient id="riftAura" cx="50%" cy="48%" r="45%">
+          <stop offset="0%" stopColor={emerald} stopOpacity={isLight ? '0.20' : '0.26'} />
+          <stop offset="55%" stopColor={emeraldDim} stopOpacity="0.06" />
+          <stop offset="100%" stopColor={emeraldDim} stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="monolithShadeL" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={isLight ? '#9eb0a7' : '#1a2d24'} />
+          <stop offset="100%" stopColor={obsidianNear} />
+        </linearGradient>
+        <linearGradient id="monolithShadeR" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={isLight ? '#8fa298' : '#162820'} />
+          <stop offset="100%" stopColor={obsidianNear} />
+        </linearGradient>
       </defs>
 
-      {/* Subtle atmospheric field glow (no solid sun disc) */}
-      <circle cx="200" cy="184" r="176" fill="url(#convergenceCoreGlow)" />
+      {/* Atmospheric rift glow behind the horizon */}
+      <rect width="1440" height="820" fill="url(#riftAura)" />
 
-      {/* Hairline tactical crosshair axis */}
-      <line x1="200" y1="20" x2="200" y2="338" stroke={strokeDim} strokeWidth="0.75" strokeDasharray="3 6" opacity="0.5" />
-      <line x1="24" y1="184" x2="376" y2="184" stroke={strokeDim} strokeWidth="0.75" strokeDasharray="3 6" opacity="0.45" />
+      {/* Perspective floor wireframe grid receding toward the rift vanishing point */}
+      <g stroke={lineCol} strokeWidth="1" fill="none">
+        {[-680, -480, -310, -170, -60, 60, 170, 310, 480, 680].map((dx, i) => (
+          <line key={i} x1={720 + dx * 0.25} y1="455" x2={720 + dx * 1.55} y2="820" />
+        ))}
+        {[475, 515, 565, 625, 695, 775].map((y, i) => (
+          <line key={i} x1="0" y1={y} x2="1440" y2={y} opacity={0.35 + i * 0.1} />
+        ))}
+      </g>
 
-      {/* Broken concentric orbital telemetry reticle arcs */}
-      <circle
-        cx="200"
-        cy="184"
-        r="148"
+      {/* Tilted interlocking perspective trajectory rings */}
+      <ellipse
+        cx="720"
+        cy="340"
+        rx="420"
+        ry="92"
         fill="none"
-        stroke={strokeDim}
-        strokeWidth="1"
-        strokeDasharray="64 24 18 20 88 26"
-        opacity="0.65"
-        transform="rotate(-24 200 184)"
+        stroke={emerald}
+        strokeWidth="2"
+        opacity="0.48"
+        transform="rotate(-9 720 340)"
       />
-      <circle
-        cx="200"
-        cy="184"
-        r="116"
+      <ellipse
+        cx="720"
+        cy="340"
+        rx="330"
+        ry="74"
         fill="none"
-        stroke={strokeMain}
-        strokeWidth="1.25"
-        strokeDasharray="52 38 96 42"
-        opacity="0.58"
-        transform="rotate(14 200 184)"
-      />
-      <circle
-        cx="200"
-        cy="184"
-        r="78"
-        fill="none"
-        stroke={strokeDim}
-        strokeWidth="0.85"
-        strokeDasharray="24 16 12 18"
+        stroke={emeraldDim}
+        strokeWidth="1.5"
         opacity="0.55"
+        transform="rotate(11 720 340)"
       />
 
-      {/* Cardinal & orbital degree ticks */}
-      {[
-        [200, 30, 200, 42],
-        [200, 326, 200, 338],
-        [46, 184, 58, 184],
-        [342, 184, 354, 184],
-        [95, 79, 104, 88],
-        [305, 79, 296, 88],
-        [95, 289, 104, 280],
-        [305, 289, 296, 280],
-      ].map(([x1, y1, x2, y2], idx) => (
-        <line
-          key={idx}
-          x1={x1}
-          y1={y1}
-          x2={x2}
-          y2={y2}
-          stroke={idx < 4 ? strokeMain : strokeDim}
-          strokeWidth={idx < 4 ? '1.4' : '0.9'}
-          opacity={idx < 4 ? '0.82' : '0.55'}
-        />
-      ))}
+      {/* Dramatic jagged fractured monolith flanks (perspective framing) */}
+      <polygon points="0,820 0,310 185,390 295,520 420,470 530,620 660,820" fill="url(#monolithShadeL)" />
+      <polyline points="0,310 185,390 295,520 420,470 530,620 660,820" fill="none" stroke={emerald} strokeWidth="2" opacity="0.65" />
 
-      {/* Central vertical convergence rift fracture */}
-      <path
-        d="M200,72 L196,118 L205,152 L194,196 L204,244 L198,294"
-        fill="none"
-        stroke="url(#convergenceSeam)"
-        strokeWidth="1.6"
-        opacity="0.85"
-      />
+      <polygon points="1440,820 1440,285 1245,380 1120,515 995,460 885,615 775,820" fill="url(#monolithShadeR)" />
+      <polyline points="1440,285 1245,380 1120,515 995,460 885,615 775,820" fill="none" stroke={emerald} strokeWidth="2" opacity="0.65" />
 
-      {/* Layered fractured tectonic plates & glowing fault-line seams */}
-      <path
-        d="M0,318 L48,266 L108,292 L156,260 L198,308 L244,264 L298,294 L352,258 L400,308 L400,400 L0,400 Z"
-        fill={plateFar}
-        opacity="0.92"
-      />
-      <path
-        d="M0,336 L66,282 L132,320 L182,346 L236,304 L312,276 L400,330 L400,400 L0,400 Z"
-        fill={plateMid}
-      />
-      <path
-        d="M0,358 L74,316 L146,350 L200,368 L264,332 L336,306 L400,352 L400,400 L0,400 Z"
-        fill={plateNear}
-      />
+      {/* Midground fractured tectonic ridges */}
+      <polygon points="0,820 0,535 190,468 380,585 595,505 720,635 845,498 1065,575 1265,455 1440,540 1440,820" fill={obsidianFar} opacity="0.88" />
+      <polygon points="0,820 0,620 260,555 510,670 720,580 940,668 1190,548 1440,625 1440,820" fill={obsidianMid} />
 
-      {/* Forged-emerald fault-line ridge cracks */}
-      <path
-        d="M48,266 L108,292 L156,260 L198,308 L244,264 L298,294 L352,258"
+      {/* Bright forged-emerald central fault-line rift cutting through the valley */}
+      <polyline
+        points="720,175 706,295 734,420 710,550 728,675 718,820"
         fill="none"
-        stroke={strokeMain}
-        strokeWidth="1"
-        opacity="0.45"
+        stroke={emerald}
+        strokeWidth="3.5"
+        opacity="0.82"
       />
-      <path
-        d="M66,282 L132,320 L182,346 L236,304 L312,276"
+      <polyline
+        points="720,175 706,295 734,420 710,550 728,675 718,820"
         fill="none"
-        stroke={strokeMain}
-        strokeWidth="1.4"
-        opacity="0.72"
-      />
-      <path
-        d="M182,346 L196,386 M236,304 L252,368 M132,320 L118,376"
-        fill="none"
-        stroke={strokeMain}
-        strokeWidth="1"
-        opacity="0.55"
+        stroke="#b8ffde"
+        strokeWidth="1.2"
+        opacity="0.9"
       />
     </svg>
   );
@@ -192,18 +150,9 @@ export function HeroAccent3D() {
 
   useEffect(() => {
     if (!canUseDesktopWebGL()) return;
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    if (typeof w.requestIdleCallback === 'function') {
-      const id = w.requestIdleCallback(() => setMount3D(true), { timeout: 2500 });
-      return () => w.cancelIdleCallback?.(id);
-    }
-
-    const timeoutId = window.setTimeout(() => setMount3D(true), 1200);
-    return () => window.clearTimeout(timeoutId);
+    // Mount promptly after first paint on desktop (no slow 2.5s idle stall)
+    const raf = window.requestAnimationFrame(() => setMount3D(true));
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {

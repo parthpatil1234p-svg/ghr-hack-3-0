@@ -115,14 +115,14 @@ export function App() {
                 href={EVENT_META.unstopUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium"
+                className="btn-primary chamfer-sm inline-flex items-center gap-2 rounded-none px-6 py-3 text-sm font-medium shadow-[0_0_24px_rgba(46,229,157,0.28)]"
               >
                 Register on Unstop
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
               </a>
               <a
                 href="#tracks"
-                className="btn-secondary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium"
+                className="btn-secondary chamfer-sm inline-flex items-center gap-2 rounded-none px-6 py-3 text-sm font-medium"
               >
                 View domains
               </a>
