@@ -99,9 +99,10 @@ export function App() {
             transition={{ duration: 0.45, ease: EASE_OUT }}
             className="relative z-10 mx-auto my-auto flex w-full max-w-[1360px] flex-col items-center py-8 text-center"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--text-secondary)]">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border rule-hairline bg-[var(--bg-overlay)] px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-coral)]" aria-hidden="true" />
               {EVENT_META.subtitle}
-            </p>
+            </div>
             <h1 className="mt-2 font-display text-[clamp(4.4rem,15.5vw,12rem)] leading-[0.86] tracking-[0.02em] text-[var(--text)] drop-shadow-[0_12px_40px_rgba(0,0,0,0.32)]">
               <span className="whitespace-nowrap">GHR Hack </span>
               <span className="whitespace-nowrap sunset-accent-text">3.0</span>
@@ -136,10 +137,12 @@ export function App() {
           {/* Bottom-center hairline countdown dock */}
           <div className="relative z-10 mx-auto mt-6 w-full max-w-[600px]">
             <TiltCard maxTilt={3.5}>
-              <CountdownLedger
-                targetIso={EVENT_META.targetDateIso}
-                dateLabel={EVENT_META.dateDisplay}
-              />
+              <div className="hud-frame">
+                <CountdownLedger
+                  targetIso={EVENT_META.targetDateIso}
+                  dateLabel={EVENT_META.dateDisplay}
+                />
+              </div>
             </TiltCard>
           </div>
         </section>
@@ -185,7 +188,7 @@ export function App() {
           </div>
         </section>
 
-        {/* Five tracks */}
+        {/* Six domains */}
         <section id="tracks" className="border-t rule-hairline">
           <div className="mx-auto max-w-[1360px] px-6 py-24 lg:px-12">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -318,7 +321,7 @@ export function App() {
             </div>
 
             <TiltCard className="mt-12" maxTilt={2.2}>
-              <SpotlightSurface className="rounded-xl border rule-hairline bg-[var(--bg-card)]">
+              <SpotlightSurface className="hud-frame rounded-xl border rule-hairline bg-[var(--bg-card)]">
                 <div className="grid divide-y divide-[var(--rule)] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
                   {PRIZE_TIERS.map((tier) => (
                     <div key={tier.rank} className="p-8">
@@ -374,9 +377,13 @@ export function App() {
                       {pillar.weight}%
                     </span>
                   </div>
-                  <div className="mt-3 h-1 w-full bg-[var(--rule)]">
-                    <div
-                      className="h-full bg-gradient-to-r from-[#2ee59d] via-[#1f8a5b] to-[#27b97a]"
+                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--rule)]">
+                    <motion.div
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.65, ease: EASE_OUT }}
+                      className="h-full origin-left bg-gradient-to-r from-[#2ee59d] via-[#1f8a5b] to-[#27b97a]"
                       style={{ width: `${pillar.weight * 2.5}%`, maxWidth: '100%' }}
                     />
                   </div>
@@ -508,8 +515,8 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t rule-hairline bg-[var(--bg)] py-8">
-        <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center lg:px-12">
+      <footer className="border-t rule-hairline bg-[var(--bg)] pb-20 pt-8 sm:py-8">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center sm:pr-20 lg:px-12 lg:pr-24">
           <div>
             <span className="font-display text-2xl tracking-wide text-[var(--text)]">
               {EVENT_META.name}

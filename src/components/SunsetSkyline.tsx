@@ -30,6 +30,15 @@ export function SunsetSkyline() {
         style={{ background: 'var(--sky-gradient)' }}
       />
 
+      {/* Subtle architectural HUD grid texture */}
+      <div
+        className="tactical-grid absolute inset-0 opacity-65"
+        style={{
+          maskImage: 'radial-gradient(ellipse 80% 70% at 50% 42%, black 20%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 70% at 50% 42%, black 20%, transparent 100%)',
+        }}
+      />
+
       {/* Centered reserved-size GLSL sun slot */}
       <div className="pointer-events-auto absolute left-1/2 top-[16%] h-[280px] w-[280px] -translate-x-1/2 sm:top-[12%] sm:h-[380px] sm:w-[380px] lg:top-[10%] lg:h-[440px] lg:w-[440px]">
         <HeroAccent3D />

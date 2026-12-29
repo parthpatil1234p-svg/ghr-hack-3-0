@@ -26,9 +26,9 @@
   --accent-aqua: #2ee59d;
   --accent-text: #2ee59d;
   --accent-alert: #d9483b;
-  --chrome-bg: rgba(9, 11, 10, 0.78);
-  --chrome-border: rgba(238, 242, 239, 0.12);
-  --nav-bg: rgba(18, 22, 20, 0.84);
+  --chrome-bg: rgba(9, 11, 10, 0.90);
+  --chrome-border: rgba(238, 242, 239, 0.14);
+  --nav-bg: rgba(18, 22, 20, 0.92);
   --spotlight-rgb: 46, 229, 157;
   --spotlight-alpha: 0.12;
   --btn-primary-bg: linear-gradient(100deg, #2ee59d 0%, #27b97a 100%);
@@ -62,9 +62,9 @@
   --accent-aqua: #0f766e;
   --accent-text: #146c43;
   --accent-alert: #b42318;
-  --chrome-bg: rgba(243, 246, 244, 0.84);
-  --chrome-border: rgba(16, 23, 20, 0.12);
-  --nav-bg: rgba(255, 255, 255, 0.82);
+  --chrome-bg: rgba(243, 246, 244, 0.92);
+  --chrome-border: rgba(16, 23, 20, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.90);
   --spotlight-rgb: 21, 115, 71;
   --spotlight-alpha: 0.08;
   --btn-primary-bg: linear-gradient(100deg, #198754 0%, #146c43 100%);
@@ -118,9 +118,49 @@
 
 .material-chrome {
   background-color: var(--chrome-bg);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
   border-bottom: 1px solid var(--chrome-border);
+  box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle tactical architectural grid overlay (compositor-safe static pattern) */
+.tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(var(--spotlight-rgb), 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--spotlight-rgb), 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Machined HUD corner brackets for key command modules */
+.hud-frame {
+  position: relative;
+}
+
+.hud-frame::before,
+.hud-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: var(--accent-coral);
+  opacity: 0.72;
+  z-index: 20;
+}
+
+.hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent-coral);
+  border-left: 2px solid var(--accent-coral);
+}
+
+.hud-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--accent-coral);
+  border-right: 2px solid var(--accent-coral);
 }
 
 .btn-primary {

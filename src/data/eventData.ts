@@ -269,7 +269,7 @@ export const SCHEDULE_PHASES: SchedulePhase[] = [
       {
         time: '10:30',
         title: 'Track Jury Rounds',
-        detail: 'Parallel evaluations across five tracks to select finalists.',
+        detail: 'Parallel evaluations across six domains to select finalists.',
         type: 'Finale',
       },
       {

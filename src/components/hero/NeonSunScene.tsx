@@ -31,27 +31,35 @@ const SUN_FRAGMENT = /* glsl */ `
   void main() {
     // Vertical gradient normalized across sphere height (-1..1 -> 0..1)
     float h = clamp(vPosLocal.y * 0.5 + 0.5, 0.0, 1.0);
+    vec3 N = normalize(vNormalView);
+    float ndv = max(dot(N, vec3(0.0, 0.0, 1.0)), 0.0);
 
     vec3 col = mix(uDeepColor, uLowColor, smoothstep(0.0, 0.34, h));
     col = mix(col, uMidColor, smoothstep(0.32, 0.68, h));
     col = mix(col, uTopColor, smoothstep(0.65, 1.0, h));
 
-    // Soft atmospheric Fresnel rim glow
-    float fresnel = pow(1.0 - max(dot(normalize(vNormalView), vec3(0.0, 0.0, 1.0)), 0.0), 2.4);
-    col += uRimColor * fresnel * 0.55;
+    // Machined micro-scanlines + forged energy contour sheen
+    float scan = 0.92 + 0.08 * sin((vPosLocal.y + uSliceShift * 0.8) * 92.0);
+    float corePulse = smoothstep(0.55, 0.95, sin((vPosLocal.x * 2.2 - vPosLocal.y * 1.4) + uSliceShift * 6.0));
+    col *= scan;
+    col += uRimColor * corePulse * 0.10;
+
+    // Sharp metallic Fresnel rim glow (containment-field edge)
+    float fresnel = pow(1.0 - ndv, 2.2);
+    float sharpRim = pow(1.0 - ndv, 4.5);
+    col += uRimColor * (fresnel * 0.52 + sharpRim * 0.65);
 
     // Subtle crisp feathered horizon slices on lower half
-    float bandAlpha = 1.0;
     float yShift = h + uSliceShift;
-    float s1 = smoothstep(0.008, 0.018, abs(yShift - 0.42));
-    float s2 = smoothstep(0.012, 0.024, abs(yShift - 0.34));
-    float s3 = smoothstep(0.018, 0.032, abs(yShift - 0.25));
-    float s4 = smoothstep(0.026, 0.042, abs(yShift - 0.14));
-    bandAlpha = min(min(s1, s2), min(s3, s4));
+    float s1 = smoothstep(0.008, 0.017, abs(yShift - 0.42));
+    float s2 = smoothstep(0.012, 0.023, abs(yShift - 0.34));
+    float s3 = smoothstep(0.018, 0.031, abs(yShift - 0.25));
+    float s4 = smoothstep(0.025, 0.041, abs(yShift - 0.14));
+    float bandAlpha = min(min(s1, s2), min(s3, s4));
 
     // Smooth edge feathering so sphere blends into twilight sky
-    float edgeFade = smoothstep(0.0, 0.16, max(dot(normalize(vNormalView), vec3(0.0, 0.0, 1.0)), 0.0));
-    float alpha = bandAlpha * (0.85 + 0.15 * edgeFade);
+    float edgeFade = smoothstep(0.0, 0.14, ndv);
+    float alpha = bandAlpha * (0.86 + 0.14 * edgeFade);
 
     if (alpha < 0.04) discard;
     gl_FragColor = vec4(col, alpha);
@@ -73,9 +81,13 @@ const HALO_FRAGMENT = /* glsl */ `
 
   void main() {
     float dist = length(vUv - vec2(0.5)) * 2.0;
-    float glow = pow(clamp(1.0 - dist, 0.0, 1.0), 2.6);
-    vec3 col = mix(uOuter, uInner, pow(clamp(1.0 - dist, 0.0, 1.0), 1.4));
-    gl_FragColor = vec4(col, glow * 0.58);
+    float glow = pow(clamp(1.0 - dist, 0.0, 1.0), 2.5);
+    // Razor-thin orbital containment ring etched into the halo plane (0 extra draw calls)
+    float ring = smoothstep(0.014, 0.002, abs(dist - 0.63));
+    vec3 col = mix(uOuter, uInner, pow(clamp(1.0 - dist, 0.0, 1.0), 1.35));
+    col += uInner * ring * 0.9;
+    float alpha = clamp(glow * 0.60 + ring * 0.34, 0.0, 0.85);
+    gl_FragColor = vec4(col, alpha);
   }
 `;
 

@@ -23,6 +23,34 @@ export function SpotlightNav({ items, className }: SpotlightNavProps) {
   const spotlightX = useRef(0);
   const ambienceX = useRef(0);
 
+  // Scroll-spy: update active nav indicator as sections enter the viewport
+  useEffect(() => {
+    const sections = items
+      .map((item, idx) => {
+        const id = item.href.replace(/^#/, '');
+        const el = id ? document.getElementById(id) : null;
+        return el ? { el, idx } : null;
+      })
+      .filter((entry): entry is { el: HTMLElement; idx: number } => entry !== null);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length === 0) return;
+        const match = sections.find((s) => s.el === visible[0].target);
+        if (match) setActiveIndex(match.idx);
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.25] }
+    );
+
+    sections.forEach((s) => observer.observe(s.el));
+    return () => observer.disconnect();
+  }, [items]);
+
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
