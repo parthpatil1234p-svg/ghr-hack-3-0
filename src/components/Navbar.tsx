@@ -1,7 +1,6 @@
-﻿import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+﻿import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { EVENT_META } from '../data/eventData';
-import { useTheme } from '../lib/useTheme';
 import { SpotlightNav } from './ui/spotlight-nav';
 
 const NAV_LINKS = [
@@ -14,7 +13,6 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
 
   return (
     <>
@@ -40,19 +38,6 @@ export function Navbar() {
         <SpotlightNav items={NAV_LINKS} />
 
         <div className="hidden items-center gap-2.5 md:flex">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light warm ash theme' : 'Switch to dark last light theme'}
-            title={theme === 'dark' ? 'Warm Ash (Light)' : 'Last Light (Dark)'}
-            className="btn-secondary inline-flex h-9 w-9 cursor-pointer items-center justify-center p-0"
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-[var(--accent-amber)]" strokeWidth={1.6} />
-            ) : (
-              <Moon className="h-4 w-4 text-[var(--accent-coral)]" strokeWidth={1.6} />
-            )}
-          </button>
           <a
             href={EVENT_META.unstopUrl}
             target="_blank"
@@ -65,18 +50,6 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light warm ash theme' : 'Switch to dark last light theme'}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border rule-hairline bg-[var(--bg-deep)] text-[var(--text)]"
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-[var(--accent-amber)]" strokeWidth={1.6} />
-            ) : (
-              <Moon className="h-4 w-4 text-[var(--accent-coral)]" strokeWidth={1.6} />
-            )}
-          </button>
           <button
             type="button"
             aria-label="Toggle navigation menu"

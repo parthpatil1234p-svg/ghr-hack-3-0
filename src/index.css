@@ -47,42 +47,6 @@
   --scrollbar-track: #090b0a;
 }
 
-[data-theme="light"] {
-  --bg: #f3f6f4;
-  --bg-deep: #e6ece8;
-  --bg-card: #ffffff;
-  --bg-card-hover: #edf2ef;
-  --bg-overlay: rgba(243, 246, 244, 0.94);
-  --text: #101714;
-  --text-secondary: #2e3b35;
-  --text-muted: #4f5f57;
-  --rule: rgba(16, 23, 20, 0.14);
-  --accent-coral: #157347;
-  --accent-amber: #146c43;
-  --accent-aqua: #0f766e;
-  --accent-text: #146c43;
-  --accent-alert: #b42318;
-  --chrome-bg: rgba(243, 246, 244, 0.92);
-  --chrome-border: rgba(16, 23, 20, 0.14);
-  --nav-bg: rgba(255, 255, 255, 0.90);
-  --spotlight-rgb: 21, 115, 71;
-  --spotlight-alpha: 0.08;
-  --btn-primary-bg: linear-gradient(100deg, #198754 0%, #146c43 100%);
-  --btn-primary-fg: #f4faf6;
-  --btn-secondary-bg: rgba(255, 255, 255, 0.84);
-  --btn-secondary-border: rgba(16, 23, 20, 0.24);
-  --accent-gradient: linear-gradient(100deg, #157347 0%, #0f766e 55%, #0d4a3a 100%);
-  --sky-gradient: linear-gradient(180deg, #dfe6e2 0%, #d4dfd9 32%, #c7d9d0 58%, #d6e4dd 80%, #f3f6f4 100%);
-  --sky-scrim: linear-gradient(90deg, rgba(243, 246, 244, 0.94) 0%, rgba(243, 246, 244, 0.72) 48%, rgba(243, 246, 244, 0.16) 100%);
-  --sky-scrim-mobile: rgba(243, 246, 244, 0.56);
-  --sky-bottom-fade: linear-gradient(to top, #f3f6f4, rgba(243, 246, 244, 0.86), transparent);
-  --tower-back: #b6c4bd;
-  --tower-front: #687870;
-  --ember-color: #157347;
-  --scrollbar-thumb: rgba(21, 115, 71, 0.35);
-  --scrollbar-track: #e6ece8;
-}
-
 @layer base {
   html {
     background-color: var(--bg);

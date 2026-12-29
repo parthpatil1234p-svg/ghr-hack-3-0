@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { registerHeroVideo } from '../../lib/heroVideo';
-import { useTheme } from '../../lib/useTheme';
 
 interface NetworkInformation {
   saveData?: boolean;
@@ -25,7 +24,6 @@ function shouldPlayHeroVideo(): boolean {
  * prefers-reduced-motion or Data Saver.
  */
 export function HeroAccent3D() {
-  const { theme } = useTheme();
   const [playVideo, setPlayVideo] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -45,16 +43,8 @@ export function HeroAccent3D() {
     };
   }, [playVideo]);
 
-  const isLight = theme === 'light';
-  const mediaClass = isLight
-    ? 'h-full w-full object-cover opacity-[0.34] brightness-[1.22] contrast-[0.94] saturate-[0.78] transition-[filter,opacity] duration-300'
-    : 'h-full w-full object-cover opacity-92 transition-[filter,opacity] duration-300';
-
   return (
-    <div
-      className="relative h-full w-full overflow-hidden"
-      style={isLight ? { backgroundColor: '#e8efeb' } : undefined}
-    >
+    <div className="relative h-full w-full overflow-hidden">
       {playVideo ? (
         <video
           ref={videoRef}
@@ -66,37 +56,15 @@ export function HeroAccent3D() {
           playsInline
           preload="metadata"
           aria-hidden="true"
-          className={mediaClass}
+          className="h-full w-full object-cover opacity-92"
         />
       ) : (
         <img
           src="./video/hero-clash-poster.jpg"
           alt=""
           aria-hidden="true"
-          className={mediaClass}
+          className="h-full w-full object-cover opacity-92"
         />
-      )}
-
-      {/* Light-mode atmospheric edge fade so the video melts cleanly into the #e8efeb sky */}
-      {isLight && (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, #e8efeb 0%, rgba(232,239,235,0.28) 20%, rgba(232,239,235,0.16) 76%, #e8efeb 100%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 88% 78% at 50% 46%, transparent 28%, rgba(232,239,235,0.68) 76%, #e8efeb 100%)',
-            }}
-          />
-        </>
       )}
 
       {/* Soft radial readability scrim so bright energy arcs never wash out hero copy */}
@@ -104,9 +72,8 @@ export function HeroAccent3D() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background: isLight
-            ? 'radial-gradient(ellipse 68% 52% at 50% 42%, rgba(232,239,235,0.84) 0%, rgba(232,239,235,0.42) 60%, rgba(232,239,235,0.08) 100%)'
-            : 'radial-gradient(ellipse 62% 46% at 50% 42%, rgba(9,11,10,0.62) 0%, rgba(9,11,10,0.08) 100%)',
+          background:
+            'radial-gradient(ellipse 62% 46% at 50% 42%, rgba(9,11,10,0.62) 0%, rgba(9,11,10,0.08) 100%)',
         }}
       />
     </div>
