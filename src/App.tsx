@@ -107,7 +107,7 @@ export function App() {
               <span className="whitespace-nowrap">GHR Hack </span>
               <span className="whitespace-nowrap sunset-accent-text">3.0</span>
             </h1>
-            <p className="mt-4 max-w-2xl rounded-sm bg-[var(--bg-overlay)]/55 px-4 py-1.5 text-sm leading-relaxed text-[var(--text-secondary)] backdrop-blur-[2px] sm:text-base">
+            <p className="mt-4 max-w-3xl rounded-sm bg-[var(--bg-overlay)]/55 px-4 py-1.5 text-sm leading-relaxed text-[var(--text-secondary)] backdrop-blur-[2px] sm:text-base">
               {EVENT_META.tagline} · {EVENT_META.venueDisplay} · {EVENT_META.prizePoolHeadline} Prize Pool
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -229,12 +229,20 @@ export function App() {
                   '20.98N · 75.57E',
                   '21.03N · 75.54E',
                 ];
+                const realmPatterns = [
+                  'sector-pattern-1',
+                  'sector-pattern-2',
+                  'sector-pattern-3',
+                  'sector-pattern-4',
+                  'sector-pattern-5',
+                  'sector-pattern-6',
+                ];
                 return (
                   <button
                     key={track.id}
                     type="button"
                     onClick={() => openTrackModal(track)}
-                    className={`hud-frame group relative flex min-h-[190px] w-full cursor-pointer flex-col justify-between bg-[var(--bg)] p-6 text-left transition-colors duration-150 hover:bg-[var(--bg-card)] active:bg-[var(--bg-card-hover)] sm:p-8 ${spanClasses[idx] ?? 'lg:col-span-6'}`}
+                    className={`hud-frame group relative flex min-h-[190px] w-full cursor-pointer flex-col justify-between bg-[var(--bg)] p-6 text-left transition-colors duration-150 hover:bg-[var(--bg-card)] active:bg-[var(--bg-card-hover)] sm:p-8 ${realmPatterns[idx] ?? ''} ${spanClasses[idx] ?? 'lg:col-span-6'}`}
                   >
                     <span
                       aria-hidden="true"

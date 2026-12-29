@@ -191,6 +191,55 @@
   background: linear-gradient(90deg, transparent 0%, var(--accent-coral) 50%, transparent 100%);
 }
 
+/* Distinct CSS micro-textures for the 6 surviving Patchwork Realm sectors */
+.sector-pattern-1 {
+  background-image:
+    radial-gradient(circle, rgba(var(--spotlight-rgb), 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(var(--spotlight-rgb), 0.03) 1px, transparent 1px);
+  background-size: 28px 28px, 56px 56px;
+}
+
+.sector-pattern-2 {
+  background-image:
+    linear-gradient(to right, rgba(var(--spotlight-rgb), 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--spotlight-rgb), 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.sector-pattern-3 {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(var(--spotlight-rgb), 0.045) 0,
+    rgba(var(--spotlight-rgb), 0.045) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+.sector-pattern-4 {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(var(--spotlight-rgb), 0.055) 0,
+    rgba(var(--spotlight-rgb), 0.055) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+.sector-pattern-5 {
+  background-image:
+    radial-gradient(circle at 85% 20%, transparent 24px, rgba(var(--spotlight-rgb), 0.065) 25px, transparent 26px),
+    radial-gradient(circle at 85% 20%, transparent 52px, rgba(var(--spotlight-rgb), 0.055) 53px, transparent 54px),
+    radial-gradient(circle at 85% 20%, transparent 82px, rgba(var(--spotlight-rgb), 0.04) 83px, transparent 84px);
+}
+
+.sector-pattern-6 {
+  background-image:
+    radial-gradient(circle at 18px 18px, rgba(var(--spotlight-rgb), 0.14) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, rgba(var(--spotlight-rgb), 0.04) 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px;
+}
+
 /* Subtle CRT horizontal scanline patina for dark command-center surfaces */
 [data-theme="dark"] .tactical-scanlines {
   background-image: repeating-linear-gradient(
