@@ -3,6 +3,7 @@ import { ArrowUpRight, Plus, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { SunsetSkyline } from './components/SunsetSkyline';
+import { AmbientAudioToggle } from './components/ui/ambient-audio-toggle';
 import { CountdownLedger } from './components/ui/countdown-ledger';
 import { SpotlightSurface } from './components/ui/spotlight-surface';
 import { TiltCard } from './components/ui/tilt-card';
@@ -625,6 +626,8 @@ export function App() {
           </div>
         )}
       </AnimatePresence>
+
+      <AmbientAudioToggle />
     </div>
     </MotionConfig>
   );
