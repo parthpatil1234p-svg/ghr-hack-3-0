@@ -2,74 +2,107 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const STORAGE_KEY = 'ghr-hack-ambient-audio';
-const TARGET_VOLUME = 0.25;
-const FADE_MS = 500;
-const AUDIO_SRC = './audio/ambient-loop.mp3';
+const TARGET_GAIN = 0.25;
+const FADE_SEC = 0.5;
+
+interface SynthGraph {
+  ctx: AudioContext;
+  master: GainNode;
+  oscillators: OscillatorNode[];
+  lfo: OscillatorNode;
+}
 
 /**
- * Opt-in ambient music toggle.
+ * 100% original procedural coastal sunset ambient pad (Web Audio API).
+ * - Zero audio file download (0 kB), zero copyright risk.
  * - Off by default; never autoplays even if previously opted in.
- * - Creates/loads the <audio preload="none"> element only on first click.
- * - Smooth 500ms fade in/out to volume 0.25.
+ * - Smooth 500ms fade in/out to gain 0.25.
  * - Pauses automatically when tab is hidden.
- * - Handles missing audio file / play() rejections gracefully.
+ *
+ * To swap in a licensed royalty-free MP3 later, drop it at public/audio/ambient-loop.mp3
+ * and update LICENSES.md.
  */
+function createAmbientSynth(): SynthGraph {
+  const AudioCtx = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  const ctx = new AudioCtx();
+
+  const master = ctx.createGain();
+  master.gain.value = 0;
+
+  // Warm low-pass filter for a soft sunset dusk pad texture
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 540;
+  filter.Q.value = 0.9;
+
+  // Slow breathing modulation on filter cutoff
+  const lfo = ctx.createOscillator();
+  const lfoGain = ctx.createGain();
+  lfo.type = 'sine';
+  lfo.frequency.value = 0.08;
+  lfoGain.gain.value = 180;
+  lfo.connect(lfoGain);
+  lfoGain.connect(filter.frequency);
+
+  // Soft warm major-9th dusk chord (A2, E3, B3, C#4)
+  const freqs = [110.0, 164.81, 246.94, 277.18];
+  const oscillators = freqs.map((hz, i) => {
+    const osc = ctx.createOscillator();
+    const voiceGain = ctx.createGain();
+    osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+    osc.frequency.value = hz;
+    osc.detune.value = (i - 1.5) * 4;
+    voiceGain.gain.value = i === 0 ? 0.34 : 0.18;
+    osc.connect(voiceGain);
+    voiceGain.connect(filter);
+    osc.start();
+    return osc;
+  });
+
+  lfo.start();
+  filter.connect(master);
+  master.connect(ctx.destination);
+
+  return { ctx, master, oscillators, lfo };
+}
+
 export function AmbientAudioToggle() {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const fadeRafRef = useRef<number | null>(null);
+  const synthRef = useRef<SynthGraph | null>(null);
+  const pauseTimerRef = useRef<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
 
-  const cancelFade = useCallback(() => {
-    if (fadeRafRef.current !== null) {
-      window.cancelAnimationFrame(fadeRafRef.current);
-      fadeRafRef.current = null;
+  const clearPauseTimer = () => {
+    if (pauseTimerRef.current !== null) {
+      window.clearTimeout(pauseTimerRef.current);
+      pauseTimerRef.current = null;
     }
+  };
+
+  const pauseWithFade = useCallback((immediate = false) => {
+    const synth = synthRef.current;
+    if (!synth) {
+      setIsPlaying(false);
+      return;
+    }
+    clearPauseTimer();
+    const now = synth.ctx.currentTime;
+    synth.master.gain.cancelScheduledValues(now);
+    synth.master.gain.setValueAtTime(synth.master.gain.value, now);
+
+    if (immediate) {
+      synth.master.gain.setValueAtTime(0, now);
+      void synth.ctx.suspend();
+      setIsPlaying(false);
+      return;
+    }
+
+    synth.master.gain.linearRampToValueAtTime(0, now + FADE_SEC);
+    pauseTimerRef.current = window.setTimeout(() => {
+      void synth.ctx.suspend();
+      pauseTimerRef.current = null;
+    }, FADE_SEC * 1000 + 20);
+    setIsPlaying(false);
   }, []);
-
-  const fadeVolume = useCallback(
-    (audio: HTMLAudioElement, to: number, onDone?: () => void) => {
-      cancelFade();
-      const from = audio.volume;
-      const start = performance.now();
-
-      const step = (now: number) => {
-        const t = Math.min(1, (now - start) / FADE_MS);
-        audio.volume = Math.max(0, Math.min(1, from + (to - from) * t));
-        if (t < 1) {
-          fadeRafRef.current = window.requestAnimationFrame(step);
-        } else {
-          fadeRafRef.current = null;
-          onDone?.();
-        }
-      };
-
-      fadeRafRef.current = window.requestAnimationFrame(step);
-    },
-    [cancelFade]
-  );
-
-  const pauseWithFade = useCallback(
-    (immediate = false) => {
-      const audio = audioRef.current;
-      if (!audio) {
-        setIsPlaying(false);
-        return;
-      }
-      if (immediate) {
-        cancelFade();
-        audio.volume = 0;
-        audio.pause();
-        setIsPlaying(false);
-        return;
-      }
-      fadeVolume(audio, 0, () => {
-        audio.pause();
-        setIsPlaying(false);
-      });
-    },
-    [cancelFade, fadeVolume]
-  );
 
   const handleToggle = async () => {
     if (isPlaying) {
@@ -78,34 +111,27 @@ export function AmbientAudioToggle() {
       return;
     }
 
-    // Lazily create <audio> element on first click only — zero network fetch on page load
-    if (!audioRef.current) {
-      const audio = new Audio();
-      audio.src = AUDIO_SRC;
-      audio.loop = true;
-      audio.preload = 'none';
-      audio.volume = 0;
-      audioRef.current = audio;
-    }
-
-    const audio = audioRef.current;
     try {
-      audio.volume = 0;
-      await audio.play();
-      setUnavailable(false);
+      clearPauseTimer();
+      if (!synthRef.current) {
+        synthRef.current = createAmbientSynth();
+      }
+      const synth = synthRef.current;
+      if (synth.ctx.state === 'suspended') {
+        await synth.ctx.resume();
+      }
+      const now = synth.ctx.currentTime;
+      synth.master.gain.cancelScheduledValues(now);
+      synth.master.gain.setValueAtTime(synth.master.gain.value, now);
+      synth.master.gain.linearRampToValueAtTime(TARGET_GAIN, now + FADE_SEC);
       setIsPlaying(true);
       window.localStorage.setItem(STORAGE_KEY, 'on');
-      fadeVolume(audio, TARGET_VOLUME);
     } catch {
-      cancelFade();
-      audio.volume = 0;
       setIsPlaying(false);
-      setUnavailable(true);
       window.localStorage.setItem(STORAGE_KEY, 'off');
     }
   };
 
-  // Pause when tab becomes hidden
   useEffect(() => {
     const onVisibility = () => {
       if (document.hidden && isPlaying) {
@@ -116,21 +142,20 @@ export function AmbientAudioToggle() {
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, [isPlaying, pauseWithFade]);
 
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
-      cancelFade();
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
+      clearPauseTimer();
+      const synth = synthRef.current;
+      if (synth) {
+        synth.oscillators.forEach((osc) => osc.stop());
+        synth.lfo.stop();
+        void synth.ctx.close();
+        synthRef.current = null;
       }
     };
-  }, [cancelFade]);
+  }, []);
 
   const label = isPlaying ? 'Pause ambient music' : 'Play ambient music';
-  const titleText = unavailable
-    ? 'Ambient audio file not found at /audio/ambient-loop.mp3'
-    : label;
 
   return (
     <button
@@ -138,7 +163,7 @@ export function AmbientAudioToggle() {
       onClick={() => void handleToggle()}
       aria-label={label}
       aria-pressed={isPlaying}
-      title={titleText}
+      title={label}
       className="btn-secondary fixed bottom-5 right-5 z-50 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border rule-hairline bg-[var(--bg-overlay)] text-[var(--text)] shadow-lg backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-coral)]"
     >
       {isPlaying ? (
