@@ -15,11 +15,21 @@ class WebGLErrorBoundary extends Component<
   }
 }
 
+interface NetworkInformation {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
 function canUseWebGL(): boolean {
   if (typeof window === 'undefined') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  // Avoid spinning up WebGL on very constrained devices
   if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return false;
+
+  // Respect Data Saver and slow mobile connections
+  const conn = (navigator as Navigator & { connection?: NetworkInformation }).connection;
+  if (conn?.saveData) return false;
+  if (conn?.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType)) return false;
+
   try {
     const canvas = document.createElement('canvas');
     return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));
@@ -30,7 +40,7 @@ function canUseWebGL(): boolean {
 
 /**
  * Reserved-size static poster SVG fallback (zero layout shift).
- * Shows immediately on first paint and remains on reduced-motion / low-power / no-WebGL devices.
+ * Shows immediately on first paint and remains on reduced-motion / slow-network / no-WebGL devices.
  */
 function StaticSunPoster() {
   return (
@@ -63,9 +73,19 @@ export function HeroAccent3D() {
 
   useEffect(() => {
     if (!canUseWebGL()) return;
-    // Defer WebGL chunk load strictly until after first paint
-    const id = window.setTimeout(() => setMount3D(true), 160);
-    return () => window.clearTimeout(id);
+    // Load WebGL chunk only when the browser is idle (after paint, fonts, and interactivity)
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(() => setMount3D(true), { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+
+    const timeoutId = window.setTimeout(() => setMount3D(true), 1200);
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {
