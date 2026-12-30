@@ -1,4 +1,4 @@
-﻿import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { ArrowUpRight, Plus, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
@@ -108,8 +108,30 @@ export function App() {
             <div className="relative mt-2 h-[clamp(5.2rem,17vw,12.5rem)] w-full max-w-[1160px] cursor-pointer">
               <NeonLogo
                 text="GHR HACK 3.0"
-                fontFamily="'Rage Italic', cursive, sans-serif"
-                fontWeight={400}
+                segments={[
+                  {
+                    text: 'GHR',
+                    fontFamily: "'Neo', sans-serif",
+                    fontUrl: './fonts/neo.ttf',
+                    fontWeight: 400,
+                    scale: 1,
+                    gapAfter: 28,
+                  },
+                  {
+                    text: 'HACK',
+                    fontFamily: "'Monday', sans-serif",
+                    fontUrl: './fonts/monday.ttf',
+                    fontWeight: 400,
+                    scale: 1,
+                    gapAfter: 22,
+                  },
+                  {
+                    text: '3.0',
+                    fontFamily: 'Inter, system-ui, sans-serif',
+                    fontWeight: 700,
+                    scale: 0.92,
+                  },
+                ]}
                 scale={0.9}
                 baseColor="#eef2ef"
                 colors={[

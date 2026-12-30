@@ -91,10 +91,23 @@ const UNIFORMS = [
   'uOpacity',
 ] as const;
 
+export interface NeonLogoSegment {
+  text: string;
+  fontFamily: string;
+  /** Optional direct font file URL loaded explicitly via the FontFace API before rasterizing. */
+  fontUrl?: string;
+  fontWeight?: number;
+  /** Relative size multiplier compared to base 100px metric. Defaults to 1. */
+  scale?: number;
+  /** Horizontal gap in px (at base 100px metric) added after this segment. Defaults to 0. */
+  gapAfter?: number;
+}
+
 type UniformName = (typeof UNIFORMS)[number];
 type ShapeState =
   | { kind: 'image'; image: HTMLImageElement; key: string }
-  | { kind: 'text'; text: string; key: string };
+  | { kind: 'text'; text: string; key: string }
+  | { kind: 'segments'; segments: NeonLogoSegment[]; key: string };
 
 interface ProgramJob {
   program: WebGLProgram;
@@ -114,6 +127,7 @@ interface ParallelShaderCompileExt {
 export interface NeonLogoProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color'> {
   src?: string;
   text?: string;
+  segments?: NeonLogoSegment[];
   fontFamily?: string;
   fontWeight?: number;
   scale?: number;
@@ -333,7 +347,43 @@ const buildField = (
   let drawW = boxW;
   let drawH = boxH;
   let paint: (target: CanvasRenderingContext2D, offset: number) => void;
-  if (shape.kind === 'text') {
+  if (shape.kind === 'segments') {
+    const measured = shape.segments.map((seg) => {
+      const weight = num(seg.fontWeight, settings.fontWeight);
+      const segScale = clamp(num(seg.scale, 1), 0.25, 3);
+      const baseSize = 100 * segScale;
+      const baseFont = `${weight} ${baseSize}px ${seg.fontFamily}`;
+      const m = measureText(context, seg.text, baseFont);
+      const gap = num(seg.gapAfter, 0);
+      return { seg, weight, baseSize, m, gap };
+    });
+    const totalW =
+      measured.reduce((sum, item) => sum + item.m.width + item.gap, 0) -
+      (measured.length ? measured[measured.length - 1].gap : 0);
+    const maxAscent = Math.max(...measured.map((item) => item.m.ascent), 1);
+    const maxDescent = Math.max(...measured.map((item) => item.m.descent), 0);
+    const totalH = maxAscent + maxDescent;
+    const k = Math.min(boxW / Math.max(totalW, 1), boxH / Math.max(totalH, 1));
+    drawW = totalW * k;
+    drawH = totalH * k;
+    const baselineY = cy + ((maxAscent - maxDescent) / 2) * k;
+    let cursorX = cx - drawW / 2;
+    const placements = measured.map((item) => {
+      const font = `${item.weight} ${item.baseSize * k}px ${item.seg.fontFamily}`;
+      const x = cursorX + item.m.left * k;
+      cursorX += (item.m.width + item.gap) * k;
+      return { text: item.seg.text, font, x };
+    });
+    paint = (target, offset) => {
+      target.textAlign = 'left';
+      target.textBaseline = 'alphabetic';
+      target.fillStyle = '#fff';
+      for (const p of placements) {
+        target.font = p.font;
+        target.fillText(p.text, p.x - offset, baselineY);
+      }
+    };
+  } else if (shape.kind === 'text') {
     const base = `${settings.fontWeight} 100px ${settings.fontFamily}`;
     const m = measureText(context, shape.text, base);
     const k = Math.min(boxW / Math.max(m.width, 1), boxH / Math.max(m.height, 1));
@@ -391,6 +441,7 @@ const measureGain = (canvas: HTMLCanvasElement) => {
 export function NeonLogo({
   src,
   text = 'NEON',
+  segments,
   fontFamily = DEFAULT_FONT,
   fontWeight = 500,
   scale = 0.7,
@@ -444,6 +495,12 @@ export function NeonLogo({
   const shapeRef = useRef(shape);
   shapeRef.current = shape;
 
+  const segmentsKey = Array.isArray(segments) && segments.length
+    ? segments.map((s) => `${s.text}|${s.fontFamily}|${s.fontUrl ?? ''}|${s.fontWeight ?? ''}|${s.scale ?? 1}|${s.gapAfter ?? 0}`).join('::')
+    : '';
+  const segmentsRef = useRef(segments);
+  segmentsRef.current = segments;
+
   useEffect(() => {
     let alive = true;
     if (settings.src) {
@@ -459,6 +516,49 @@ export function NeonLogo({
         image.onload = null;
       };
     }
+    const activeSegments = segmentsRef.current;
+    if (Array.isArray(activeSegments) && activeSegments.length) {
+      const next: ShapeState = {
+        kind: 'segments',
+        segments: activeSegments,
+        key: `segments|${segmentsKey}`,
+      };
+      const fonts = document.fonts;
+      if (!fonts?.load) {
+        setShape(next);
+        return undefined;
+      }
+      Promise.all(
+        activeSegments.map(async (seg) => {
+          const weight = String(num(seg.fontWeight, settings.fontWeight));
+          if (seg.fontUrl && typeof FontFace !== 'undefined') {
+            const primaryFamily = seg.fontFamily.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
+            const alreadyLoaded = Array.from(fonts).some(
+              (f) => f.family.replace(/^['"]|['"]$/g, '') === primaryFamily && f.status === 'loaded'
+            );
+            if (!alreadyLoaded) {
+              try {
+                const face = new FontFace(primaryFamily, `url("${seg.fontUrl}")`, { weight });
+                const loaded = await face.load();
+                fonts.add(loaded);
+              } catch {
+                // Fall back to CSS @font-face load attempt below.
+              }
+            }
+          }
+          await fonts
+            .load(`${weight} 100px ${seg.fontFamily}`, seg.text || 'A')
+            .catch(() => null);
+        })
+      )
+        .then(() => fonts.ready.catch(() => null))
+        .then(() => {
+          if (alive) setShape(next);
+        });
+      return () => {
+        alive = false;
+      };
+    }
     const next: ShapeState = {
       kind: 'text',
       text: settings.text,
@@ -471,6 +571,7 @@ export function NeonLogo({
     }
     fonts
       .load(`${settings.fontWeight} 100px ${settings.fontFamily}`, settings.text || 'A')
+      .then(() => fonts.ready.catch(() => null))
       .catch(() => null)
       .then(() => {
         if (alive) setShape(next);
@@ -478,7 +579,7 @@ export function NeonLogo({
     return () => {
       alive = false;
     };
-  }, [settings.src, settings.text, settings.fontFamily, settings.fontWeight]);
+  }, [settings.src, settings.text, settings.fontFamily, settings.fontWeight, segmentsKey]);
 
   useEffect(() => {
     wakeRef.current?.(shape);
