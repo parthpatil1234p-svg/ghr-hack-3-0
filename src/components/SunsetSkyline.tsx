@@ -1,4 +1,5 @@
-import { HeroAccent3D } from './hero/HeroAccent3D';
+import { useEffect, useRef, useState } from 'react';
+import { registerHeroVideo } from '../lib/heroVideo';
 
 const EMBER_MOTES = [
   { left: '10%', bottom: '20%', size: 2, dur: '19s', delay: '0s' },
@@ -10,17 +11,43 @@ const EMBER_MOTES = [
   { left: '89%', bottom: '23%', size: 2, dur: '23s', delay: '-14s' },
 ];
 
+function shouldDisableMotionVideo(): boolean {
+  if (typeof window === 'undefined') return false;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+  const saveData = Boolean(nav.connection?.saveData);
+  return reduced || saveData;
+}
+
 /**
- * Full-bleed Fractured Convergence Hero Backdrop.
- * Flat 2D city skyscraper silhouettes are completely removed so the
- * full-viewport 3D displaced terrain, glowing rift cracks, and tilted
- * containment rings command the entire hero canvas.
+ * Full-bleed Hero Clash Backdrop.
+ * Renders the 8-second seamless WebM battle loop with a first-frame poster
+ * fallback for reduced-motion and data-saver preferences.
  */
 export function SunsetSkyline() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [staticFallback, setStaticFallback] = useState<boolean>(shouldDisableMotionVideo);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setStaticFallback(shouldDisableMotionVideo());
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (staticFallback) {
+      registerHeroVideo(null);
+      return;
+    }
+    registerHeroVideo(videoRef.current);
+    return () => registerHeroVideo(null);
+  }, [staticFallback]);
+
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-[var(--bg)]"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-[var(--bg-deep)]"
     >
       {/* Subtle deep atmospheric base gradient */}
       <div
@@ -28,10 +55,27 @@ export function SunsetSkyline() {
         style={{ background: 'var(--sky-gradient)' }}
       />
 
-      {/* Full-bleed 3D / perspective SVG fractured world canvas */}
-      <div className="pointer-events-auto absolute inset-0 h-full w-full">
-        <HeroAccent3D />
-      </div>
+      {/* Full-bleed hero clash video or reduced-motion/saveData poster fallback */}
+      {staticFallback ? (
+        <img
+          src="/video/hero-clash-poster.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
+          decoding="async"
+        />
+      ) : (
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-88"
+          src="/video/hero-clash-loop.webm"
+          poster="/video/hero-clash-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
+      )}
 
       {/* Subtle atmospheric dust / signal motes */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden tactical-scanlines">
@@ -53,13 +97,20 @@ export function SunsetSkyline() {
         ))}
       </div>
 
-      {/* Soft center vignette strictly for headline legibility (never hiding the 3D terrain) */}
+      {/* Theme-aware center scrim preserving WCAG AA contrast for title, subtitle & co-organizers */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 58% 42% at 50% 42%, var(--bg) 0%, transparent 100%)',
-          opacity: 0.42,
+            'radial-gradient(ellipse 68% 52% at 50% 42%, var(--bg) 0%, transparent 100%)',
+          opacity: 0.62,
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-36"
+        style={{
+          background: 'linear-gradient(to bottom, var(--bg) 0%, transparent 100%)',
+          opacity: 0.72,
         }}
       />
 
