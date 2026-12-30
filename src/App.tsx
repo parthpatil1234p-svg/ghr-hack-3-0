@@ -103,7 +103,19 @@ export function App() {
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-coral)]" aria-hidden="true" />
               <span className="truncate">{EVENT_META.subtitle}</span>
             </div>
-            <h1 className="mt-10 inline-flex flex-col items-end select-none text-[var(--text)] drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)] sm:mt-14">
+            <div
+              className="mt-4 inline-flex items-stretch gap-1.5 uppercase leading-none select-none sm:mt-6"
+              style={{ fontFamily: "'CondensedBadge', 'Bebas Neue', sans-serif" }}
+              aria-label="GH Raisoni Presents"
+            >
+              <span className="inline-flex items-center bg-[var(--accent-coral)] px-2.5 py-1 text-[1.15rem] tracking-[0.04em] text-[#06130d] sm:text-[1.45rem]">
+                GH RAISONI
+              </span>
+              <span className="inline-flex items-center border-y-[2px] border-[var(--text)]/85 px-2 py-0.5 text-[1.15rem] tracking-[0.14em] text-[var(--text)] sm:text-[1.45rem]">
+                PRESENTS
+              </span>
+            </div>
+            <h1 className="mt-4 inline-flex flex-col items-end select-none text-[var(--text)] drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)] sm:mt-5">
               <span className="flex items-center leading-[1.05]">
                 <span
                   className="text-[clamp(4.4rem,11.5vw,9.2rem)]"
