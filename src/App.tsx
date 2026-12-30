@@ -108,9 +108,9 @@ export function App() {
             <div className="relative mt-2 h-[clamp(5.2rem,17vw,12.5rem)] w-full max-w-[1160px] cursor-pointer">
               <NeonLogo
                 text="GHR HACK 3.0"
-                fontFamily="Inter, system-ui, sans-serif"
-                fontWeight={600}
-                scale={0.86}
+                fontFamily="'Rage Italic', cursive, sans-serif"
+                fontWeight={400}
+                scale={0.9}
                 baseColor="#eef2ef"
                 colors={[
                   '#e8fff5',
@@ -122,10 +122,10 @@ export function App() {
                   '#083222',
                   '#04140e',
                 ]}
-                heat={0.5}
+                heat={0.45}
                 radius={1.5}
-                softness={0.25}
-                swell={0.1}
+                softness={0.1}
+                swell={0.05}
                 idle="drift"
                 speed={2}
                 igniteOnClick={true}
