@@ -118,27 +118,27 @@ export function App() {
             <h1 className="mt-4 inline-flex flex-col items-end select-none sm:mt-5">
               <span className="flex items-center leading-[1.05]">
                 <span
-                  className="forged-metal-title text-[clamp(4.4rem,11.5vw,9.2rem)] pr-1"
+                  className="forged-metal-title inline-block -mx-[0.14em] -my-[0.22em] px-[0.14em] py-[0.22em] text-[clamp(4.4rem,11.5vw,9.2rem)]"
                   style={{ fontFamily: "'Neo', sans-serif" }}
                 >
                   G
                 </span>
                 <span
-                  className="forged-metal-title ml-1.5 pr-1 text-[clamp(3rem,8.4vw,6.8rem)]"
+                  className="forged-metal-title ml-1.5 inline-block -my-[0.1em] -mr-[0.12em] py-[0.1em] pr-[0.2em] text-[clamp(3rem,8.4vw,6.8rem)]"
                   style={{ fontFamily: "'Monday', sans-serif" }}
                 >
                   HR
                 </span>
               </span>
-              <span className="mt-4 inline-flex items-baseline gap-2.5 border-y-[2px] border-[var(--accent-coral)]/75 px-1.5 py-1 leading-[0.88] shadow-[0_6px_24px_rgba(46,229,157,0.16)] sm:mt-5">
+              <span className="mt-4 inline-flex items-baseline gap-2.5 border-y-[2px] border-[var(--accent-coral)]/75 px-2 py-1 leading-[0.9] shadow-[0_6px_24px_rgba(46,229,157,0.16)] sm:mt-5">
                 <span
-                  className="forged-emerald-sub text-[clamp(1.8rem,4.7vw,3.9rem)] pr-0.5"
+                  className="forged-emerald-sub inline-block -my-[0.12em] -mr-[0.08em] py-[0.12em] pr-[0.16em] text-[clamp(1.8rem,4.7vw,3.9rem)]"
                   style={{ fontFamily: "'Monday', sans-serif" }}
                 >
                   HACK
                 </span>
                 <span
-                  className="forged-emerald-sub text-[clamp(1.65rem,4.2vw,3.5rem)] font-black italic pr-1"
+                  className="forged-emerald-sub inline-block -my-[0.12em] -mr-[0.08em] py-[0.12em] pr-[0.18em] text-[clamp(1.65rem,4.2vw,3.5rem)] font-black italic"
                   style={{ fontFamily: "'Poppins Black Italic', sans-serif" }}
                 >
                   3.0
