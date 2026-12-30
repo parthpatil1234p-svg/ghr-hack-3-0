@@ -112,6 +112,43 @@
   color: transparent;
 }
 
+.forged-metal-title {
+  background: linear-gradient(
+    180deg,
+    #f0f4f1 0%,
+    #b7c2bc 26%,
+    #6c7e75 52%,
+    #2f634d 78%,
+    #9fd7be 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(226, 236, 231, 0.35);
+  filter:
+    drop-shadow(0 2px 0 rgba(10, 18, 14, 0.92))
+    drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 0 22px rgba(46, 229, 157, 0.22));
+}
+
+.forged-emerald-sub {
+  background: linear-gradient(
+    180deg,
+    #d4ffec 0%,
+    #3ce8a2 38%,
+    #139460 72%,
+    #0b4d33 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.75px rgba(212, 255, 236, 0.38);
+  filter:
+    drop-shadow(0 2px 0 rgba(5, 16, 11, 0.95))
+    drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 0 18px rgba(46, 229, 157, 0.28));
+}
+
 .material-chrome {
   background-color: var(--chrome-bg);
   backdrop-filter: blur(24px) saturate(160%);

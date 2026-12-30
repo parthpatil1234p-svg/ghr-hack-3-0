@@ -115,30 +115,30 @@ export function App() {
                 PRESENTS
               </span>
             </div>
-            <h1 className="mt-4 inline-flex flex-col items-end select-none text-[var(--text)] drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)] sm:mt-5">
+            <h1 className="mt-4 inline-flex flex-col items-end select-none sm:mt-5">
               <span className="flex items-center leading-[1.05]">
                 <span
-                  className="text-[clamp(4.4rem,11.5vw,9.2rem)]"
+                  className="forged-metal-title text-[clamp(4.4rem,11.5vw,9.2rem)] pr-1"
                   style={{ fontFamily: "'Neo', sans-serif" }}
                 >
                   G
                 </span>
                 <span
-                  className="ml-2 text-[clamp(3rem,8.4vw,6.8rem)]"
+                  className="forged-metal-title ml-1.5 pr-1 text-[clamp(3rem,8.4vw,6.8rem)]"
                   style={{ fontFamily: "'Monday', sans-serif" }}
                 >
                   HR
                 </span>
               </span>
-              <span className="mt-4 inline-flex items-baseline gap-2.5 border-b-[3px] border-[var(--accent-coral)] pb-1 leading-[0.88] sm:mt-5">
+              <span className="mt-4 inline-flex items-baseline gap-2.5 border-y-[2px] border-[var(--accent-coral)]/75 px-1.5 py-1 leading-[0.88] shadow-[0_6px_24px_rgba(46,229,157,0.16)] sm:mt-5">
                 <span
-                  className="sunset-accent-text text-[clamp(1.8rem,4.7vw,3.9rem)]"
+                  className="forged-emerald-sub text-[clamp(1.8rem,4.7vw,3.9rem)] pr-0.5"
                   style={{ fontFamily: "'Monday', sans-serif" }}
                 >
                   HACK
                 </span>
                 <span
-                  className="sunset-accent-text text-[clamp(1.65rem,4.2vw,3.5rem)] font-black italic"
+                  className="forged-emerald-sub text-[clamp(1.65rem,4.2vw,3.5rem)] font-black italic pr-1"
                   style={{ fontFamily: "'Poppins Black Italic', sans-serif" }}
                 >
                   3.0
