@@ -5,7 +5,6 @@ import { Navbar } from './components/Navbar';
 import { SunsetSkyline } from './components/SunsetSkyline';
 import { AmbientAudioToggle } from './components/ui/ambient-audio-toggle';
 import { CountdownLedger } from './components/ui/countdown-ledger';
-import NeonLogo from './components/ui/NeonLogo';
 import { SpotlightSurface } from './components/ui/spotlight-surface';
 import { TiltCard } from './components/ui/tilt-card';
 import { EASE_OUT, SPRING_SNAP, SPRING_UI } from './lib/motion';
@@ -104,76 +103,36 @@ export function App() {
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-coral)]" aria-hidden="true" />
               <span className="truncate">{EVENT_META.subtitle}</span>
             </div>
-            <h1 className="sr-only">GHR HACK 3.0</h1>
-            <div className="relative mt-2 h-[clamp(8.5rem,23vw,17.5rem)] w-full max-w-[980px] cursor-pointer">
-              <NeonLogo
-                text="GHR HACK 3.0"
-                rows={[
-                  {
-                    align: 'center',
-                    segments: [
-                      {
-                        text: 'G',
-                        fontFamily: "'Neo', sans-serif",
-                        fontUrl: './fonts/neo.ttf',
-                        fontWeight: 400,
-                        scale: 1.5,
-                        gapAfter: 18,
-                      },
-                      {
-                        text: 'HR',
-                        fontFamily: "'Monday', sans-serif",
-                        fontUrl: './fonts/monday.ttf',
-                        fontWeight: 400,
-                        scale: 1.15,
-                      },
-                    ],
-                  },
-                  {
-                    align: 'right',
-                    gapTop: 22,
-                    underline: true,
-                    segments: [
-                      {
-                        text: 'HACK',
-                        fontFamily: "'Monday', sans-serif",
-                        fontUrl: './fonts/monday.ttf',
-                        fontWeight: 400,
-                        scale: 0.62,
-                        gapAfter: 14,
-                      },
-                      {
-                        text: '3.0',
-                        fontFamily: "'Poppins Black Italic', sans-serif",
-                        fontUrl: './fonts/poppins-black-italic.ttf',
-                        fontWeight: 900,
-                        fontStyle: 'italic',
-                        scale: 0.56,
-                      },
-                    ],
-                  },
-                ]}
-                scale={0.92}
-                baseColor="#eef2ef"
-                colors={[
-                  '#e8fff5',
-                  '#7efac7',
-                  '#2ee59d',
-                  '#27b97a',
-                  '#178a5b',
-                  '#0e5438',
-                  '#083222',
-                  '#04140e',
-                ]}
-                heat={0.42}
-                radius={1.5}
-                softness={0.06}
-                swell={0.03}
-                idle="drift"
-                speed={2}
-                igniteOnClick={true}
-              />
-            </div>
+            <h1 className="mt-10 inline-flex flex-col items-end select-none text-[var(--text)] drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)] sm:mt-14">
+              <span className="flex items-center leading-[1.05]">
+                <span
+                  className="text-[clamp(4.4rem,11.5vw,9.2rem)]"
+                  style={{ fontFamily: "'Neo', sans-serif" }}
+                >
+                  G
+                </span>
+                <span
+                  className="ml-2 text-[clamp(3rem,8.4vw,6.8rem)]"
+                  style={{ fontFamily: "'Monday', sans-serif" }}
+                >
+                  HR
+                </span>
+              </span>
+              <span className="mt-4 inline-flex items-baseline gap-2.5 border-b-[3px] border-[var(--accent-coral)] pb-1 leading-[0.88] sm:mt-5">
+                <span
+                  className="sunset-accent-text text-[clamp(1.8rem,4.7vw,3.9rem)]"
+                  style={{ fontFamily: "'Monday', sans-serif" }}
+                >
+                  HACK
+                </span>
+                <span
+                  className="sunset-accent-text text-[clamp(1.65rem,4.2vw,3.5rem)] font-black italic"
+                  style={{ fontFamily: "'Poppins Black Italic', sans-serif" }}
+                >
+                  3.0
+                </span>
+              </span>
+            </h1>
             <p className="mt-4 max-w-3xl rounded-sm bg-[var(--bg-overlay)]/75 px-4 py-1.5 text-sm leading-relaxed text-[var(--text-secondary)] backdrop-blur-sm sm:text-base">
               {EVENT_META.tagline} · {EVENT_META.venueDisplay} · {EVENT_META.prizePoolHeadline} Prize Pool
             </p>
