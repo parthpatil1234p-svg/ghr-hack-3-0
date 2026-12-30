@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { SunsetSkyline } from './components/SunsetSkyline';
 import { AmbientAudioToggle } from './components/ui/ambient-audio-toggle';
 import { CountdownLedger } from './components/ui/countdown-ledger';
+import NeonLogo from './components/ui/NeonLogo';
 import { SpotlightSurface } from './components/ui/spotlight-surface';
 import { TiltCard } from './components/ui/tilt-card';
 import { EASE_OUT, SPRING_SNAP, SPRING_UI } from './lib/motion';
@@ -103,10 +104,33 @@ export function App() {
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-coral)]" aria-hidden="true" />
               <span className="truncate">{EVENT_META.subtitle}</span>
             </div>
-            <h1 className="mt-2 font-display text-[clamp(4.4rem,15.5vw,12rem)] leading-[0.86] tracking-[0.02em] text-[var(--text)] drop-shadow-[0_12px_40px_rgba(0,0,0,0.32)]">
-              <span className="whitespace-nowrap">GHR Hack </span>
-              <span className="whitespace-nowrap sunset-accent-text">3.0</span>
-            </h1>
+            <h1 className="sr-only">GHR HACK 3.0</h1>
+            <div className="relative mt-2 h-[clamp(5.2rem,17vw,12.5rem)] w-full max-w-[1160px] cursor-pointer">
+              <NeonLogo
+                text="GHR HACK 3.0"
+                fontFamily="'Bebas Neue', sans-serif"
+                fontWeight={400}
+                scale={0.86}
+                baseColor="#eef2ef"
+                colors={[
+                  '#e8fff5',
+                  '#7efac7',
+                  '#2ee59d',
+                  '#27b97a',
+                  '#178a5b',
+                  '#0e5438',
+                  '#083222',
+                  '#04140e',
+                ]}
+                heat={0.4}
+                radius={1.5}
+                softness={0.05}
+                swell={0.03}
+                idle="drift"
+                speed={2}
+                igniteOnClick={true}
+              />
+            </div>
             <p className="mt-4 max-w-3xl rounded-sm bg-[var(--bg-overlay)]/75 px-4 py-1.5 text-sm leading-relaxed text-[var(--text-secondary)] backdrop-blur-sm sm:text-base">
               {EVENT_META.tagline} · {EVENT_META.venueDisplay} · {EVENT_META.prizePoolHeadline} Prize Pool
             </p>
