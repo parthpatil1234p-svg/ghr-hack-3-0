@@ -16,6 +16,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Poppins Black Italic";
+  src: url("/fonts/poppins-black-italic.ttf") format("truetype");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme {
   --font-display: "Bebas Neue", system-ui, sans-serif;
   --font-sans: "Hanken Grotesk", system-ui, sans-serif;

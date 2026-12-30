@@ -97,17 +97,28 @@ export interface NeonLogoSegment {
   /** Optional direct font file URL loaded explicitly via the FontFace API before rasterizing. */
   fontUrl?: string;
   fontWeight?: number;
+  fontStyle?: 'normal' | 'italic';
   /** Relative size multiplier compared to base 100px metric. Defaults to 1. */
   scale?: number;
   /** Horizontal gap in px (at base 100px metric) added after this segment. Defaults to 0. */
   gapAfter?: number;
 }
 
+export interface NeonLogoRow {
+  segments: NeonLogoSegment[];
+  align?: 'left' | 'center' | 'right';
+  /** Vertical gap in px (at base 100px metric) added above this row. */
+  gapTop?: number;
+  /** Draws a clean underline bar beneath this row in the same field pass. */
+  underline?: boolean;
+}
+
 type UniformName = (typeof UNIFORMS)[number];
 type ShapeState =
   | { kind: 'image'; image: HTMLImageElement; key: string }
   | { kind: 'text'; text: string; key: string }
-  | { kind: 'segments'; segments: NeonLogoSegment[]; key: string };
+  | { kind: 'segments'; segments: NeonLogoSegment[]; key: string }
+  | { kind: 'rows'; rows: NeonLogoRow[]; key: string };
 
 interface ProgramJob {
   program: WebGLProgram;
@@ -128,6 +139,7 @@ export interface NeonLogoProps extends Omit<HTMLAttributes<HTMLDivElement>, 'col
   src?: string;
   text?: string;
   segments?: NeonLogoSegment[];
+  rows?: NeonLogoRow[];
   fontFamily?: string;
   fontWeight?: number;
   scale?: number;
@@ -347,15 +359,85 @@ const buildField = (
   let drawW = boxW;
   let drawH = boxH;
   let paint: (target: CanvasRenderingContext2D, offset: number) => void;
-  if (shape.kind === 'segments') {
+  if (shape.kind === 'rows') {
+    const measuredRows = shape.rows.map((row) => {
+      const items = row.segments.map((seg) => {
+        const weight = num(seg.fontWeight, settings.fontWeight);
+        const style = seg.fontStyle || 'normal';
+        const segScale = clamp(num(seg.scale, 1), 0.25, 3);
+        const baseSize = 100 * segScale;
+        const baseFont = `${style} ${weight} ${baseSize}px ${seg.fontFamily}`;
+        const m = measureText(context, seg.text, baseFont);
+        const gap = num(seg.gapAfter, 0);
+        return { seg, style, weight, baseSize, m, gap };
+      });
+      const rowW =
+        items.reduce((sum, item) => sum + item.m.width + item.gap, 0) -
+        (items.length ? items[items.length - 1].gap : 0);
+      const maxAscent = Math.max(...items.map((item) => item.m.ascent), 1);
+      const maxDescent = Math.max(...items.map((item) => item.m.descent), 0);
+      const underlineExtra = row.underline ? 12 : 0;
+      const rowH = maxAscent + maxDescent + underlineExtra;
+      return { row, items, rowW, maxAscent, maxDescent, rowH };
+    });
+    const totalW = Math.max(...measuredRows.map((r) => r.rowW), 1);
+    const totalH = measuredRows.reduce((sum, r, i) => sum + r.rowH + (i > 0 ? num(r.row.gapTop, 10) : 0), 0);
+    const k = Math.min(boxW / Math.max(totalW, 1), boxH / Math.max(totalH, 1));
+    drawW = totalW * k;
+    drawH = totalH * k;
+    const blockLeft = cx - drawW / 2;
+    let cursorY = cy - drawH / 2;
+    const placements: Array<{ text: string; font: string; x: number; y: number }> = [];
+    const rules: Array<{ x: number; y: number; w: number; h: number }> = [];
+
+    for (let i = 0; i < measuredRows.length; i++) {
+      const mr = measuredRows[i];
+      if (i > 0) cursorY += num(mr.row.gapTop, 10) * k;
+      const align = mr.row.align || 'center';
+      const rw = mr.rowW * k;
+      let cursorX = blockLeft;
+      if (align === 'center') cursorX = blockLeft + (drawW - rw) / 2;
+      else if (align === 'right') cursorX = blockLeft + (drawW - rw);
+      const rowStartX = cursorX;
+      const baselineY = cursorY + mr.maxAscent * k;
+      for (const item of mr.items) {
+        const font = `${item.style} ${item.weight} ${item.baseSize * k}px ${item.seg.fontFamily}`;
+        placements.push({ text: item.seg.text, font, x: cursorX + item.m.left * k, y: baselineY });
+        cursorX += (item.m.width + item.gap) * k;
+      }
+      if (mr.row.underline) {
+        rules.push({
+          x: rowStartX,
+          y: baselineY + (mr.maxDescent + 5) * k,
+          w: rw,
+          h: Math.max(2, 4.5 * k),
+        });
+      }
+      cursorY += mr.rowH * k;
+    }
+
+    paint = (target, offset) => {
+      target.textAlign = 'left';
+      target.textBaseline = 'alphabetic';
+      target.fillStyle = '#fff';
+      for (const p of placements) {
+        target.font = p.font;
+        target.fillText(p.text, p.x - offset, p.y);
+      }
+      for (const rule of rules) {
+        target.fillRect(rule.x - offset, rule.y, rule.w, rule.h);
+      }
+    };
+  } else if (shape.kind === 'segments') {
     const measured = shape.segments.map((seg) => {
       const weight = num(seg.fontWeight, settings.fontWeight);
+      const style = seg.fontStyle || 'normal';
       const segScale = clamp(num(seg.scale, 1), 0.25, 3);
       const baseSize = 100 * segScale;
-      const baseFont = `${weight} ${baseSize}px ${seg.fontFamily}`;
+      const baseFont = `${style} ${weight} ${baseSize}px ${seg.fontFamily}`;
       const m = measureText(context, seg.text, baseFont);
       const gap = num(seg.gapAfter, 0);
-      return { seg, weight, baseSize, m, gap };
+      return { seg, style, weight, baseSize, m, gap };
     });
     const totalW =
       measured.reduce((sum, item) => sum + item.m.width + item.gap, 0) -
@@ -369,7 +451,7 @@ const buildField = (
     const baselineY = cy + ((maxAscent - maxDescent) / 2) * k;
     let cursorX = cx - drawW / 2;
     const placements = measured.map((item) => {
-      const font = `${item.weight} ${item.baseSize * k}px ${item.seg.fontFamily}`;
+      const font = `${item.style} ${item.weight} ${item.baseSize * k}px ${item.seg.fontFamily}`;
       const x = cursorX + item.m.left * k;
       cursorX += (item.m.width + item.gap) * k;
       return { text: item.seg.text, font, x };
@@ -442,6 +524,7 @@ export function NeonLogo({
   src,
   text = 'NEON',
   segments,
+  rows,
   fontFamily = DEFAULT_FONT,
   fontWeight = 500,
   scale = 0.7,
@@ -495,14 +578,61 @@ export function NeonLogo({
   const shapeRef = useRef(shape);
   shapeRef.current = shape;
 
+  const rowsKey = Array.isArray(rows) && rows.length
+    ? rows
+        .map(
+          (r) =>
+            `${r.align ?? 'center'}|${r.gapTop ?? ''}|${r.underline ? 1 : 0}|` +
+            r.segments
+              .map(
+                (s) =>
+                  `${s.text}|${s.fontFamily}|${s.fontUrl ?? ''}|${s.fontStyle ?? 'normal'}|${s.fontWeight ?? ''}|${s.scale ?? 1}|${s.gapAfter ?? 0}`
+              )
+              .join(';')
+        )
+        .join('||')
+    : '';
+  const rowsRef = useRef(rows);
+  rowsRef.current = rows;
+
   const segmentsKey = Array.isArray(segments) && segments.length
-    ? segments.map((s) => `${s.text}|${s.fontFamily}|${s.fontUrl ?? ''}|${s.fontWeight ?? ''}|${s.scale ?? 1}|${s.gapAfter ?? 0}`).join('::')
+    ? segments.map((s) => `${s.text}|${s.fontFamily}|${s.fontUrl ?? ''}|${s.fontStyle ?? 'normal'}|${s.fontWeight ?? ''}|${s.scale ?? 1}|${s.gapAfter ?? 0}`).join('::')
     : '';
   const segmentsRef = useRef(segments);
   segmentsRef.current = segments;
 
   useEffect(() => {
     let alive = true;
+    const loadSegmentList = async (list: NeonLogoSegment[]) => {
+      const fonts = document.fonts;
+      if (!fonts?.load) return;
+      await Promise.all(
+        list.map(async (seg) => {
+          const weight = String(num(seg.fontWeight, settings.fontWeight));
+          const style = seg.fontStyle || 'normal';
+          if (seg.fontUrl && typeof FontFace !== 'undefined') {
+            const primaryFamily = seg.fontFamily.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
+            const alreadyLoaded = Array.from(fonts).some(
+              (f) => f.family.replace(/^['"]|['"]$/g, '') === primaryFamily && f.status === 'loaded'
+            );
+            if (!alreadyLoaded) {
+              try {
+                const face = new FontFace(primaryFamily, `url("${seg.fontUrl}")`, { weight, style });
+                const loaded = await face.load();
+                fonts.add(loaded);
+              } catch {
+                // Fall back to CSS @font-face load attempt below.
+              }
+            }
+          }
+          await fonts
+            .load(`${style} ${weight} 100px ${seg.fontFamily}`, seg.text || 'A')
+            .catch(() => null);
+        })
+      );
+      await fonts.ready.catch(() => null);
+    };
+
     if (settings.src) {
       const image = new Image();
       image.crossOrigin = 'anonymous';
@@ -516,6 +646,16 @@ export function NeonLogo({
         image.onload = null;
       };
     }
+    const activeRows = rowsRef.current;
+    if (Array.isArray(activeRows) && activeRows.length) {
+      const next: ShapeState = { kind: 'rows', rows: activeRows, key: `rows|${rowsKey}` };
+      void loadSegmentList(activeRows.flatMap((r) => r.segments)).then(() => {
+        if (alive) setShape(next);
+      });
+      return () => {
+        alive = false;
+      };
+    }
     const activeSegments = segmentsRef.current;
     if (Array.isArray(activeSegments) && activeSegments.length) {
       const next: ShapeState = {
@@ -523,38 +663,9 @@ export function NeonLogo({
         segments: activeSegments,
         key: `segments|${segmentsKey}`,
       };
-      const fonts = document.fonts;
-      if (!fonts?.load) {
-        setShape(next);
-        return undefined;
-      }
-      Promise.all(
-        activeSegments.map(async (seg) => {
-          const weight = String(num(seg.fontWeight, settings.fontWeight));
-          if (seg.fontUrl && typeof FontFace !== 'undefined') {
-            const primaryFamily = seg.fontFamily.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
-            const alreadyLoaded = Array.from(fonts).some(
-              (f) => f.family.replace(/^['"]|['"]$/g, '') === primaryFamily && f.status === 'loaded'
-            );
-            if (!alreadyLoaded) {
-              try {
-                const face = new FontFace(primaryFamily, `url("${seg.fontUrl}")`, { weight });
-                const loaded = await face.load();
-                fonts.add(loaded);
-              } catch {
-                // Fall back to CSS @font-face load attempt below.
-              }
-            }
-          }
-          await fonts
-            .load(`${weight} 100px ${seg.fontFamily}`, seg.text || 'A')
-            .catch(() => null);
-        })
-      )
-        .then(() => fonts.ready.catch(() => null))
-        .then(() => {
-          if (alive) setShape(next);
-        });
+      void loadSegmentList(activeSegments).then(() => {
+        if (alive) setShape(next);
+      });
       return () => {
         alive = false;
       };
@@ -579,7 +690,7 @@ export function NeonLogo({
     return () => {
       alive = false;
     };
-  }, [settings.src, settings.text, settings.fontFamily, settings.fontWeight, segmentsKey]);
+  }, [settings.src, settings.text, settings.fontFamily, settings.fontWeight, segmentsKey, rowsKey]);
 
   useEffect(() => {
     wakeRef.current?.(shape);

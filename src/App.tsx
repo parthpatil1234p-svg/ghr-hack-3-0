@@ -105,34 +105,55 @@ export function App() {
               <span className="truncate">{EVENT_META.subtitle}</span>
             </div>
             <h1 className="sr-only">GHR HACK 3.0</h1>
-            <div className="relative mt-2 h-[clamp(5.2rem,17vw,12.5rem)] w-full max-w-[1160px] cursor-pointer">
+            <div className="relative mt-2 h-[clamp(8.5rem,23vw,17.5rem)] w-full max-w-[980px] cursor-pointer">
               <NeonLogo
                 text="GHR HACK 3.0"
-                segments={[
+                rows={[
                   {
-                    text: 'GHR',
-                    fontFamily: "'Neo', sans-serif",
-                    fontUrl: './fonts/neo.ttf',
-                    fontWeight: 400,
-                    scale: 1,
-                    gapAfter: 28,
+                    align: 'center',
+                    segments: [
+                      {
+                        text: 'G',
+                        fontFamily: "'Neo', sans-serif",
+                        fontUrl: './fonts/neo.ttf',
+                        fontWeight: 400,
+                        scale: 1.5,
+                        gapAfter: 18,
+                      },
+                      {
+                        text: 'HR',
+                        fontFamily: "'Monday', sans-serif",
+                        fontUrl: './fonts/monday.ttf',
+                        fontWeight: 400,
+                        scale: 1.15,
+                      },
+                    ],
                   },
                   {
-                    text: 'HACK',
-                    fontFamily: "'Monday', sans-serif",
-                    fontUrl: './fonts/monday.ttf',
-                    fontWeight: 400,
-                    scale: 1,
-                    gapAfter: 22,
-                  },
-                  {
-                    text: '3.0',
-                    fontFamily: 'Inter, system-ui, sans-serif',
-                    fontWeight: 700,
-                    scale: 0.92,
+                    align: 'right',
+                    gapTop: 22,
+                    underline: true,
+                    segments: [
+                      {
+                        text: 'HACK',
+                        fontFamily: "'Monday', sans-serif",
+                        fontUrl: './fonts/monday.ttf',
+                        fontWeight: 400,
+                        scale: 0.62,
+                        gapAfter: 14,
+                      },
+                      {
+                        text: '3.0',
+                        fontFamily: "'Poppins Black Italic', sans-serif",
+                        fontUrl: './fonts/poppins-black-italic.ttf',
+                        fontWeight: 900,
+                        fontStyle: 'italic',
+                        scale: 0.56,
+                      },
+                    ],
                   },
                 ]}
-                scale={0.9}
+                scale={0.92}
                 baseColor="#eef2ef"
                 colors={[
                   '#e8fff5',
@@ -144,10 +165,10 @@ export function App() {
                   '#083222',
                   '#04140e',
                 ]}
-                heat={0.45}
+                heat={0.42}
                 radius={1.5}
-                softness={0.1}
-                swell={0.05}
+                softness={0.06}
+                swell={0.03}
                 idle="drift"
                 speed={2}
                 igniteOnClick={true}
