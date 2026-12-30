@@ -118,7 +118,7 @@ export function App() {
             <h1 className="mt-4 inline-flex flex-col items-end select-none sm:mt-5">
               <span className="flex items-center leading-[1.05]">
                 <span
-                  className="forged-metal-title inline-block -mx-[0.14em] -my-[0.22em] px-[0.14em] py-[0.22em] text-[clamp(4.4rem,11.5vw,9.2rem)]"
+                  className="forged-metal-title inline-block -ml-[0.16em] -mr-[0.34em] -my-[0.22em] pl-[0.16em] pr-[0.34em] py-[0.22em] text-[clamp(4.4rem,11.5vw,9.2rem)]"
                   style={{ fontFamily: "'Neo', sans-serif" }}
                 >
                   G
